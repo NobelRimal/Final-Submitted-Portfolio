@@ -171,3 +171,14 @@ Nobel asked to put the website and progress so far on GitHub. Prepared this chec
 - JavaScript and Python syntax checks passed, and the offline content snapshot rebuilt successfully.
 
 GitHub upload and verification are recorded separately after they complete. No live website deployment is part of this request.
+
+## 21 October 2026: GitHub Upload and Prototype Archive
+
+Created the private repository [NobelRimal/personal-website](https://github.com/NobelRimal/personal-website) and uploaded 36 files on `main`. GitHub confirmed private visibility and `main` as the default branch. The local and remote initial commit matched: `7ebd4565117767a4f36715f32359f7cfbbe57e0f`.
+
+- Preserved that snapshot on `codex/portfolio-prototype` and pushed the archive branch to GitHub.
+- Marked the layout ticket resolved because both the Layout B decision and prototype archive are complete. The readiness ticket is now unblocked and remains open.
+- Extracted a fresh copy from the commit, rebuilt the ignored content snapshot, and checked JavaScript syntax successfully. Documentation links and staged whitespace checks passed.
+- Used Nobel's GitHub no-reply email for the initial commit, without changing his global Git identity settings. No backdated history was created; earlier progress remains in this log.
+
+Updated the current-state documents to record the repository and archive. The live domain and hosting were not changed; GitHub Pages was not configured.

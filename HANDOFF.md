@@ -85,12 +85,11 @@ The information audit covered what is still needed to complete the website. It w
 
 ## Next Work and Evidence Limits
 
-Ticket state: 01 (mobile), 03 (featured work), and 06 (Markdown editing) are resolved. Ticket 02 (existing source/hosting) is resolved as out of scope. Ticket 04's layout decision is settled as B; it remains claimed only for the outstanding archival capture. Ticket 05 is open and blocked by 04.
+Ticket state: 01 (mobile), 03 (featured work), 04 (layout and prototype capture), and 06 (Markdown editing) are resolved. Ticket 02 (existing source/hosting) is resolved as out of scope. Ticket 05 is open and its dependencies are resolved.
 
 1. Continue from the user's next request; do not restart the design interview or repeat confirmed choices.
 2. Connect the chosen CV when provided. Keep its destination editable in `content/about.md`.
-3. Complete the outstanding prototype archival capture in [Shape the Desktop and About Me Window](.scratch/portfolio-refresh/issues/04-desktop-layout.md). Layout B is settled. The ticket remains `claimed`; no throwaway branch capture has occurred.
-4. Complete [Agree the Portfolio Handoff and Readiness Checks](.scratch/portfolio-refresh/issues/05-build-and-validation.md). It remains `open`. This continuity record does not resolve that broader handoff decision.
+3. Complete [Agree the Portfolio Handoff and Readiness Checks](.scratch/portfolio-refresh/issues/05-build-and-validation.md). It remains `open` and is now unblocked. Saving the project to GitHub does not resolve that broader readiness decision.
 
 Historical checks passed for JavaScript syntax, local serving, window controls, dragging, phone single-window behaviour, and adding/removing a temporary Markdown entry. The new shortcuts and black controls were visually checked. See [SESSION_LOG.md](SESSION_LOG.md) for the exact scope. Physical-phone testing, a full keyboard/accessibility audit, finished content review, production checks, and deployment remain unverified.
 
@@ -98,6 +97,12 @@ After selecting B, fresh checks confirmed that both the plain preview URL and `?
 
 The minimise control was then changed from a low underscore to a centred black line, shared by every window. Its accessible button label remains intact. JavaScript syntax, visual alignment, and minimise/restore behaviour passed fresh checks. See `prototype/screenshots/centred-minimise-2026-10-20.jpg` under `.scratch/portfolio-refresh/`; earlier screenshots predate this adjustment.
 
-Git has no commits or remote as of this handoff; the files are untracked. `.scratch/` currently holds the only implementation in this checkout. Do not clean or discard it. The earlier engineering-skills configuration was previewed but not applied; do not claim that setup is complete.
+## GitHub Repository
+
+On 21 October 2026, Nobel asked to put the website and progress on GitHub. The private repository is [NobelRimal/personal-website](https://github.com/NobelRimal/personal-website), with `main` as its default branch and `origin` set to `https://github.com/NobelRimal/personal-website.git`.
+
+The first commit, `7ebd4565117767a4f36715f32359f7cfbbe57e0f`, captures the prototype and progress records. The same snapshot is preserved on [codex/portfolio-prototype](https://github.com/NobelRimal/personal-website/tree/codex/portfolio-prototype). Main continues with the current documentation. The initial upload and private visibility were verified; a fresh copy from the commit rebuilt its content snapshot successfully. Earlier work is recorded in `SESSION_LOG.md`, not reconstructed as backdated commits.
+
+`.scratch/` still holds the implementation and must remain tracked. Generated `content.js` stays local and is rebuilt when needed. No GitHub Pages or live deployment was configured. The earlier engineering-skills configuration was previewed but not applied; do not claim that setup is complete.
 
 After meaningful work, update this current-state record, append a dated session entry, and reconcile affected tickets. Record what was verified and what still needs input. Keep old screenshots and historical checks clearly dated rather than presenting them as fresh validation.

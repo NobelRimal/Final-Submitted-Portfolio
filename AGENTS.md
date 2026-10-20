@@ -41,7 +41,7 @@ For content changes, confirm adding or removing a Markdown entry updates navigat
 
 ## Commit & Pull Request Guidelines
 
-There is no commit history to establish a message convention. Use short, imperative subjects, such as `Add homepage layout`. Keep each commit focused on one change.
+Use short, imperative subjects, such as `Add homepage layout`. Keep each commit focused on one change. `main` holds current work; `codex/portfolio-prototype` preserves the first prototype snapshot.
 
 Pull requests should explain the change, link relevant issues, and list validation performed. Include screenshots for visible interface changes.
 

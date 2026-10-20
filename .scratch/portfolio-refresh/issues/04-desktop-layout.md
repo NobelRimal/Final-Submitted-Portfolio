@@ -4,7 +4,7 @@ Parent: [Portfolio Refresh](../map.md)
 Type: prototype
 Label: wayfinder:prototype
 Mode: HITL
-Status: claimed
+Status: resolved
 Blocked by: 01, 03, 06
 
 ## Question
@@ -48,7 +48,7 @@ On 20 October, Nobel said “I love this so much” while B was shown, then requ
 
 He later reviewed A, including its phone view. At that stage the final choice was still open. The selection recorded below supersedes that earlier state.
 
-The ticket remains claimed only for prototype capture on a throwaway branch; the repository has no commits. The layout decision is settled as B. See the [handoff](../../../HANDOFF.md) and [session log](../../../SESSION_LOG.md) for current files, checks, and remaining inputs. Do not repeat already answered audience, layout, mobile, content-editing, or GoDaddy questions.
+The layout decision is settled as B. The prototype was captured on `codex/portfolio-prototype` and uploaded to the private GitHub repository on 21 October 2026, completing this ticket. See the [handoff](../../../HANDOFF.md) and [session log](../../../SESSION_LOG.md) for current files, checks, and remaining inputs. Do not repeat already answered audience, layout, mobile, content-editing, or GoDaddy questions.
 
 ### Fresh comparison: 20 October 2026
 
@@ -58,10 +58,12 @@ At Nobel's request, reopened A, B, and C and captured their current opening view
 - [B: Research directory](../prototype/screenshots/choice-B-2026-10-20.jpg)
 - [C: Open notebook](../prototype/screenshots/choice-C-2026-10-20.jpg)
 
-B was recommended for its prominent lead case study. Nobel then selected it as recorded below. These screenshots do not complete the outstanding branch capture.
+B was recommended for its prominent lead case study. Nobel then selected it as recorded below. The later GitHub capture completes the separate archive step.
 
 ## Answer
 
 On 20 October 2026, Nobel responded to the final A/B/C comparison: “I really like Layout B.” Use **B: Research directory** as the final design direction and local prototype default.
 
 Keep the initially open About Me window, Explorer-style sidebar, lead research case study, and shared desktop shortcuts. The phone view keeps one window at a time. A and C remain available as design references. Content completion and readiness checks continue separately; this choice does not publish the site.
+
+On 21 October 2026, captured the full prototype and progress records at commit `7ebd4565117767a4f36715f32359f7cfbbe57e0f` on [codex/portfolio-prototype](https://github.com/NobelRimal/personal-website/tree/codex/portfolio-prototype). This satisfies the archival step. The snapshot rebuilt successfully from committed files. Readiness checks continue in ticket 05.

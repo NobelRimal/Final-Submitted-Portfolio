@@ -68,10 +68,14 @@ Remaining work:
 
 - Add the chosen CV, finish Contact, and confirm current availability.
 - Complete the research, TOP, and election campaign entries with supported details and work samples.
-- Finish the archival and readiness tasks recorded in the decision tickets.
+- Complete the readiness handoff recorded in the decision tickets. The prototype archive is saved on `codex/portfolio-prototype`.
 - Prepare final page metadata and complete accessibility, device, link, and loading checks before publication.
 
 Nobel handles GoDaddy. No production build or deployment is configured. The detailed checks in the session log have dates and limits; they do not establish live deployment or physical-phone testing.
+
+## Saved history
+
+This private repository was first uploaded on 21 October 2026. `main` holds the current work. The [prototype archive branch](https://github.com/NobelRimal/personal-website/tree/codex/portfolio-prototype) preserves the initial snapshot at commit `7ebd456`. Earlier decisions and checks remain in [SESSION_LOG.md](SESSION_LOG.md).
 
 For a JavaScript syntax check, if Node.js is available:
 
