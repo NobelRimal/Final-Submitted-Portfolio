@@ -6,7 +6,7 @@ Last updated: 24 November 2026, Asia/Kathmandu.
 
 This is the continuity record for `/Users/nobelrimal/Documents/ChatGPT/personal website`. Read this file, [SESSION_LOG.md](SESSION_LOG.md), and [AGENTS.md](AGENTS.md) before continuing. The [planning map](.scratch/portfolio-refresh/map.md) holds the decision tickets; [CONTEXT.md](CONTEXT.md) defines shared terms.
 
-The current deliverable is the **Windows 98 portfolio with a local design preview and a static Netlify build**. Nobel asked to prepare this checkout for GitHub and Netlify. The Netlify build publishes Layout B without local preview controls and excludes private-review files. It has not yet been pushed or deployed. Nobel reports an active personal website, but its hosting source remains unverified. Do not mistake the separate `/Users/nobelrimal/Documents/personalwebsite` project for this checkout.
+The current deliverable is the **Windows 98 portfolio with a local design preview and a static Netlify build**. Commit `448525a` was pushed to `main` in `NobelRimal/personal-website`. Netlify can publish Layout B without local preview controls and excludes private-review files. No Netlify site is connected or deployed yet. Nobel reports an active personal website, but its hosting source remains unverified. Do not mistake the separate `/Users/nobelrimal/Documents/personalwebsite` project for this checkout.
 
 ## Confirmed Direction
 
@@ -115,7 +115,7 @@ The local handoff/readiness ticket is resolved for this content update. Producti
 
 On 21 October 2026, Nobel asked to put the website and progress on GitHub. The private repository is [NobelRimal/personal-website](https://github.com/NobelRimal/personal-website), with `main` as its default branch and `origin` set to `https://github.com/NobelRimal/personal-website.git`.
 
-The first commit, `7ebd4565117767a4f36715f32359f7cfbbe57e0f`, captures the prototype and progress records. The same snapshot is preserved on [codex/portfolio-prototype](https://github.com/NobelRimal/personal-website/tree/codex/portfolio-prototype). Main continues with the current documentation. The initial upload and private visibility were verified; a fresh copy from the commit rebuilt its content snapshot successfully. Earlier work is recorded in `SESSION_LOG.md`, not reconstructed as backdated commits.
+The first commit, `7ebd4565117767a4f36715f32359f7cfbbe57e0f`, captures the prototype and progress records. The same snapshot is preserved on [codex/portfolio-prototype](https://github.com/NobelRimal/personal-website/tree/codex/portfolio-prototype). Commit `448525a` adds the October content update, November Nepstalgia changes, and Netlify build setup. The push to `main` succeeded. The private-review folder was excluded. Earlier work is recorded in `SESSION_LOG.md`, not reconstructed as backdated commits.
 
 `.scratch/` still holds the implementation and must remain tracked. Generated `content.js` stays local and is rebuilt when needed. GitHub Pages is not configured. Netlify configuration is in `netlify.toml`; no Netlify project or live deploy exists yet. The earlier engineering-skills configuration was previewed but not applied; do not claim that setup is complete.
 
