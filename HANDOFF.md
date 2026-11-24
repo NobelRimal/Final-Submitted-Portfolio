@@ -1,12 +1,12 @@
 # Portfolio Agent Handoff
 
-Last updated: 21 October 2026, Asia/Kathmandu.
+Last updated: 24 November 2026, Asia/Kathmandu.
 
 ## Start Here
 
 This is the continuity record for `/Users/nobelrimal/Documents/ChatGPT/personal website`. Read this file, [SESSION_LOG.md](SESSION_LOG.md), and [AGENTS.md](AGENTS.md) before continuing. The [planning map](.scratch/portfolio-refresh/map.md) holds the decision tickets; [CONTEXT.md](CONTEXT.md) defines shared terms.
 
-The current deliverable is a working **local design prototype**, with draft portfolio copy. The live website has not been updated or deployed. Do not mistake the separate `/Users/nobelrimal/Documents/personalwebsite` project for this checkout.
+The current deliverable is the **Windows 98 portfolio with a local design preview and a static Netlify build**. Nobel asked to prepare this checkout for GitHub and Netlify. The Netlify build publishes Layout B without local preview controls and excludes private-review files. It has not yet been pushed or deployed. Nobel reports an active personal website, but its hosting source remains unverified. Do not mistake the separate `/Users/nobelrimal/Documents/personalwebsite` project for this checkout.
 
 ## Confirmed Direction
 
@@ -19,17 +19,21 @@ The current deliverable is a working **local design prototype**, with draft port
 - Wallpaper shows only Nobel's name, currently styled as lowercase `nobel` / `rimal`. The subtitle “A personal computer” was removed at his request.
 - Include **LinkedIn**, **Book a meeting** with a calendar icon, and **CV**. Close, maximise, and minimise symbols must be black. Centre the minimise minus vertically and horizontally within its button.
 - Use simplified technical English and do the work directly. Search available saved context before asking Nobel to repeat information.
-- Nobel handles GoDaddy. Do not investigate hosting credentials, recover source from GoDaddy, or publish as part of the present planning work.
+- Nobel handles GoDaddy. Do not alter DNS or connect the active domain without a direct request.
 
 ## Current Prototype
 
-Everything runs from [.scratch/portfolio-refresh/prototype/](.scratch/portfolio-refresh/prototype/README.md). It uses plain HTML, CSS, JavaScript, and Python's standard library. There is no package manifest, production framework, dependency installation, test runner, or deployment configuration.
+Everything runs from [.scratch/portfolio-refresh/prototype/](.scratch/portfolio-refresh/prototype/README.md). It uses plain HTML, CSS, JavaScript, and Python's standard library. There is no package manifest, production framework, or test runner. `netlify.toml` runs a static export that publishes the selected layout.
 
 | File | Purpose |
 | --- | --- |
 | `prototype/serve.py` | Local server, Markdown reader, `/api/content`, offline content export |
+| `prototype/build_netlify.py` | Static production export for Netlify |
+| `netlify.toml` | Netlify build command and publish directory |
 | `prototype/content/about.md` | Introduction and LinkedIn, booking, and CV destinations |
-| `prototype/content/work/*.md` | Independent work entries; navigation follows visible files |
+| `prototype/content/work/*.md` | Fifteen independent work entries, grouped by category |
+| `prototype/content/writing.md` and `contact.md` | Editable writing, talks and contact copy |
+| `prototype/content/skills/*.md` | Five expandable skills lists linking to the same work entries |
 | `prototype/content/entry-template.md` | Template for new entries, hidden by default |
 | `prototype/dist/app.js` | Three layouts, SVG icons, navigation, window behaviour |
 | `prototype/dist/style.css` | Shared retro styling, responsive layout, black controls |
@@ -39,7 +43,7 @@ Everything runs from [.scratch/portfolio-refresh/prototype/](.scratch/portfolio-
 
 Paths in this table are relative to `.scratch/portfolio-refresh/`. Despite the name `dist`, its HTML, CSS, and application JavaScript are the hand-written source of this prototype. Do not delete it as disposable build output.
 
-The root [README.md](README.md) provides the project overview and setup instructions for GitHub. `.gitignore` excludes the generated `content.js` snapshot, local environment files, OS files, and Python caches. Either documented preview command recreates `content.js`; the handwritten website files and progress records remain tracked.
+The root [README.md](README.md) provides the project overview and setup instructions for GitHub and Netlify. `.gitignore` excludes the generated `content.js` snapshot, Netlify output, local environment files, OS files, and Python caches. Preview and Netlify build commands recreate generated content from Markdown.
 
 **B: Research directory** is the chosen layout and code default. In response to the final A/B/C comparison, Nobel said, “I really like Layout B.” This settles the choice. **A: Personal desktop** and **C: Open notebook** remain available as design references; do not reopen the layout decision unless Nobel asks.
 
@@ -61,41 +65,51 @@ Open the [chosen layout B](http://127.0.0.1:8766/). The plain URL defaults to B;
 
 A listener on `127.0.0.1:8766` was confirmed during this handoff. Check before starting a second server. Tool sessions and browser tab IDs are temporary and should not be reused blindly in another chat. In the sandbox, binding the local port previously needed tool approval.
 
-Work metadata includes `title`, `short_title`, `type`, `role`, `summary`, `icon`, `order`, `featured`, and `visible`. Stable filenames become entry IDs. Add, remove, reorder, or hide entries through Markdown. This prototype has a limited custom parser; a finished implementation should use a standard Markdown parser.
+Work metadata includes `title`, `short_title`, `type`, `category`, `role`, `summary`, `icon`, `order`, `featured`, and `visible`. Featured entries appear on the desktop and About Me. All entries appear in Work and Start. Internal Markdown links use `#work/<entry-id>` and open the existing window. Stable filenames become entry IDs. Add, remove, reorder, or hide entries through Markdown. This prototype has a limited custom parser; a finished implementation should use a standard Markdown parser.
 
-## Destinations and Remaining Inputs
+## Content Update: 25 October 2026
 
-- **LinkedIn:** `https://www.linkedin.com/in/nobelrimal/`. Recovered from the separate saved website project; the new shortcut uses that exact address. Login/profile availability was not tested.
-- **Meeting:** `https://calendly.com/npr7556-nyu/30min`. The browser showed Nobel Rimal's “30 Minute Meeting” calendar with available dates on 20 October. No meeting was booked. The separate project's notes mention a future replacement link; none has been supplied here.
-- **CV:** `cv_url` is empty. Clicking CV opens a coming-soon window. Nobel has been asked for a local file path or public URL; no answer is recorded yet. Do not substitute the LinkedIn profile export or invent a CV.
-- **Contact window:** still has placeholder copy. Working LinkedIn and calendar shortcuts do not mean this window is complete.
-- **Portfolio copy:** remains a draft. The MP is unnamed; do not invent an identity, dates, methods, metrics, or outcomes. TOP experience is distinct from its separate proposed outreach-assistant software.
-- **Research evidence:** [Aura Farming Against The State](https://www.memelord.blog/p/nepal-protest-memes) is Nobel's published account. Its page byline differs, but the introduction credits him. It is not independent research validation; the dataset excerpt's availability remains unverified.
+Read the attached CV and website context v0.61, including Start here, factual records A–F and routing guide H. Draft CV section G was used only to identify outstanding checks. The full attachment was not copied into the repository or website.
 
-## Information Audit: 20 October 2026
+- Rewrote About Me with the economics degree, research direction, Kathmandu location, fieldwork/writing/design/tools and recorded languages.
+- Expanded MemePack HQ as the lead participant account. Kept selection, Python collection, contextual reading, curation, observation and limits explicit. Omitted unverified counts and the deferred pipeline as a completed method.
+- Replaced vague TOP and campaign copy with the confirmed roles and contributions. Wagle's campaign and the Shrestha internship have separate entries.
+- Added Dolakha Newar, coursework, Nepstalgia, ThriftNepal, MemePatra, AI OR NOT, Dolma, Newdle, parliamentary research, NYUAD community work, Sense the Crisis and earlier roles. There are fifteen work entries in total.
+- Added ten checked Nepali Times articles, the accurately credited Memelord essay, student coursework, three talks/workshops and the TOUGH talk interview. Exact unchecked talk dates and the unresolved Exit 11 journal citation remain omitted.
+- Added five expandable skill categories: Culture, Research, Language, Writing, and Design & tools. They link to the same work entries, without duplicate project pages.
+- Contact now uses the existing LinkedIn and Calendly destinations. It states the recorded autumn 2027 graduate-study direction, without claiming other availability.
+- Public prose uses British English, no semicolons and no em dashes. AI assistance is still credited where it is a factual part of the work.
 
-The information audit covered what is still needed to complete the website. It was a content and source review, not a new browser, device, or live-site test. No website content or implementation changed during that audit.
+The local preview retains its design controls and noindex. The Netlify export removes those controls and publishes the selected Layout B. Nobel still handles GoDaddy. Keep a Netlify default domain separate from the reported active domain until its hosting source and any DNS change are confirmed.
 
-- The lead research entry needs its research question, sample and selection method, concrete findings, limitations, and visible supporting material. TOP and the election campaign need dates, specific personal contributions, examples of delivered work, and supported outcomes where available. Numerical results are not required when no reliable measurement exists.
-- About Me lacks a short education/background summary and a current statement of the opportunities Nobel welcomes. Education and earlier work history are already in `/Users/nobelrimal/Desktop/nobel profile/Master Application Dossier - Source Notes.md`; recover these before asking him to repeat them. Current availability still needs confirmation.
-- The CV destination remains empty. Contact is still a placeholder; the existing LinkedIn and meeting routes can be reused. A public email is optional.
-- The MP's identity and campaign dates remain absent from the checked sources. A deliberately anonymous case study is possible; do not infer the candidate from Nobel's separate Sumana Shrestha internship.
-- Existing research assets were located in the separate `/Users/nobelrimal/Documents/personalwebsite` project: `content/data/protests.csv` and `public/documents/brochurefinal.pdf`. Their existence was checked, but their contents, publication suitability, and public availability were not fully audited. The separate project also contains publication records. Do not copy its claims or treat its older input requests as instructions for this checkout.
-- Layout B has now been selected. The source still has a preview title, `noindex`, and preview controls, and lacks a search description and social sharing metadata. These are final implementation tasks, alongside accessibility, device, link, and loading checks. Keep the preview protections until preparing a public version.
+## Evidence and CV
 
-## Next Work and Evidence Limits
+- Private notes: [content review](private-review/website-content-review-2026-10-25.md).
+- Private CV candidate from resolved facts: [candidate](private-review/cv-update-candidate.md). It omits uncertain claims instead of treating them as resolved. The supplied three-page draft was not modified or published.
+- All twelve supplied CV checks remain recorded privately. Unavailable sources are referenced but not reviewed. No raw research data, client files, transcripts, private messages, phone number or full handoff were put in public content or assets.
+- The current ThriftNepal README still describes preparation for public deployment and no public activation. Its 31 October 2026 launch remains planned.
+- The Nepstalgia podcast remains unlisted because release was not established. No deferred interview or award audit was reopened.
 
-Ticket state: 01 (mobile), 03 (featured work), 04 (layout and prototype capture), and 06 (Markdown editing) are resolved. Ticket 02 (existing source/hosting) is resolved as out of scope. Ticket 05 is open and its dependencies are resolved.
+## Destinations and Remaining Work
 
-1. Continue from the user's next request; do not restart the design interview or repeat confirmed choices.
-2. Connect the chosen CV when provided. Keep its destination editable in `content/about.md`.
-3. Complete [Agree the Portfolio Handoff and Readiness Checks](.scratch/portfolio-refresh/issues/05-build-and-validation.md). It remains `open` and is now unblocked. Saving the project to GitHub does not resolve that broader readiness decision.
+- **LinkedIn:** `https://www.linkedin.com/in/nobelrimal/`, preserved. It reached an authentication wall in the 25 October browser check.
+- **Meeting:** `https://calendly.com/npr7556-nyu/30min`, preserved. Nobel's 30 Minute Meeting loaded with available dates. No booking made.
+- **CV:** `cv_url` remains empty. The shortcut explains that an updated CV is in review. A final public file or destination is still needed before adding a download.
+- **Active domain:** `https://nobelrimal.com` returned `ERR_SSL_UNRECOGNIZED_NAME_ALERT` in this browser. This does not establish a cause or general downtime. The live source and release route remain unverified.
+- **Publication links:** Ten Nepali Times pages and Memelord credit/date checked. Host's TOUGH talk post checked, video not watched. Exit 11 could not be opened and is omitted as a journal citation. Instagram access remains unverified.
+- **Other project routes:** Newdle, Sense the Crisis and the current AI game landing page loaded. TOP returned its title but no text body in the fresh retrieval, with an earlier same-day browser read recorded in the supplied context.
 
-Historical checks passed for JavaScript syntax, local serving, window controls, dragging, phone single-window behaviour, and adding/removing a temporary Markdown entry. The new shortcuts and black controls were visually checked. See [SESSION_LOG.md](SESSION_LOG.md) for the exact scope. Physical-phone testing, a full keyboard/accessibility audit, finished content review, production checks, and deployment remain unverified.
+The local handoff/readiness ticket is resolved for this content update. Production metadata, a full accessibility audit, physical-phone testing, hosting source confirmation and deployment remain outside these local checks. Optional evidence improvements do not block the implemented content. Do not ask Nobel to repeat the completed interview.
 
-After selecting B, fresh checks confirmed that both the plain preview URL and `?phone=1` open B with About Me first. Desktop minimise, restore, maximise, and unmaximise worked. In the phone preview, opening the lead case study replaced About Me; closing it returned to desktop icons. JavaScript and Python syntax checks passed. Screenshots are `prototype/screenshots/selected-B-desktop-2026-10-20.jpg` and `selected-B-phone-2026-10-20.jpg` under `.scratch/portfolio-refresh/`. These were local browser checks, not physical-phone or live-site checks.
+## Fresh Validation
 
-The minimise control was then changed from a low underscore to a centred black line, shared by every window. Its accessible button label remains intact. JavaScript syntax, visual alignment, and minimise/restore behaviour passed fresh checks. See `prototype/screenshots/centred-minimise-2026-10-20.jpg` under `.scratch/portfolio-refresh/`; earlier screenshots predate this adjustment.
+- JavaScript and Python syntax, generated offline content and whitespace checks passed.
+- All fifteen work entries opened on desktop and mobile, including a 320 CSS-pixel viewport, without horizontal content overflow.
+- About Me opens first. Desktop minimise, restore, maximise and unmaximise passed. Phone navigation keeps one window and close returns to the desktop.
+- Native disclosure controls worked with the keyboard. Skills opened the matching work windows. Writing, Contact, CV and existing project hashes worked.
+- A temporary Markdown file added a sixteenth entry and a featured desktop shortcut without layout edits. Removing it returned the count to fifteen. No test entry remains.
+- Internal links and preserved contact destinations were checked. Public Markdown and generated content were scanned for private records and prohibited prose punctuation.
+- Screenshots are `content-update-desktop-2026-10-25.jpg`, `content-update-phone-2026-10-25.jpg` and `content-update-case-phone-2026-10-25.jpg` in the prototype screenshots folder. These are browser viewport checks, not physical-phone or live-site tests.
 
 ## GitHub Repository
 
@@ -103,6 +117,6 @@ On 21 October 2026, Nobel asked to put the website and progress on GitHub. The p
 
 The first commit, `7ebd4565117767a4f36715f32359f7cfbbe57e0f`, captures the prototype and progress records. The same snapshot is preserved on [codex/portfolio-prototype](https://github.com/NobelRimal/personal-website/tree/codex/portfolio-prototype). Main continues with the current documentation. The initial upload and private visibility were verified; a fresh copy from the commit rebuilt its content snapshot successfully. Earlier work is recorded in `SESSION_LOG.md`, not reconstructed as backdated commits.
 
-`.scratch/` still holds the implementation and must remain tracked. Generated `content.js` stays local and is rebuilt when needed. No GitHub Pages or live deployment was configured. The earlier engineering-skills configuration was previewed but not applied; do not claim that setup is complete.
+`.scratch/` still holds the implementation and must remain tracked. Generated `content.js` stays local and is rebuilt when needed. GitHub Pages is not configured. Netlify configuration is in `netlify.toml`; no Netlify project or live deploy exists yet. The earlier engineering-skills configuration was previewed but not applied; do not claim that setup is complete.
 
 After meaningful work, update this current-state record, append a dated session entry, and reconcile affected tickets. Record what was verified and what still needs input. Keep old screenshots and historical checks clearly dated rather than presenting them as fresh validation.

@@ -2,16 +2,25 @@
 title: That One Platform
 short_title: That One Platform
 type: Experience
-role: Fan-editor outreach and coordination
-summary: Working with fan editors, from first conversations to campaign delivery.
+role: Junior Editor Manager
+category: Experience
+summary: Selecting fan editors, adapting briefs and coordinating delivery for campaigns.
 icon: film
 order: 20
 featured: true
 visible: true
 ---
 
-## Working with the people who make the edits
+## Editor selection
 
-At That One Platform, my work includes managing contact with fan editors: people making edits around music, film, sport, anime, and other fan subjects.
+I work as a Junior Editor Manager at That One Platform. I started around May 2026.
 
-That includes outreach, follow-ups, and coordination around campaign work and delivery. It puts the people behind the formats at the centre of the process.
+For an assignment for MrBeast's team through TOP, I selected hopecore editors, whose edits often use an uplifting emotional tone. I looked at their style, audience and previous work, including how that work had performed.
+
+## Briefs and delivery
+
+I adapted campaign briefs for individual editors and mostly coordinated delivery. The editors made the videos. My part was choosing people whose work suited the brief and helping them deliver it.
+
+The selection relied on practised judgement, informed by the editors' previous work.
+
+[Visit That One Platform](https://thatoneplatform.com/)

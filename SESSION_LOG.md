@@ -182,3 +182,60 @@ Created the private repository [NobelRimal/personal-website](https://github.com/
 - Used Nobel's GitHub no-reply email for the initial commit, without changing his global Git identity settings. No backdated history was created; earlier progress remains in this log.
 
 Updated the current-state documents to record the repository and archive. The live domain and hosting were not changed; GitHub Pages was not configured.
+
+## 23 October 2026: CV Interview Context Handoff
+
+Nobel requested a complete list of missing website information and a prompt for his existing ChatGPT CV interview. Reviewed the current content, continuity records, and saved dossier source notes. Separated missing personal information from final website implementation work and identified material already available in saved sources.
+
+Prepared a reusable prompt for a cumulative, dated Markdown fact record. It covers profile and direction, experience dates, project methods and outputs, publications, supporting evidence, public-use limits, unresolved questions, and corrections. It keeps raw facts separate from drafted copy and exports the full current record for a later website update. Consulted OpenAI's official Projects guidance for the file handoff approach.
+
+No CV conversation export or new biographical answers were received. No portfolio content, layout, external account, or deployment changed. Documentation whitespace checks passed; application and browser checks were not repeated for this content-planning task. The handoff remains pending until Nobel supplies the exported context and chosen CV.
+
+## 25 October 2026: Implement CV Context in the Existing Website
+
+Nobel supplied the complete v0.61 CV and website context and asked for a content update inside the existing design. Read Start here, factual records A–F and routing guide H. Used G only to identify the twelve retained CV checks. Latest corrections took priority over older copy. Used the saved writing profile for simple British English with no semicolons or em dashes in public prose.
+
+Implemented:
+
+- Concise About Me with the NYUAD economics degree, research direction, Kathmandu location, work methods and languages.
+- Lead MemePack HQ participant case study with collection, selection, Python use, contextual reading, curation, observation and limits. No unverified reach or validated-pipeline claim.
+- Separate TOP, Wagle campaign and Shrestha internship accounts with personal and team contributions kept distinct.
+- Fifteen Markdown work entries covering research, projects, professional work and earlier roles. Capstone treatment remains brief. ThriftNepal release remains planned after checking its current README.
+- Writing & talks with ten Nepali Times articles, the credited Memelord essay, coursework, the NYUAD lecture, Wheaton workshop, CIJ talk and TOUGH talk interview. Unchecked journal metadata and talk dates omitted.
+- Five expandable skill lists pointing to the same work windows. Added internal Markdown links and category metadata, without a framework or package install.
+- Contact using the existing LinkedIn and Calendly URLs. Kept the empty CV destination and added a clear review message.
+- Private CV candidate and a review list holding all twelve original CV checks, outside served assets. Did not copy the full attachment, private phone, client material or participant records.
+
+Verification:
+
+- JavaScript and Python syntax passed. Rebuilt the offline snapshot. Checked internal links, preserved contact destinations, public-content privacy and prose punctuation. Whitespace checks passed.
+- About Me opened first. Desktop minimise, restore, maximise and unmaximise worked. Keyboard expansion worked for languages and skill lists. Skill links opened the correct projects.
+- All fifteen entries opened on desktop and mobile. Phone checks included 320 CSS pixels and showed one window at a time with no horizontal content overflow. Closing returned to desktop icons. Writing, Contact, CV and existing hashes worked.
+- A temporary featured Markdown entry increased the collection from fifteen to sixteen and added a desktop shortcut. Removing it returned the collection to fifteen without changing layout code. No temporary file remains.
+- No application warnings or errors appeared during the inspected browser interactions. Saved desktop, phone and case-study phone screenshots dated 25 October 2026.
+- Checked publication titles, dates and credits against public pages. Memelord's editor introduction credits Nobel while the header byline names Jovian Gautama. Kept that distinction. TOUGH talk host post checked, video not watched. Exit 11 issue could not be opened and its journal citation is held privately. Instagram access remains unverified.
+- Calendly loaded Nobel's 30 Minute Meeting with available dates. LinkedIn reached an authentication wall. No meeting was booked. Newdle, Sense the Crisis and the current AI game landing page loaded. The game was not played. TOP's fresh text retrieval returned a title but no body, with a same-day successful browser read recorded in the supplied source context.
+
+Release boundary:
+
+Nobel reports an active site. The browser returned an SSL error for nobelrimal.com. This does not identify the cause or establish general downtime. This checkout still has no hosting or deployment configuration, and its connection to the active site is unverified. Asked whether to leave the tested update for Nobel's GoDaddy handoff or use an identified active hosting source. No credentials, hosting settings, GitHub publication or live deployment changed. Preview controls and noindex remain. These are local browser checks, not physical-phone or production evidence.
+
+Updated HANDOFF, README files, the entry template, map and readiness ticket. The readiness ticket is resolved for this local handoff. A final public CV destination and the active release route remain open, along with optional evidence improvements recorded privately.
+
+Also checked the separate saved website's README and relevant INPUTS sections. They describe generic Next.js setup and earlier pending Netlify/DNS steps, without proving the active hosting source. That checkout was not changed. The existing embedded phone preview passed a final check, and screenshots were saved at a measured 390 by 844 CSS-pixel phone viewport. Temporary browser viewport overrides were reset.
+
+## 10 November 2026: Add Nepstalgia desktop shortcut
+
+Nobel asked to add Nepstalgia as a desktop icon that opens a window with a short description. Updated the existing `nepstalgia.md` entry rather than adding a duplicate: marked it featured so the existing desktop shortcut and window flow include it, and changed its summary to: “An archive of old textures from the Nepali internet, focused on surveillance horror, tech dystopia and related themes.” Kept the existing film icon and detailed entry text. No layout code changed. The running preview reads Markdown on refresh. Browser interaction checks were not run in this turn. This is a local prototype change and has not been deployed.
+
+### Follow-up: Nepstalgia window details
+
+Nobel asked to remove the “Art and curation” category and “My role” line from the Nepstalgia window, and to make its Instagram link a large retro pixel art button. The Nepstalgia window now omits those two metadata labels, including the category/role footer status. Replaced the plain Instagram link presentation with a large raised Windows-style button and a custom pixel art Instagram logo. Other project windows keep their current metadata presentation. Browser interaction checks were not run in this turn. The local preview remains the only updated version.
+
+## 24 November 2026: Prepare the portfolio for Netlify
+
+Nobel asked to push the website to GitHub and deploy it on Netlify. Added `netlify.toml` and a Python static-export script. Netlify publishes the chosen Layout B from `.netlify/portfolio-dist`; the export removes the local preview controls and `noindex` marker. The local A/B/C preview remains available from its normal localhost server. Added Netlify setup notes to both READMEs and updated the handoff.
+
+The build command completed. JavaScript syntax and Git whitespace checks passed. The export contains the 15 public work entries and the Nepstalgia page, omits preview controls and `noindex`, and does not include `private-review/`. The generated output is ignored by Git. A browser preview could not be opened under the current browser URL policy, so no visual browser check was recorded.
+
+The GitHub repository is `NobelRimal/personal-website` on `main`. The GitHub connector did not return this repository and the local GitHub API lookup was unavailable. A push will be attempted through the configured Git remote. No Netlify project has been connected and no live deploy or domain change has occurred yet. Private CV and review files remain excluded.

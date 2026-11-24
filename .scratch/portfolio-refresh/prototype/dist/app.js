@@ -2,7 +2,8 @@
 (async function () {
   const params = new URLSearchParams(location.search);
   const variants = { A: 'Personal desktop', B: 'Research directory', C: 'Open notebook' };
-  const variant = Object.hasOwn(variants, params.get('variant')) ? params.get('variant') : 'B';
+  const localPreview = ['localhost', '127.0.0.1'].includes(location.hostname) || location.protocol === 'file:';
+  const variant = localPreview && Object.hasOwn(variants, params.get('variant')) ? params.get('variant') : 'B';
   let data = window.PORTFOLIO_CONTENT;
   if (location.protocol.startsWith('http')) {
     try {
@@ -22,7 +23,7 @@
   const shortcuts = [
     { id: 'linkedin', title: 'LinkedIn', icon: 'linkedin', url: shortcutURL(about.linkedin_url), message: 'My LinkedIn profile will be linked here.' },
     { id: 'meeting', title: 'Book a meeting', icon: 'calendar', url: shortcutURL(about.meeting_url), message: 'My meeting calendar will be linked here.' },
-    { id: 'cv', title: 'CV', icon: 'cv', url: shortcutURL(about.cv_url), message: 'My CV will be available here.' },
+    { id: 'cv', title: 'CV', icon: 'cv', url: shortcutURL(about.cv_url), message: 'An updated CV is in review. You can find me on LinkedIn or book a conversation through Contact.' },
   ];
   document.body.dataset.variant = variant;
   if (params.has('embed')) document.body.classList.add('embedded');
@@ -32,6 +33,7 @@
     person: '<path d="M3 4h26v22H3zM12 26h9v3h5v2H7v-2h5z" fill="#252525"/><path d="M4 5h24v19H4z" fill="#c0c0c0"/><path d="M6 7h20v14H6z" fill="#000080"/><path d="M13 8h7v7h-7z" fill="#ffcf99"/><path d="M10 16h13v5H10z" fill="#52b4bc"/><path d="M12 8h9v3h-9z" fill="#322e2e"/><path d="M4 5h24v2H4z" fill="#fff"/>',
     research: '<circle cx="16" cy="15" r="12" fill="#e6f9ed" stroke="#17203e" stroke-width="2"/><ellipse cx="16" cy="15" rx="5" ry="12" fill="none" stroke="#568cb4"/><path d="M4 15h24M6 9h20M6 21h20" stroke="#568cb4"/><path d="M9 6h6v3h-3v4H7v-3h2zM18 16h8v5h-4v4h-4z" fill="#409673"/><path d="M24 23l7 7" stroke="#1f1f1f" stroke-width="5"/><path d="M25 23l6 6" stroke="#b5b5b5" stroke-width="2"/>',
     film: '<path d="M3 3h27v27H3z" fill="#292439"/><path d="M8 5h17v23H8z" fill="#a394cc"/><path d="M9 15h15v2H9z" fill="#292439"/><path d="M4 5h3v4H4zM4 12h3v4H4zM4 19h3v4H4zM26 5h3v4h-3zM26 12h3v4h-3zM26 19h3v4h-3z" fill="#fbf5da"/><path d="M12 7l8 4-8 3zM12 18l8 4-8 3z" fill="#f7f1d5"/>',
+    instagram: '<path d="M5 2h18v3h5v5h3v14h-3v5h-5v3H5v-3H2v-5H0V10h2V5h3z" fill="#39264a"/><path d="M5 5h7v4H5zM2 10h5v5H2zM22 5h4v5h-4zM26 10h3v8h-3z" fill="#f26b5b"/><path d="M12 5h6v4h-6zM7 9h4v4H7zM23 18h6v5h-6z" fill="#f6c34b"/><path d="M7 23h15v4H7zM2 18h5v5H2z" fill="#a94d91"/><path d="M10 11h11v3h3v10h-3v3H10v-3H7V14h3z" fill="#fff7e8"/><path d="M12 14h7v3h3v5h-3v3h-7v-3h-3v-5h3z" fill="#39264a"/><path d="M13 17h5v2h2v3h-2v2h-5v-2h-2v-3h2z" fill="#fff7e8"/><path d="M21 12h3v3h-3z" fill="#39264a"/>',
     campaign: '<path d="M4 12h10L28 4v23l-14-8H4z" fill="#eee" stroke="#262626" stroke-width="2"/><path d="M14 12l12-6v19l-12-7z" fill="#c95248"/><path d="M8 20h7v10H9z" fill="#334f84" stroke="#222"/><path d="M2 13h5v6H2z" fill="#669cbe"/><path d="M28 5v21" stroke="#ffaaa0"/>',
     writing: '<path d="M6 2h16l5 5v24H6z" fill="#fffff5" stroke="#222"/><path d="M22 2v6h5M10 11h12M10 15h12M10 19h9M10 23h8" stroke="#777"/><path d="M22 13l6 3-8 15-5 1 1-5z" fill="#e7c04f" stroke="#333"/><path d="M16 27l4 4-5 1z" fill="#333"/>',
     mail: '<path d="M2 8h29v20H2z" fill="#ffffe8" stroke="#222"/><path d="M3 9l13 10L30 9M3 27l10-10M30 27L20 17" fill="none" stroke="#777"/><path d="M25 5h6v7h-6z" fill="#ba5d64" stroke="#222"/>',
@@ -51,35 +53,51 @@
   const row = (entry, extra = '') => `<button class="work-row ${extra}" data-open="${e(entry.id)}">${icon(entry.icon)}<span class="row-copy"><strong>${e(entry.short_title || entry.title)}</strong><small>${e(entry.type)} · ${e(entry.role)}</small></span><span class="arrow" aria-hidden="true">↗</span></button>`;
   const featuredHeading = '<div class="section-heading"><h2>Selected work</h2><button class="text-button" data-open="work">Open all work ↗</button></div>';
 
+  const skillsIndex = () => `<section class="skills-index" aria-label="Skills and examples"><h2>Explore by skill</h2>${(data.skills || []).map(skill => `<details><summary>${e(skill.title)}</summary><div class="prose">${skill.html}</div></details>`).join('')}</section>`;
+  const profileDetails = () => `<div class="about-copy">${about.html}</div><details class="language-note"><summary>Languages</summary><p>${e(about.languages)}</p></details>`;
+
+  function workDirectory() {
+    const groups = [...new Set(entries.map(entry => entry.category || 'Other work'))];
+    return groups.map(group => `<section class="work-group"><h2>${e(group)}</h2>${entries.filter(entry => (entry.category || 'Other work') === group).map(entry => `<button class="work-row" data-open="${e(entry.id)}">${icon(entry.icon)}<span class="row-copy"><strong>${e(entry.title)}</strong><small>${e(entry.summary)}</small></span><span class="arrow" aria-hidden="true">↗</span></button>`).join('')}</section>`).join('');
+  }
+
   function VariantA() {
-    return `<div class="personal-intro"><div>${portrait()}<div class="profile-location">${e(about.location)} · online, mostly</div></div><div><div class="eyebrow">Research / internet culture / communication</div><h1 class="profile-name">${e(about.name)}</h1><p class="profile-headline">${e(about.headline)}</p><p class="profile-summary">${e(about.summary)}</p></div></div><section class="selected-section">${featuredHeading}${featured.map(entry => row(entry)).join('')}</section><div class="profile-footer"><span>Research notes & published writing</span><button class="text-button" data-open="writing">Read something ↗</button></div>`;
+    return `<div class="personal-intro"><div>${portrait()}<div class="profile-location">${e(about.location)}</div></div><div><div class="eyebrow">Research / internet culture / communication</div><h1 class="profile-name">${e(about.name)}</h1><p class="profile-headline">${e(about.headline)}</p><p class="profile-summary">${e(about.summary)}</p>${profileDetails()}</div></div><section class="selected-section">${featuredHeading}${featured.map(entry => row(entry)).join('')}${skillsIndex()}</section><div class="profile-footer"><span>Research notes & published writing</span><button class="text-button" data-open="writing">Read something ↗</button></div>`;
   }
 
   function VariantB() {
     const lead = featured[0];
-    return `<div class="explorer-address"><span>Address</span><span class="inset">C:\\Nobel\\About Me</span></div><div class="explorer-layout"><nav class="explorer-tree" aria-label="Portfolio directory"><div class="tree-root">${icon('person', true)} Nobel's computer</div><button class="tree-item current" data-open="about">${icon('person')} About Me</button><button class="tree-item" data-open="work">${icon('folder')} Work</button><div class="tree-label">Inside the folders</div>${entries.map(entry => `<button class="tree-item" data-open="${e(entry.id)}">${icon(entry.icon)} ${e(entry.short_title || entry.title)}</button>`).join('')}<div class="tree-label">Elsewhere</div><button class="tree-item" data-open="writing">${icon('writing')} Writing</button><button class="tree-item" data-open="contact">${icon('mail')} Contact</button></nav><section class="directory-main"><div class="directory-heading"><div><div class="eyebrow">About the person at this computer</div><h1>${e(about.name)}</h1></div><img class="portrait" src="assets/nobel-portrait.jpg" alt="Nobel Rimal"></div><p>${e(about.summary)}</p>${lead ? `<div class="directory-lead"><div class="eyebrow">Start here / ${e(lead.type)}</div><h2>${e(lead.title)}</h2><p>${e(lead.summary)}</p><button class="classic-button" data-open="${e(lead.id)}">Open the case study ${icon(lead.icon, true)}</button></div>` : ''}<div class="section-heading"><h2>Also on this desktop</h2></div>${featured.slice(1).map(entry => row(entry, 'directory-link')).join('')}</section></div>`;
+    return `<div class="explorer-address"><span>Address</span><span class="inset">C:\\Nobel\\About Me</span></div><div class="explorer-layout"><nav class="explorer-tree" aria-label="Portfolio directory"><div class="tree-root">${icon('person', true)} Nobel's computer</div><button class="tree-item current" data-open="about">${icon('person')} About Me</button><button class="tree-item" data-open="work">${icon('folder')} Work</button><div class="tree-label">Selected work</div>${featured.map(entry => `<button class="tree-item" data-open="${e(entry.id)}">${icon(entry.icon)} ${e(entry.short_title || entry.title)}</button>`).join('')}<div class="tree-label">Elsewhere</div><button class="tree-item" data-open="writing">${icon('writing')} Writing & talks</button><button class="tree-item" data-open="contact">${icon('mail')} Contact</button></nav><section class="directory-main"><div class="directory-heading"><div><div class="eyebrow">${e(about.location)}</div><h1>${e(about.name)}</h1></div><img class="portrait" src="assets/nobel-portrait.jpg" alt="Nobel Rimal"></div><p>${e(about.summary)}</p>${profileDetails()}${lead ? `<div class="directory-lead"><div class="eyebrow">Start here / ${e(lead.type)}</div><h2>${e(lead.title)}</h2><p>${e(lead.summary)}</p><button class="classic-button" data-open="${e(lead.id)}">Open the case study ${icon(lead.icon, true)}</button></div>` : ''}${featuredHeading}${featured.slice(1).map(entry => row(entry, 'directory-link')).join('')}${skillsIndex()}</section></div>`;
   }
 
   function VariantC() {
-    return `<div class="notebook-layout"><article class="notebook-paper"><div class="notebook-date">readme.txt / ${e(about.location)}</div><h1>Hi, I'm Nobel.</h1><p class="lead">${e(about.headline)}</p><div class="notebook-prose">${about.html}</div><p class="notebook-signature">Nobel</p><button class="text-button" data-open="writing">A little more reading ↗</button></article><aside class="notebook-margin">${portrait()}<div class="eyebrow">A few things I've worked on</div>${featured.map(entry => `<button class="margin-link" data-open="${e(entry.id)}">${icon(entry.icon)}<span>${e(entry.short_title || entry.title)}</span></button>`).join('')}<button class="margin-link" data-open="work">${icon('folder')}<span>All work</span></button></aside></div>`;
+    return `<div class="notebook-layout"><article class="notebook-paper"><div class="notebook-date">readme.txt / ${e(about.location)}</div><h1>Hi, I'm Nobel.</h1><p class="lead">${e(about.headline)}</p><p>${e(about.summary)}</p>${profileDetails()}${skillsIndex()}<p class="notebook-signature">Nobel</p><button class="text-button" data-open="writing">A little more reading ↗</button></article><aside class="notebook-margin">${portrait()}<div class="eyebrow">A few things I've worked on</div>${featured.map(entry => `<button class="margin-link" data-open="${e(entry.id)}">${icon(entry.icon)}<span>${e(entry.short_title || entry.title)}</span></button>`).join('')}<button class="margin-link" data-open="work">${icon('folder')}<span>All work</span></button></aside></div>`;
   }
 
   function getWindowContent(id) {
     if (id === 'about') return { title: 'About Me', icon: 'person', body: ({ A: VariantA, B: VariantB, C: VariantC })[variant](), about: true, status: 'A few things about Nobel Rimal' };
-    if (id === 'work') return { title: 'Work', icon: 'folder', body: `<section class="work-directory"><div class="eyebrow">Research, projects & experience</div><h1>A few things I've worked on.</h1><p>Open an entry to see the work, my role, and the material behind it.</p>${entries.map(entry => `<button class="work-row" data-open="${e(entry.id)}">${icon(entry.icon)}<span class="row-copy"><strong>${e(entry.title)}</strong><small>${e(entry.summary)}</small></span><span class="arrow" aria-hidden="true">↗</span></button>`).join('')}</section>`, status: `${entries.length} work entries` };
-    if (id === 'writing') return { title: 'Writing', icon: 'writing', body: '<article class="document"><div class="eyebrow">Selected writing</div><h1>Aura Farming Against The State</h1><div class="prose"><p>My account of Nepal’s protest memes, MemePack HQ, and the movement between online culture and political life.</p><p><a href="https://www.memelord.blog/p/nepal-protest-memes" target="_blank" rel="noopener noreferrer">Read in Memelord Magazine ↗</a></p></div></article>', status: 'Published writing' };
-    if (id === 'contact') return { title: 'Contact', icon: 'mail', body: '<section class="document"><div class="eyebrow">Get in touch</div><h1>Keep the conversation going.</h1><div class="empty-note">Contact details are still to be confirmed for this preview.</div></section>', status: 'Contact route to be confirmed' };
+    if (id === 'work') return { title: 'Work', icon: 'folder', body: `<section class="work-directory"><div class="eyebrow">Research, projects & experience</div><h1>Work</h1><p>Open an entry for my part in the work and what came out of it.</p>${workDirectory()}</section>`, status: `${entries.length} work entries` };
+    if (id === 'writing' || id === 'contact') {
+      const page = data.pages[id];
+      const routes = id === 'contact' ? `<div class="contact-routes">${shortcuts.filter(item => item.url).map(item => shortcutLink(item, 'contact-link')).join('')}</div><p><button class="text-button" data-open="cv">CV</button></p>` : '';
+      return { title: page.title, icon: id === 'writing' ? 'writing' : 'mail', body: `<article class="document"><h1>${e(page.title)}</h1><p class="document-summary">${e(page.summary)}</p><div class="prose">${page.html}</div>${routes}</article>`, status: page.title };
+    }
     const shortcut = shortcuts.find(item => item.id === id);
     if (shortcut) return { title: shortcut.title, icon: shortcut.icon, body: `<section class="document"><div class="eyebrow">${e(about.name)}</div><h1>${e(shortcut.title)}</h1><p class="empty-note">${e(shortcut.message)}</p></section>`, status: 'Coming soon' };
     const entry = entries.find(item => item.id === id);
     if (!entry) return null;
-    return { title: entry.title, icon: entry.icon, body: `<article class="document"><div class="eyebrow">${e(entry.type)}</div><h1>${e(entry.title)}</h1><p class="document-summary">${e(entry.summary)}</p><div class="document-role">My role: ${e(entry.role)}</div><div class="prose">${entry.html}</div></article>`, status: `${entry.type} · ${entry.role}` };
+    const isNepstalgia = entry.id === 'nepstalgia';
+    const entryHTML = isNepstalgia
+      ? entry.html.replace(/<a href="https:\/\/www\.instagram\.com\/nepstalgia\/?"[^>]*>[^<]*<\/a>/, `<a class="instagram-button" href="https://www.instagram.com/nepstalgia/" target="_blank" rel="noopener noreferrer">${icon('instagram')}<span>Visit Nepstalgia on Instagram</span><span class="instagram-arrow" aria-hidden="true">↗</span></a>`)
+      : entry.html;
+    return { title: entry.title, icon: entry.icon, body: `<article class="document">${isNepstalgia ? '' : `<div class="eyebrow">${e(entry.type)}</div>`}<h1>${e(entry.title)}</h1><p class="document-summary">${e(entry.summary)}</p>${isNepstalgia ? '' : `<div class="document-role">My role: ${e(entry.role)}</div>`}<div class="prose">${entryHTML}</div></article>`, status: isNepstalgia ? 'Nepstalgia' : `${entry.type} · ${entry.role}` };
   }
 
   function renderDesktop() {
-    const links = [{ id: 'about', title: 'About Me', icon: 'person' }, { id: 'work', title: 'Work', icon: 'folder' }, ...entries.map(entry => ({ id: entry.id, title: entry.short_title || entry.title, icon: entry.icon })), { id: 'writing', title: 'Writing', icon: 'writing' }, { id: 'contact', title: 'Contact', icon: 'mail' }, ...shortcuts];
+    const links = [{ id: 'about', title: 'About Me', icon: 'person' }, { id: 'work', title: 'Work', icon: 'folder' }, ...featured.map(entry => ({ id: entry.id, title: entry.short_title || entry.title, icon: entry.icon })), { id: 'writing', title: 'Writing & talks', icon: 'writing' }, { id: 'contact', title: 'Contact', icon: 'mail' }, ...shortcuts];
     document.querySelector('#desktop').innerHTML = `<nav class="desktop-icons" aria-label="Desktop icons">${links.map(link => shortcutLink(link, 'desktop-icon')).join('')}</nav><div class="wallpaper-mark" aria-hidden="true">nobel<br>rimal</div>`;
-    document.querySelector('#start-menu').innerHTML = links.map(link => shortcutLink(link, 'start-item')).join('');
+    const otherWork = entries.filter(entry => !entry.featured).map(entry => ({ id: entry.id, title: entry.short_title || entry.title, icon: entry.icon }));
+    document.querySelector('#start-menu').innerHTML = [...links, ...otherWork].map(link => shortcutLink(link, 'start-item')).join('');
   }
 
   function updateAddress(id) {
@@ -115,7 +133,7 @@
     el.setAttribute('aria-label', spec.title);
     el.tabIndex = -1;
     el.dataset.window = id;
-    el.innerHTML = `<header class="titlebar">${icon(spec.icon)}<span class="window-title">${e(spec.title)}</span><div class="window-controls"><button class="window-control bevel" data-action="minimise" aria-label="Minimise ${e(spec.title)}"><span class="minimise-mark" aria-hidden="true"></span></button><button class="window-control bevel" data-action="maximise" aria-label="Maximise ${e(spec.title)}">□</button><button class="window-control bevel" data-action="close" aria-label="Close ${e(spec.title)}">×</button></div></header><nav class="window-menubar" aria-label="Window navigation"><button class="menu-button" data-open="about">About Me</button><button class="menu-button" data-open="work">Work</button><button class="menu-button" data-open="writing">Writing</button><button class="menu-button" data-open="contact">Contact</button></nav><div class="window-main inset">${spec.body}</div><footer class="statusbar"><span>${e(spec.status)}</span><span>${e(about.location)} · ${e(about.name)}</span></footer>`;
+    el.innerHTML = `<header class="titlebar">${icon(spec.icon)}<span class="window-title">${e(spec.title)}</span><div class="window-controls"><button class="window-control bevel" data-action="minimise" aria-label="Minimise ${e(spec.title)}"><span class="minimise-mark" aria-hidden="true"></span></button><button class="window-control bevel" data-action="maximise" aria-label="Maximise ${e(spec.title)}">□</button><button class="window-control bevel" data-action="close" aria-label="Close ${e(spec.title)}">×</button></div></header><nav class="window-menubar" aria-label="Window navigation"><button class="menu-button" data-open="about">About Me</button><button class="menu-button" data-open="work">Work</button><button class="menu-button" data-open="writing">Writing & talks</button><button class="menu-button" data-open="contact">Contact</button></nav><div class="window-main inset">${spec.body}</div><footer class="statusbar"><span>${e(spec.status)}</span><span>${e(about.location)} · ${e(about.name)}</span></footer>`;
     document.querySelector('#windows').append(el);
     windows.set(id, { element: el, spec });
     el.addEventListener('pointerdown', () => { if (active !== id) focusWindow(id); });
@@ -138,7 +156,7 @@
       updateAddress(null);
       renderTaskbar();
       const target = [...document.querySelectorAll('.desktop-icon')].find(button => button.dataset.open === id);
-      target?.focus();
+      (target || document.querySelector('.desktop-icon[data-open="work"]'))?.focus();
     }
     document.querySelector('#announcer').textContent = `${item.spec.title} closed`;
   }
@@ -199,6 +217,7 @@
   }
 
   function renderSwitcher() {
+    if (!localPreview) return;
     document.querySelector('#prototype-controls').innerHTML = `<span class="preview-badge">DESIGN<br>PREVIEW</span><button class="switch-button" data-switch="-1" aria-label="Previous design">←</button><span class="variant-label"><strong>${variant} · ${variants[variant]}</strong><small>Draft copy · ${entries.length} Markdown entries</small></span><button class="switch-button" data-switch="1" aria-label="Next design">→</button><button class="phone-button" id="phone-toggle">${params.has('phone') ? 'Desktop' : 'Phone'}</button><span class="state-label">About Me open</span>`;
     if (params.has('phone') && !params.has('embed')) {
       const frame = document.createElement('div');
@@ -212,6 +231,12 @@
   }
 
   document.addEventListener('click', event => {
+    const internalLink = event.target.closest('a[href^="#work/"]');
+    if (internalLink && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      openWindow(internalLink.getAttribute('href').slice(6));
+      return;
+    }
     if (event.target.closest('a[data-shortcut]')) {
       document.querySelector('#start-menu').hidden = true;
       renderTaskbar();
@@ -247,7 +272,7 @@
 
   document.addEventListener('keydown', event => {
     if (event.target.closest('input, textarea, [contenteditable]')) return;
-    if (!params.has('embed') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    if (localPreview && !params.has('embed') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
       event.preventDefault();
       switchVariant(event.key === 'ArrowLeft' ? -1 : 1);
     }
@@ -255,6 +280,11 @@
       document.querySelector('#start-menu').hidden = true;
       if (active) closeWindow(active);
     }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.startsWith('#work/') ? location.hash.slice(6) : 'about';
+    openWindow(id);
   });
 
   mobile.addEventListener('change', () => {

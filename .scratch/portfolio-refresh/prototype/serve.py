@@ -22,6 +22,8 @@ def inline(text):
                   r'<img src="\2" alt="\1" loading="lazy">', text)
     text = re.sub(r'\[([^\]]+)\]\((https?://[^\s)]+)\)',
                   r'<a href="\2" target="_blank" rel="noopener noreferrer">\1 ↗</a>', text)
+    text = re.sub(r'\[([^\]]+)\]\((#work/[a-z0-9-]+)\)',
+                  r'<a href="\2">\1</a>', text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
     text = re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)', r'<em>\1</em>', text)
     return text
@@ -85,7 +87,18 @@ def content():
     entries = [read_entry(path) for path in (ROOT / 'content/work').glob('*.md')]
     entries = [entry for entry in entries if entry.get('visible', True)]
     entries.sort(key=lambda entry: (entry.get('order', 100), entry['title']))
-    return {'about': read_entry(ROOT / 'content/about.md'), 'entries': entries}
+    skills = [read_entry(path) for path in (ROOT / 'content/skills').glob('*.md')]
+    skills = [skill for skill in skills if skill.get('visible', True)]
+    skills.sort(key=lambda skill: (skill.get('order', 100), skill['title']))
+    return {
+        'about': read_entry(ROOT / 'content/about.md'),
+        'entries': entries,
+        'skills': skills,
+        'pages': {
+            name: read_entry(ROOT / f'content/{name}.md')
+            for name in ('writing', 'contact')
+        },
+    }
 
 
 def export_content():

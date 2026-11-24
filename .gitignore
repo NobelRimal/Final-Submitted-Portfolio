@@ -21,4 +21,7 @@ venv/
 # Generated from the Markdown content by serve.py
 /.scratch/portfolio-refresh/prototype/dist/content.js
 
+# Netlify build output and local state
+/.netlify/
+
 # Keep .scratch planning, handwritten dist source, assets, and screenshots tracked.

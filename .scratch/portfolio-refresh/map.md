@@ -10,6 +10,7 @@ An agreed design, content, and interaction plan to update nobelrimal.com as a di
 
 ### Continuity
 
+- On 25 October 2026, Nobel supplied the CV context and asked for implementation. The local content update is complete with fifteen entries, Writing & talks, Contact and five skill lists. The local handoff ticket is resolved. Live hosting remains unverified and no deployment was made.
 - Read [HANDOFF.md](../../HANDOFF.md) for the current implementation and remaining inputs, and [SESSION_LOG.md](../../SESSION_LOG.md) for the work history.
 - Nobel selected **Layout B: Research directory** after the A/B/C comparison on 20 October 2026. B is now the local prototype's default. A and C remain available as design references.
 - The desktop now has name-only wallpaper, LinkedIn/meeting/CV shortcuts, and black window-control symbols. CV still needs a destination. These changes are local; the live site has not been updated.
@@ -56,6 +57,7 @@ An agreed design, content, and interaction plan to update nobelrimal.com as a di
 
 <!-- Link resolved child tickets here. The initial requirements above came from the planning conversation. -->
 
+- [Agree the Portfolio Handoff and Readiness Checks](issues/05-build-and-validation.md): local implementation, Markdown editing, evidence separation and browser checks completed on 25 October 2026. Public release is separate.
 - [Choose the Mobile Desktop Experience](issues/01-mobile-experience.md) — retain the retro styling with one maximised window at a time and a return to desktop icons on close.
 - [Choose the Work That Demonstrates Research Quality](issues/03-featured-work.md) — lead with MemePack HQ and Nepal protest meme research; start the editable collection with TOP experience and the MP election campaign alongside it.
 - [Shape the Desktop and About Me Window](issues/04-desktop-layout.md) — choose Layout B and preserve the reviewed prototype on GitHub.

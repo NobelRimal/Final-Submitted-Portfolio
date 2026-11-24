@@ -2,6 +2,7 @@
 title: Your entry title
 short_title: Short icon label
 type: Experience
+category: Experience
 role: Your role
 summary: One sentence explaining the work.
 icon: folder
