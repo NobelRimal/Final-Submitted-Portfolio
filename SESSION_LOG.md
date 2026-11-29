@@ -249,3 +249,5 @@ Rebuilt the snapshot with `python3 .scratch/portfolio-refresh/prototype/serve.py
 Compared published content with the brief and the previous archive. The export contains all 79 required narrative paragraphs, 17 external links from the narrative, 12 checkpoints and all 18 previous archive destinations. An isolated add/remove test changed the chapter and work collections without editing layout code. The nine-file public export excludes tests, screenshots, standalone artwork and private records.
 
 Before the release, the HTML, JavaScript and CSS served by Netlify on nobelrimal.net matched the earlier GitHub production build. The domain already pointed to the existing site.
+
+Pushed `aff4bf3` to `NobelRimal/personal-website` on `main`. Netlify served the new reader after the push. Verified HTTP 200 and matching SHA-256 hashes for all nine public files. Ran `node .scratch/portfolio-refresh/prototype/tests/journey.cjs https://nobelrimal.net/` against the live HTTPS site. The desktop, 320px and 390px browser checks passed. [Open the live Journey](https://nobelrimal.net/#journey).

@@ -15,7 +15,7 @@ Journey opens *The Internet as a Story* from the desktop, the Start menu or the 
 
 Edit the narrative in `prototype/content/journey.md` and `prototype/content/journey/*.md` under `.scratch/portfolio-refresh/`. The twelve shared publication records are in `content/publications.json`. The reader, its styles and the original symbolic SVG scenes are in `dist/journey-*` and `dist/journey.css`. The neutral Factions avatar is provisional. The original Homie Minister collage was absent, so that checkpoint uses its article link. Add the original image if recovered. The CIJ talk has no supplied event link. Exit 11 lists the essay on printed page 286. The Issuu viewer restricted direct access.
 
-The production export passed Chromium checks at 1440, 390 and 320 CSS pixels, including chapter history, window controls, the archive, all fifteen work entries and reduced motion. Test details and release evidence are in the session log.
+Release `aff4bf3` is live at [nobelrimal.net/#journey](https://nobelrimal.net/#journey). All nine public files matched the local build byte for byte. The live site and the local export both passed Chromium checks at 1440, 390 and 320 CSS pixels, including chapter history, window controls, the archive, all fifteen work entries and reduced motion. Test details and release evidence are in the session log.
 
 ## Confirmed Direction
 
