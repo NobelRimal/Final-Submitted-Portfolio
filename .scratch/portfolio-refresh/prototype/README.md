@@ -24,6 +24,7 @@ Use the desktop icons, Start menu, work links, and taskbar to open or restore wi
 
 - Edit the introduction in `content/about.md`.
 - Edit Writing & talks in `content/writing.md` and Contact in `content/contact.md`.
+- Edit Journey in `content/journey.md` and `content/journey/*.md`. Each chapter filename is its shareable ID. Its header sets the title, period, short index label and reading order. Use `@publication id` on a separate line to include a record from `content/publications.json` in Journey or Writing & talks.
 - Edit expandable skill examples in `content/skills/*.md`. They link to the existing work pages.
 - Edit a work entry in `content/work/<slug>.md`.
 - Add an entry by copying `content/entry-template.md` into `content/work/` with a unique filename.
@@ -63,6 +64,16 @@ python3 .scratch/portfolio-refresh/prototype/build_netlify.py
 The build creates `.netlify/portfolio-dist/`. Netlify uses the same command and publish directory from `netlify.toml`. Only the selected Layout B files and generated public content are published. The private `private-review/` folder is outside the publish directory.
 
 The prototype uses Python's standard library and plain HTML, CSS, and JavaScript. No dependencies or accounts are required. Do not deploy the prototype switcher or treat the draft content as final copy.
+
+### Test Journey
+
+With Playwright and Chromium available, run the browser regression from the repository root:
+
+```sh
+node .scratch/portfolio-refresh/prototype/tests/journey.cjs http://127.0.0.1:8766/
+```
+
+The same script accepts the file URL of the exported `index.html` or the HTTPS address of the live desktop. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use an existing Chromium executable.
 
 ## Private records
 

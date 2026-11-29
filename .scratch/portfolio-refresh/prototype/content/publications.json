@@ -1,0 +1,87 @@
+{
+  "ronb": {
+    "title": "RONB's media model, decade in the making",
+    "url": "https://nepalitimes.com/ronbs-media-model-decade-in-the-making",
+    "outlet": "Nepali Times",
+    "date": "14 July 2022",
+    "description": "Media analysis"
+  },
+  "exit-11": {
+    "title": "It’s not “just a meme, bro”: The Influence of Casteist Memes and Their Role in Creating Ideological Echo Chambers",
+    "url": "https://issuu.com/electrastreet/docs/iss5_6_exit11_single_pages",
+    "outlet": "Exit 11",
+    "date": "",
+    "description": "Issues 05/06 · Printed page 286 · Nobel Prasad Rimal"
+  },
+  "meditation": {
+    "title": "i sat still for 100 hours and met my algorithm",
+    "url": "https://substack.com/@cubbycalam/p-165775267",
+    "outlet": "Substack",
+    "date": "12 June 2025",
+    "description": "Personal essay",
+    "subtitle": "How a meditation technique from 2,500 years ago felt eerily like being online today."
+  },
+  "memelord": {
+    "title": "Aura Farming Against The State",
+    "url": "https://www.memelord.blog/p/nepal-protest-memes",
+    "outlet": "Memelord Magazine",
+    "date": "22 October 2025",
+    "description": "First-hand account"
+  },
+  "meme-movements": {
+    "title": "Meme movements",
+    "url": "https://nepalitimes.com/meme-movements",
+    "outlet": "Nepali Times",
+    "date": "22 November 2025",
+    "description": "Comparative political analysis"
+  },
+  "ai-election": {
+    "title": "Nepal’s AI-generated election",
+    "url": "https://nepalitimes.com/nepal-s-ai-generated-election",
+    "outlet": "Nepali Times",
+    "date": "30 January 2026",
+    "description": "Emerging technology and political communication"
+  },
+  "cij": {
+    "title": "Digital Maasu Bhaat: Editorial Authority in a Decentralized World",
+    "url": "",
+    "outlet": "CIJ Nepal",
+    "date": "February 2026",
+    "description": "Invited talk"
+  },
+  "tough-talk": {
+    "title": "यसपालिको चुनावमा डिजिटल मासुभात ! #digitalmedia TOUGH talk with GenZ Analyst Nobel Rimal",
+    "url": "https://www.youtube.com/watch?v=0xM6gHBJCts",
+    "outlet": "TOUGH talk with Dil Bhusan Pathak",
+    "date": "10 February 2026",
+    "description": "Long-form interview"
+  },
+  "spot-ai": {
+    "title": "Spot AI generated election videos",
+    "url": "https://nepalitimes.com/spot-ai-generated-election-videos",
+    "outlet": "Nepali Times",
+    "date": "27 February 2026",
+    "description": "Public education"
+  },
+  "campaign": {
+    "title": "Nobody ran the campaign. That is why it worked.",
+    "url": "https://nepalitimes.com/nobody-ran-the-campaign-that-is-why-it-worked",
+    "outlet": "Nepali Times",
+    "date": "10 March 2026",
+    "description": "Political communication · Digital strategy"
+  },
+  "aura": {
+    "title": "When Aura meets Audit",
+    "url": "https://nepalitimes.com/when-aura-meets-audit",
+    "outlet": "Nepali Times",
+    "date": "22 April 2026",
+    "description": "Digital culture and political accountability"
+  },
+  "disaster": {
+    "title": "The content-ification of disaster",
+    "url": "https://nepalitimes.com/the-content-ification-of-disaster",
+    "outlet": "Nepali Times",
+    "date": "17 October 2026",
+    "description": "Long-form personal essay · Nuwakot, Nepal"
+  }
+}

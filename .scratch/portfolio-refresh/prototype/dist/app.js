@@ -5,7 +5,7 @@
   const localPreview = ['localhost', '127.0.0.1'].includes(location.hostname) || location.protocol === 'file:';
   const variant = localPreview && Object.hasOwn(variants, params.get('variant')) ? params.get('variant') : 'B';
   let data = window.PORTFOLIO_CONTENT;
-  if (location.protocol.startsWith('http')) {
+  if (localPreview && location.protocol.startsWith('http')) {
     try {
       const response = await fetch('/api/content', { cache: 'no-store' });
       if (response.ok) data = await response.json();
@@ -16,6 +16,10 @@
   const featured = entries.filter(entry => entry.featured);
   const mobile = matchMedia('(max-width: 700px)');
   const windows = new Map();
+  const desktopTitle = document.title;
+  const description = document.createElement('meta');
+  description.name = 'description';
+  document.head.append(description);
   let active = null;
   let layer = 10;
   const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -29,6 +33,7 @@
   if (params.has('embed')) document.body.classList.add('embedded');
 
   const drawings = {
+    journey: window.JourneyArt?.mapDrawing,
     folder: '<path d="M2 9h12l3 4h13v17H2z" fill="#222"/><path d="M3 10h10l3 4h13v14H3z" fill="#cf9d27"/><path d="M4 16h27l-4 13H1z" fill="#ffe786" stroke="#222"/><path d="M5 17h24l-1 2H4z" fill="#fff6bb"/>',
     person: '<path d="M3 4h26v22H3zM12 26h9v3h5v2H7v-2h5z" fill="#252525"/><path d="M4 5h24v19H4z" fill="#c0c0c0"/><path d="M6 7h20v14H6z" fill="#000080"/><path d="M13 8h7v7h-7z" fill="#ffcf99"/><path d="M10 16h13v5H10z" fill="#52b4bc"/><path d="M12 8h9v3h-9z" fill="#322e2e"/><path d="M4 5h24v2H4z" fill="#fff"/>',
     research: '<circle cx="16" cy="15" r="12" fill="#e6f9ed" stroke="#17203e" stroke-width="2"/><ellipse cx="16" cy="15" rx="5" ry="12" fill="none" stroke="#568cb4"/><path d="M4 15h24M6 9h20M6 21h20" stroke="#568cb4"/><path d="M9 6h6v3h-3v4H7v-3h2zM18 16h8v5h-4v4h-4z" fill="#409673"/><path d="M24 23l7 7" stroke="#1f1f1f" stroke-width="5"/><path d="M25 23l6 6" stroke="#b5b5b5" stroke-width="2"/>',
@@ -75,6 +80,12 @@
   }
 
   function getWindowContent(id) {
+    if (id === 'journey') return {
+      title: `Journey — ${data.journey.title}`,
+      icon: 'journey',
+      body: window.JourneyReader.render(data.journey),
+      status: data.journey.title,
+    };
     if (id === 'about') return { title: 'About Me', icon: 'person', body: ({ A: VariantA, B: VariantB, C: VariantC })[variant](), about: true, status: 'A few things about Nobel Rimal' };
     if (id === 'work') return { title: 'Work', icon: 'folder', body: `<section class="work-directory"><div class="eyebrow">Research, projects & experience</div><h1>Work</h1><p>Open an entry for my part in the work and what came out of it.</p>${workDirectory()}</section>`, status: `${entries.length} work entries` };
     if (id === 'writing' || id === 'contact') {
@@ -94,19 +105,32 @@
   }
 
   function renderDesktop() {
-    const links = [{ id: 'about', title: 'About Me', icon: 'person' }, { id: 'work', title: 'Work', icon: 'folder' }, ...featured.map(entry => ({ id: entry.id, title: entry.short_title || entry.title, icon: entry.icon })), { id: 'writing', title: 'Writing & talks', icon: 'writing' }, { id: 'contact', title: 'Contact', icon: 'mail' }, ...shortcuts];
+    const links = [{ id: 'journey', title: 'Journey', icon: 'journey' }, { id: 'about', title: 'About Me', icon: 'person' }, { id: 'work', title: 'Work', icon: 'folder' }, ...featured.map(entry => ({ id: entry.id, title: entry.short_title || entry.title, icon: entry.icon })), { id: 'writing', title: 'Writing & talks', icon: 'writing' }, { id: 'contact', title: 'Contact', icon: 'mail' }, ...shortcuts];
     document.querySelector('#desktop').innerHTML = `<nav class="desktop-icons" aria-label="Desktop icons">${links.map(link => shortcutLink(link, 'desktop-icon')).join('')}</nav><div class="wallpaper-mark" aria-hidden="true">nobel<br>rimal</div>`;
     const otherWork = entries.filter(entry => !entry.featured).map(entry => ({ id: entry.id, title: entry.short_title || entry.title, icon: entry.icon }));
     document.querySelector('#start-menu').innerHTML = [...links, ...otherWork].map(link => shortcutLink(link, 'start-item')).join('');
   }
 
-  function updateAddress(id) {
+  function updateAddress(id, mode = 'push') {
+    const isJourney = id === 'journey';
+    const chapter = isJourney && data.journey.chapters.find(part => part.id === windows.get(id).chapter);
+    document.title = isJourney
+      ? [chapter?.title, data.journey.title, about.name].filter(Boolean).join(' — ')
+      : desktopTitle;
+    description.content = isJourney
+      ? `Nobel Rimal’s internet autobiography. ${chapter?.title || data.journey.title}.`
+      : about.summary;
+    if (mode === 'none') return;
+
     const url = new URL(location.href);
-    url.hash = id && !['about'].includes(id) ? `work/${encodeURIComponent(id)}` : '';
-    history.replaceState(null, '', url);
+    if (isJourney) url.hash = chapter ? `journey/${chapter.id}` : 'journey';
+    else url.hash = id && id !== 'about' ? `work/${encodeURIComponent(id)}` : '';
+    const desktopOnly = id === null;
+    if (url.href === location.href && desktopOnly === Boolean(history.state?.desktopOnly)) return;
+    history[mode === 'replace' ? 'replaceState' : 'pushState']({ desktopOnly }, '', url);
   }
 
-  function focusWindow(id, moveFocus = false) {
+  function focusWindow(id, moveFocus = false, historyMode = 'push') {
     const item = windows.get(id);
     if (!item) return;
     item.element.hidden = false;
@@ -114,39 +138,62 @@
     item.element.style.zIndex = ++layer;
     windows.forEach((window, key) => window.element.classList.toggle('inactive', key !== active));
     if (moveFocus) item.element.focus({ preventScroll: true });
-    updateAddress(id);
+    updateAddress(id, historyMode);
     renderTaskbar();
   }
 
-  function openWindow(id, moveFocus = true) {
+  function openWindow(id, moveFocus = true, historyMode = 'push', chapter) {
+    document.querySelector('#start-menu').hidden = true;
+    if (windows.has(id)) {
+      const item = windows.get(id);
+      if (chapter !== undefined) item.chapter = chapter;
+      focusWindow(id, moveFocus, historyMode);
+      if (chapter !== undefined) item.reader?.go(chapter, moveFocus);
+      return;
+    }
     const spec = getWindowContent(id);
     if (!spec) return;
-    document.querySelector('#start-menu').hidden = true;
-    if (windows.has(id)) return focusWindow(id, moveFocus);
     if (mobile.matches) {
-      windows.forEach(item => item.element.remove());
-      windows.clear();
+      windows.forEach((_, key) => removeWindow(key));
     }
     const el = document.createElement('section');
     el.className = `window ${spec.about ? 'about-window' : 'content-window'}`;
+    if (id === 'journey') el.classList.add('journey-window');
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', spec.title);
     el.tabIndex = -1;
     el.dataset.window = id;
-    el.innerHTML = `<header class="titlebar">${icon(spec.icon)}<span class="window-title">${e(spec.title)}</span><div class="window-controls"><button class="window-control bevel" data-action="minimise" aria-label="Minimise ${e(spec.title)}"><span class="minimise-mark" aria-hidden="true"></span></button><button class="window-control bevel" data-action="maximise" aria-label="Maximise ${e(spec.title)}">□</button><button class="window-control bevel" data-action="close" aria-label="Close ${e(spec.title)}">×</button></div></header><nav class="window-menubar" aria-label="Window navigation"><button class="menu-button" data-open="about">About Me</button><button class="menu-button" data-open="work">Work</button><button class="menu-button" data-open="writing">Writing & talks</button><button class="menu-button" data-open="contact">Contact</button></nav><div class="window-main inset">${spec.body}</div><footer class="statusbar"><span>${e(spec.status)}</span><span>${e(about.location)} · ${e(about.name)}</span></footer>`;
+    el.innerHTML = `<header class="titlebar">${icon(spec.icon)}<span class="window-title">${e(spec.title)}</span><div class="window-controls"><button class="window-control bevel" data-action="minimise" aria-label="Minimise ${e(spec.title)}"><span class="minimise-mark" aria-hidden="true"></span></button><button class="window-control bevel" data-action="maximise" aria-label="Maximise ${e(spec.title)}">□</button><button class="window-control bevel" data-action="close" aria-label="Close ${e(spec.title)}">×</button></div></header><nav class="window-menubar" aria-label="Window navigation"><button class="menu-button" data-open="about">About Me</button><button class="menu-button" data-open="journey">Journey</button><button class="menu-button" data-open="work">Work</button><button class="menu-button" data-open="writing">Writing & talks</button><button class="menu-button" data-open="contact">Contact</button></nav><div class="window-main inset">${spec.body}</div><footer class="statusbar"><span>${e(spec.status)}</span><span>${e(about.location)} · ${e(about.name)}</span></footer>`;
     document.querySelector('#windows').append(el);
-    windows.set(id, { element: el, spec });
+    const item = { element: el, spec, chapter: chapter || '' };
+    windows.set(id, item);
     el.addEventListener('pointerdown', () => { if (active !== id) focusWindow(id); });
     wireDrag(el);
-    focusWindow(id, moveFocus);
+    if (id === 'journey') {
+      item.reader = window.JourneyReader.mount(el, data.journey, current => {
+        if (el.hidden || !el.isConnected) return;
+        item.chapter = current;
+        if (active === id) updateAddress(id, 'replace');
+      });
+      item.chapter = chapter || '';
+    }
+    focusWindow(id, moveFocus, historyMode);
+    if (chapter !== undefined) item.reader?.go(chapter, moveFocus);
     document.querySelector('#announcer').textContent = `${spec.title} opened`;
+  }
+
+  function removeWindow(id) {
+    const item = windows.get(id);
+    item.reader?.destroy();
+    item.element.remove();
+    windows.delete(id);
+    if (active === id) active = null;
   }
 
   function closeWindow(id) {
     const item = windows.get(id);
     if (!item) return;
-    item.element.remove();
-    windows.delete(id);
+    removeWindow(id);
     const remaining = [...windows.entries()].filter(([, value]) => !value.element.hidden);
     if (remaining.length) {
       remaining.sort((a, b) => Number(b[1].element.style.zIndex) - Number(a[1].element.style.zIndex));
@@ -167,8 +214,13 @@
     item.element.hidden = true;
     active = null;
     const remaining = [...windows.entries()].filter(([, value]) => !value.element.hidden);
-    if (remaining.length) focusWindow(remaining.at(-1)[0]);
-    else { updateAddress(null); renderTaskbar(); }
+    remaining.sort((a, b) => Number(b[1].element.style.zIndex) - Number(a[1].element.style.zIndex));
+    if (remaining.length) focusWindow(remaining[0][0], true);
+    else {
+      updateAddress(null);
+      renderTaskbar();
+      document.querySelector(`[data-task="${CSS.escape(id)}"]`)?.focus();
+    }
   }
 
   function renderTaskbar() {
@@ -231,10 +283,12 @@
   }
 
   document.addEventListener('click', event => {
-    const internalLink = event.target.closest('a[href^="#work/"]');
+    const internalLink = event.target.closest('a[href^="#work/"], a[href="#journey"], a[href^="#journey/"]');
     if (internalLink && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
-      openWindow(internalLink.getAttribute('href').slice(6));
+      const hash = internalLink.getAttribute('href');
+      if (hash.startsWith('#work/')) openWindow(hash.slice(6));
+      else openWindow('journey', true, 'push', journeyChapter(hash));
       return;
     }
     if (event.target.closest('a[data-shortcut]')) {
@@ -271,8 +325,8 @@
   });
 
   document.addEventListener('keydown', event => {
-    if (event.target.closest('input, textarea, [contenteditable]')) return;
-    if (localPreview && !params.has('embed') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    if (event.defaultPrevented || event.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (localPreview && active !== 'journey' && !params.has('embed') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
       event.preventDefault();
       switchVariant(event.key === 'ArrowLeft' ? -1 : 1);
     }
@@ -282,21 +336,46 @@
     }
   });
 
-  window.addEventListener('hashchange', () => {
-    const id = location.hash.startsWith('#work/') ? location.hash.slice(6) : 'about';
-    openWindow(id);
-  });
+  function journeyChapter(hash) {
+    const slug = hash.slice('#journey/'.length);
+    return data.journey.chapters.find(part => part.id === slug)?.id || '';
+  }
+
+  function followAddress(moveFocus = true) {
+    const hash = location.hash;
+    if (!hash && history.state?.desktopOnly) {
+      windows.forEach((item, id) => { if (!item.element.hidden) removeWindow(id); });
+      updateAddress(null, 'none');
+      renderTaskbar();
+      if (moveFocus) document.querySelector('.desktop-icon')?.focus();
+      return;
+    }
+    const journey = hash === '#journey' || hash.startsWith('#journey/');
+    let id = journey ? 'journey' : 'about';
+    if (hash.startsWith('#work/')) {
+      const slug = hash.slice(6);
+      const valid = ['writing', 'work', 'contact', 'about', ...shortcuts.map(item => item.id)];
+      if (valid.includes(slug) || entries.some(entry => entry.id === slug)) id = slug;
+    }
+    const chapter = journey ? journeyChapter(hash) : undefined;
+    if (active !== id || (journey && windows.get(id)?.chapter !== chapter)) {
+      openWindow(id, moveFocus, 'none', chapter);
+    }
+    updateAddress(id, 'replace');
+  }
+
+  window.addEventListener('popstate', () => followAddress());
+  window.addEventListener('hashchange', () => followAddress());
 
   mobile.addEventListener('change', () => {
-    if (mobile.matches && active) {
-      windows.forEach((item, id) => { if (id !== active) { item.element.remove(); windows.delete(id); } });
+    if (mobile.matches) {
+      windows.forEach((_, id) => { if (id !== active) removeWindow(id); });
       renderTaskbar();
     }
   });
   renderDesktop();
   renderSwitcher();
-  const initialId = location.hash.startsWith('#work/') ? decodeURIComponent(location.hash.slice(6)) : 'about';
-  openWindow('about', false);
-  if (initialId !== 'about') openWindow(initialId, false);
+  if (!mobile.matches && location.hash) openWindow('about', false, 'none');
+  followAddress(false);
   setInterval(renderTaskbar, 60000);
 })();

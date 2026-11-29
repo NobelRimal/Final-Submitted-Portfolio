@@ -1,0 +1,47 @@
+.j-art-icon,
+.j-art-world,
+.j-art-scene {
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.j-art-icon { flex: none; }
+.j-art-world,
+.j-art-scene { width: 100%; height: auto; }
+.j-art-album { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey-album[data-in-view="true"] .j-album-start {
+    animation: journey-first-photo 650ms;
+  }
+  .journey-album[data-in-view="true"] .j-album-end {
+    animation: journey-last-photo 650ms;
+  }
+  [data-in-view="true"] .j-art-arrive,
+  .scene-active .j-art-arrive,
+  .j-art-current {
+    animation: journey-settle 240ms steps(3, end) both;
+  }
+  [data-in-view="true"] .j-art-nepstalgia .j-art-echo,
+  .scene-active .j-art-nepstalgia .j-art-echo,
+  .j-art-world.j-art-nepstalgia .j-art-echo {
+    animation: journey-diverge 280ms steps(1, end) both;
+  }
+  .j-art-attention .j-art-arrive,
+  .j-art-attention .j-art-current,
+  .j-art-disaster .j-art-arrive,
+  .j-art-disaster .j-art-current { animation: none; }
+}
+
+@keyframes journey-first-photo { from, to { visibility: visible; } }
+@keyframes journey-last-photo { from, to { visibility: hidden; } }
+@keyframes journey-settle {
+  from { translate: 0 -3px; opacity: 0.65; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes journey-diverge {
+  0% { translate: 3px 0; }
+  34% { translate: -2px 1px; }
+  70% { translate: 1px 0; }
+  100% { translate: 0 0; }
+}

@@ -29,13 +29,34 @@ def inline(text):
     return text
 
 
-def markdown(body):
+def publication_html(key, publications, *, list_item=False, journey=False):
+    item = publications[key]
+    title = item.get('subtitle', item['title']) if journey else item['title']
+    label = html.escape(title)
+    url = item['url']
+    if url:
+        if not re.fullmatch(r'https?://[^\s"<>]+', url):
+            raise ValueError(f'Invalid publication URL for {key}')
+        label = f'<a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{label} ↗</a>'
+    if list_item:
+        return f'{label}, {html.escape(item["date"])}.'
+    details = ' · '.join(filter(None, [item['outlet'], item['date'], item['description']]))
+    css = 'journey-source' if journey else 'publication-source'
+    return (f'<p class="{css}" data-publication="{html.escape(key)}"><strong>{label}</strong>'
+            f'<br><small>{html.escape(details)}</small></p>')
+
+
+def markdown(body, publications=None, journey=False):
     output, paragraph, in_list = [], [], False
+    beat = None
 
     def flush():
+        nonlocal beat
         if paragraph:
-            output.append('<p>' + inline(' '.join(paragraph)) + '</p>')
+            cue = f' data-journey-beat="{beat}"' if beat else ''
+            output.append(f'<p{cue}>' + inline(' '.join(paragraph)) + '</p>')
             paragraph.clear()
+            beat = None
 
     for line in body.strip().splitlines():
         if not line.strip():
@@ -43,12 +64,26 @@ def markdown(body):
             if in_list:
                 output.append('</ul>')
                 in_list = False
+        elif journey and re.fullmatch(r'@beat [a-z0-9-]+', line):
+            flush()
+            beat = line.split()[1]
         elif line.startswith('- '):
             flush()
             if not in_list:
                 output.append('<ul>')
                 in_list = True
-            output.append('<li>' + inline(line[2:]) + '</li>')
+            item = line[2:]
+            if publications is not None and item.startswith('@publication '):
+                item_html = publication_html(item.split()[1], publications, list_item=True)
+            else:
+                item_html = inline(item)
+            output.append('<li>' + item_html + '</li>')
+        elif publications is not None and line.startswith('@publication '):
+            flush()
+            if in_list:
+                output.append('</ul>')
+                in_list = False
+            output.append(publication_html(line.split()[1], publications, journey=journey))
         elif line.startswith('#'):
             flush()
             if in_list:
@@ -64,7 +99,7 @@ def markdown(body):
     return '\n'.join(output)
 
 
-def read_entry(path):
+def read_entry(path, publications=None, journey=False):
     text = path.read_text(encoding='utf-8')
     meta = {}
     body = text
@@ -76,14 +111,18 @@ def read_entry(path):
                 value = value.strip()
                 if value in ('true', 'false'):
                     value = value == 'true'
-                elif value.isdigit():
+                elif value.isdigit() and key.strip() != 'period':
                     value = int(value)
                 meta[key.strip()] = value
-    meta.update(id=path.stem, html=markdown(body))
+    meta.update(id=path.stem, html=markdown(body, publications, journey))
     return meta
 
 
 def content():
+    publications = json.loads((ROOT / 'content/publications.json').read_text(encoding='utf-8'))
+    journey = read_entry(ROOT / 'content/journey.md')
+    chapters = [read_entry(path, publications, journey=True) for path in (ROOT / 'content/journey').glob('*.md')]
+    journey['chapters'] = sorted(chapters, key=lambda chapter: chapter['order'])
     entries = [read_entry(path) for path in (ROOT / 'content/work').glob('*.md')]
     entries = [entry for entry in entries if entry.get('visible', True)]
     entries.sort(key=lambda entry: (entry.get('order', 100), entry['title']))
@@ -94,9 +133,10 @@ def content():
         'about': read_entry(ROOT / 'content/about.md'),
         'entries': entries,
         'skills': skills,
+        'journey': journey,
         'pages': {
-            name: read_entry(ROOT / f'content/{name}.md')
-            for name in ('writing', 'contact')
+            'writing': read_entry(ROOT / 'content/writing.md', publications),
+            'contact': read_entry(ROOT / 'content/contact.md'),
         },
     }
 

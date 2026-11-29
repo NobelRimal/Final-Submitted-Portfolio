@@ -1,12 +1,21 @@
 # Portfolio Agent Handoff
 
-Last updated: 24 November 2026, Asia/Kathmandu.
+Last updated: 29 November 2026, Asia/Kathmandu.
 
 ## Start Here
 
 This is the continuity record for `/Users/nobelrimal/Documents/ChatGPT/personal website`. Read this file, [SESSION_LOG.md](SESSION_LOG.md), and [AGENTS.md](AGENTS.md) before continuing. The [planning map](.scratch/portfolio-refresh/map.md) holds the decision tickets; [CONTEXT.md](CONTEXT.md) defines shared terms.
 
-The current deliverable is the **Windows 98 portfolio with a local design preview and a static Netlify build**. Commit `448525a` was pushed to `main` in `NobelRimal/personal-website`. Netlify can publish Layout B without local preview controls and excludes private-review files. No Netlify site is connected or deployed yet. Nobel reports an active personal website, but its hosting source remains unverified. Do not mistake the separate `/Users/nobelrimal/Documents/personalwebsite` project for this checkout.
+The Windows 98 portfolio has a local design preview and a static Netlify build. On 29 November, the HTML, CSS and JavaScript on nobelrimal.net matched the earlier production export from this checkout. Use the existing Netlify project for this domain. The separate `/Users/nobelrimal/Documents/personalwebsite` checkout is a different project.
+
+
+## Journey
+
+Journey opens *The Internet as a Story* from the desktop, the Start menu or the window navigation. About Me still opens on arrival. The opening uses `/#journey` and chapter links use `/#journey/<id>`. The reader tracks the chapter and progress as the window scrolls. On a phone a chapter selector replaces the side index. Nepstalgia opens its existing work window.
+
+Edit the narrative in `prototype/content/journey.md` and `prototype/content/journey/*.md` under `.scratch/portfolio-refresh/`. The twelve shared publication records are in `content/publications.json`. The reader, its styles and the original symbolic SVG scenes are in `dist/journey-*` and `dist/journey.css`. The neutral Factions avatar is provisional. The original Homie Minister collage was absent, so that checkpoint uses its article link. Add the original image if recovered. The CIJ talk has no supplied event link. Exit 11 lists the essay on printed page 286. The Issuu viewer restricted direct access.
+
+The production export passed Chromium checks at 1440, 390 and 320 CSS pixels, including chapter history, window controls, the archive, all fifteen work entries and reduced motion. Test details and release evidence are in the session log.
 
 ## Confirmed Direction
 
@@ -117,6 +126,6 @@ On 21 October 2026, Nobel asked to put the website and progress on GitHub. The p
 
 The first commit, `7ebd4565117767a4f36715f32359f7cfbbe57e0f`, captures the prototype and progress records. The same snapshot is preserved on [codex/portfolio-prototype](https://github.com/NobelRimal/personal-website/tree/codex/portfolio-prototype). Commit `448525a` adds the October content update, November Nepstalgia changes, and Netlify build setup. The push to `main` succeeded. The private-review folder was excluded. Earlier work is recorded in `SESSION_LOG.md`, not reconstructed as backdated commits.
 
-`.scratch/` still holds the implementation and must remain tracked. Generated `content.js` stays local and is rebuilt when needed. GitHub Pages is not configured. Netlify configuration is in `netlify.toml`; no Netlify project or live deploy exists yet. The earlier engineering-skills configuration was previewed but not applied; do not claim that setup is complete.
+`.scratch/` still holds the implementation and must remain tracked. Generated `content.js` stays local and is rebuilt when needed. GitHub Pages is not configured. Netlify configuration is in `netlify.toml`; the live domain was confirmed on 29 November. The earlier engineering-skills configuration was previewed but not applied; do not claim that setup is complete.
 
 After meaningful work, update this current-state record, append a dated session entry, and reconcile affected tickets. Record what was verified and what still needs input. Keep old screenshots and historical checks clearly dated rather than presenting them as fresh validation.

@@ -2,13 +2,15 @@
 
 A Windows 98-style portfolio for research labs, graduate programmes, employers, and clients.
 
-This repository contains a local preview, a static Netlify build, and the record of the portfolio's progress. The Netlify build publishes the chosen Layout B without local design controls. Nobel reports an active site, but its connection to this checkout is unverified. Netlify will create a separate site unless a custom domain is connected.
+This repository contains the Windows 98 desktop served on [nobelrimal.net](https://nobelrimal.net/). The static Netlify export uses Layout B. The local version also includes the design controls.
 
 ## Chosen design
 
 **Layout B: Research directory** is the selected layout and the default. Nobel chose it on 20 October 2026. It opens About Me first, with an Explorer-style sidebar and a lead research case study. Desktop windows can move, minimise, maximise, and close. Phones show one window at a time.
 
 Layouts A and C remain available as design references.
+
+**Journey** opens *The Internet as a Story*, Nobel's internet autobiography. It shares the desktop window controls and publication records with the rest of the site. Visitors can share the opening at `/#journey` or a chapter such as `/#journey/nepstalgia`.
 
 ![Updated Layout B desktop on 25 October 2026](.scratch/portfolio-refresh/prototype/screenshots/content-update-desktop-2026-10-25.jpg)
 
@@ -34,12 +36,13 @@ Then open `.scratch/portfolio-refresh/prototype/dist/index.html` in a browser. R
 
 ## Deploy on Netlify
 
-The repository includes `netlify.toml`. Connect the GitHub repository `NobelRimal/personal-website` to Netlify. Netlify will run the configured Python build command and publish `.netlify/portfolio-dist`. The build output is ignored by Git. Keep `private-review/` private; Netlify publishes only the configured output folder.
+Use the existing Netlify project for nobelrimal.net. The build command and public output folder are in `netlify.toml`. Run `python3 .scratch/portfolio-refresh/prototype/build_netlify.py` to create the same public folder locally at `.netlify/portfolio-dist`. Private review files remain outside the export.
 
 ## Edit content
 
 - Edit the introduction and shortcut destinations in [`content/about.md`](.scratch/portfolio-refresh/prototype/content/about.md).
 - Edit Writing & talks in `content/writing.md`, Contact in `content/contact.md`, and skill examples in `content/skills/`.
+- Edit the Journey opening in `content/journey.md` and individual chapters in `content/journey/`. Journey and Writing & talks both read `content/publications.json`.
 - Edit independent work entries in [`content/work/`](.scratch/portfolio-refresh/prototype/content/work/).
 - Copy [`content/entry-template.md`](.scratch/portfolio-refresh/prototype/content/entry-template.md) into that folder to add work. Set `visible: true`, then use `featured` and `order` to control its placement.
 - Refresh the running preview after edits. Navigation follows the visible Markdown entries without layout changes.
@@ -66,12 +69,12 @@ Completed locally:
 
 - Preserved Layout B, clickable desktop icons, About Me on arrival, window controls and one-window phone behaviour.
 - Updated About Me, the three lead accounts, twelve additional work entries, Writing & talks and Contact.
-- Added five expandable skill lists linking to the same work entries. All public copy stays in Markdown.
+- Added five expandable skill lists linking to the same work entries.
 - Kept existing LinkedIn and booking links. The CV shortcut still has no download.
 - Checked all work entries on desktop and mobile, including 320 CSS pixels, window controls, keyboard disclosures, links and adding/removing Markdown entries.
 - Prepared a private CV candidate and retained the twelve original checks in `private-review/`, outside served content and assets.
 
-The Netlify build is prepared, but it has not been deployed or connected to a custom domain. A fresh browser visit to the reported active domain returned an SSL error, and its hosting source remains unverified. Nobel handles GoDaddy. The public CV destination is still empty. Physical-phone testing and a full accessibility audit remain unverified.
+Nobel handles GoDaddy. The public CV destination is still empty. Phone checks use browser viewports.
 
 ## Saved history
 

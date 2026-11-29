@@ -187,7 +187,8 @@ body.embedded #prototype-controls { display: none; }
   .window-title { font-size: 13px; }
   .window-control { width: 35px; height: 32px; }
   .window-control[data-action='minimise'], .window-control[data-action='maximise'] { display: none; }
-  .menu-button { min-height: 35px; padding: 5px 9px; }
+  .window-menubar { flex-wrap: wrap; }
+  .menu-button { min-height: 35px; padding: 5px 7px; }
   .personal-intro { grid-template-columns: 83px 1fr; gap: 16px; padding: 23px 17px 20px; }
   .portrait { height: 105px; }
   .portrait-frame { padding: 3px 3px 20px; }
