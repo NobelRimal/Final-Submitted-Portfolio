@@ -273,3 +273,8 @@ Removed the location label above the About Me heading and added the pronouns and
 Styled the About Me byline in italic gray.
 
 Matched both Portfolio title bars to the desktop’s bold Tahoma. Project headings keep regular Georgia.
+
+### Website portfolio integration
+
+- Portfolio case-study copy edits are still pending.
+- Portfolio fonts are fixed. Project headings use regular Georgia. Title bars use bold Tahoma, and body text uses Tahoma.
