@@ -1,6 +1,5 @@
 /* The reader shares the outer desktop window and owns these pane styles. */
 :root { --ui: Tahoma, Verdana, Arial, sans-serif; }
-.portfolio-window .window-title { font: 12px Georgia, serif; }
 .portfolio-window .window-control { font-family: var(--ui); }
 .portfolio-window .window-main { display: flex; overflow: hidden; padding: 0; }
 .window.portfolio-window {
@@ -147,7 +146,7 @@ a:hover > .badge, .entity-pill:hover, .entity-pill:focus-visible { background: #
   color: #fff;
   font: bold 17px/1.15 var(--ui);
 }
-.viewer-title h2 { margin: 0; font: inherit; font-family: var(--serif); font-weight: normal; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.viewer-title h2 { margin: 0; font: inherit; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .viewer[data-theme="cobalt"] .viewer-title { background: #1424a8; }
 .viewer[data-theme="nepstalgia"] .viewer-title { background: #104a40; }
 
