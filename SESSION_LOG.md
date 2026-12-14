@@ -284,3 +284,5 @@ Replaced the Portfolio Contents portrait, name heading and previous intro with t
 Moved the Contents heading and links below the practice introduction and added whitespace between the two sections. Checked the spacing and return-to-Contents navigation at desktop and phone widths.
 
 Added the My Craft heading above the practice introduction, with Contents below it.
+
+Added a divider under My Craft using the same border as Contents.
