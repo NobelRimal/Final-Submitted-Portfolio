@@ -259,3 +259,7 @@ The desktop now shows About Me, Journey, Portfolio, CV, Contact and LinkedIn. Ab
 Integrated the four case studies from the 37-step reader with its Contents, project artwork, local explainer video and direct step links. Start still provides access to the Work archive and Writing & talks. The site is prepared for the separate private Final Submitted Portfolio repository. The existing hosting configuration is available for static builds.
 
 Built the offline and Netlify exports and checked JavaScript syntax and Git whitespace. In Chrome, verified the desktop shortcuts, About Me links, CV fallback, sizing, and Portfolio at 1440, 1024, 390 and 320 CSS pixels. Exercised all 37 steps with Next, Contents and browser Back. Verified direct links, reload, the project artwork tiles, local video, window controls and the one-window phone layout. The Journey regression suite passed on desktop and at 320 and 390 CSS pixels, including the legacy Work archive routes. The Substack homepage returned HTTP 200.
+
+### Portfolio typography
+
+Used Georgia for Portfolio headings and Tahoma for the body, controls, captions, quotes and labels. Decorative ASCII patterns retain their fixed-width grid. Rebuilt the static preview and checked Portfolio in Chrome at 1440, 1024, 390 and 320 CSS pixels.
