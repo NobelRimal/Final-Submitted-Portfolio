@@ -2,11 +2,13 @@
 
 A Windows 98-style portfolio for research labs, graduate programmes, employers, and clients.
 
-This repository contains the Windows 98 desktop served on [nobelrimal.net](https://nobelrimal.net/). The static Netlify export uses Layout B. The local version also includes the design controls.
+This repository contains the Final Submitted Portfolio edition of Nobel’s Windows 98 desktop. The static Netlify export uses Layout B. The local preview also includes the design controls.
 
 ## Chosen design
 
-**Layout B: Research directory** is the selected layout and the default. Nobel chose it on 20 October 2026. It opens About Me first, with an Explorer-style sidebar and a lead research case study. Desktop windows can move, minimise, maximise, and close. Phones show one window at a time.
+**Layout B: Research directory** is the selected layout and the default. Nobel chose it on 20 October 2026. It opens About Me first, with an Explorer-style sidebar, contact links and a button that opens Portfolio. Desktop windows can move, minimise, maximise, and close. Phones show one window at a time.
+
+**Portfolio** opens four case studies in a split-pane reader with 37 steps. Open the Contents at `/#portfolio` or share a step such as `/#portfolio/memepatra-3`. The desktop also links to About Me, Journey, CV, Contact and LinkedIn.
 
 Layouts A and C remain available as design references.
 
@@ -36,15 +38,17 @@ Then open `.scratch/portfolio-refresh/prototype/dist/index.html` in a browser. R
 
 ## Deploy on Netlify
 
-Use the existing Netlify project for nobelrimal.net. The build command and public output folder are in `netlify.toml`. Run `python3 .scratch/portfolio-refresh/prototype/build_netlify.py` to create the same public folder locally at `.netlify/portfolio-dist`. Private review files remain outside the export.
+The build command and public output folder are in `netlify.toml`. Run `python3 .scratch/portfolio-refresh/prototype/build_netlify.py` to create the same public folder locally at `.netlify/portfolio-dist`. Private review files remain outside the export.
 
 ## Edit content
 
 - Edit the introduction and shortcut destinations in [`content/about.md`](.scratch/portfolio-refresh/prototype/content/about.md).
+- To add the CV, place the public PDF in `dist/assets/` and set `cv_url` to its path, such as `assets/nobel-rimal-cv.pdf`. A full HTTPS URL works too. Both CV shortcuts use this field.
+- Edit the case-study steps in [`dist/portfolio/steps.js`](.scratch/portfolio-refresh/prototype/dist/portfolio/steps.js), and the Contents titles and summaries in [`dist/portfolio/project-info.js`](.scratch/portfolio-refresh/prototype/dist/portfolio/project-info.js).
 - Edit Writing & talks in `content/writing.md`, Contact in `content/contact.md`, and skill examples in `content/skills/`.
 - Edit the Journey opening in `content/journey.md` and individual chapters in `content/journey/`. Journey and Writing & talks both read `content/publications.json`.
 - Edit independent work entries in [`content/work/`](.scratch/portfolio-refresh/prototype/content/work/).
-- Copy [`content/entry-template.md`](.scratch/portfolio-refresh/prototype/content/entry-template.md) into that folder to add work. Set `visible: true`, then use `featured` and `order` to control its placement.
+- Copy [`content/entry-template.md`](.scratch/portfolio-refresh/prototype/content/entry-template.md) into that folder to add work. Set `visible: true`, then use `featured` and `order` to control its placement in the design previews.
 - Refresh the running preview after edits. Navigation follows the visible Markdown entries without layout changes.
 
 The [prototype guide](.scratch/portfolio-refresh/prototype/README.md) explains metadata, images, shortcuts, and the supported Markdown format.
@@ -78,7 +82,7 @@ Nobel handles GoDaddy. The public CV destination is still empty. Phone checks us
 
 ## Saved history
 
-This private repository was first uploaded on 21 October 2026. `main` holds the current work. The [prototype archive branch](https://github.com/NobelRimal/personal-website/tree/codex/portfolio-prototype) preserves the initial snapshot at commit `7ebd456`. Earlier decisions and checks remain in [SESSION_LOG.md](SESSION_LOG.md).
+The original private website repository was first uploaded on 21 October 2026. `main` holds the current work. The [prototype archive branch](https://github.com/NobelRimal/personal-website/tree/codex/portfolio-prototype) preserves the initial snapshot at commit `7ebd456`. Earlier decisions and checks remain in [SESSION_LOG.md](SESSION_LOG.md).
 
 For a JavaScript syntax check, if Node.js is available:
 

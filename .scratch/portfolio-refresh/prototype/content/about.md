@@ -4,6 +4,8 @@ name: Nobel Rimal
 location: Kathmandu
 linkedin_url: https://www.linkedin.com/in/nobelrimal/
 meeting_url: https://calendly.com/npr7556-nyu/30min
+email: nobelrimal@nyu.edu
+substack_url: https://cubbycalam.substack.com/
 cv_url:
 headline: I study memes and the worlds around them.
 summary: I'm Nobel, based in Kathmandu. I graduated from NYU Abu Dhabi with a BA in Economics in 2025. I study memes, digital subcultures and political participation in Nepal and other non-English contexts.

@@ -1,6 +1,6 @@
 # Portfolio Agent Handoff
 
-Last updated: 29 November 2026, Asia/Kathmandu.
+Last updated: 14 December 2026, Asia/Kathmandu.
 
 ## Start Here
 
@@ -8,6 +8,14 @@ This is the continuity record for `/Users/nobelrimal/Documents/ChatGPT/personal 
 
 The Windows 98 portfolio has a local design preview and a static Netlify build. On 29 November, the HTML, CSS and JavaScript on nobelrimal.net matched the earlier production export from this checkout. Use the existing Netlify project for this domain. The separate `/Users/nobelrimal/Documents/personalwebsite` checkout is a different project.
 
+
+## Final Submitted Portfolio
+
+This checkout keeps the existing desktop window manager and integrates the split-pane Portfolio reader with its original four case studies and 37 steps. The About Me sidebar uses the public email supplied by Nobel and links to Substack, LinkedIn and Calendly. The CV buttons use the existing review window until Nobel adds a public PDF or URL. The setup is in [README.md](README.md).
+
+The Portfolio windows, Contents links and step controls support direct links such as `/#portfolio/memepatra-3`. The earlier work entries and Writing & talks can still be opened from Start or their original routes. On a phone, the About Me sidebar links appear below the introduction and portfolio button.
+
+The [original repository](https://github.com/NobelRimal/personal-website) is the source of the earlier live release. The [Final Submitted Portfolio repository](https://github.com/NobelRimal/Final-Submitted-Portfolio) is the separate submission edition.
 
 ## Journey
 

@@ -24,11 +24,22 @@
   let layer = 10;
   const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const shortcutURL = value => /^(https?:\/\/|assets\/)/i.test(String(value || '')) ? value : '';
+  const contactShortcut = { id: 'contact', title: 'Contact', icon: 'mail' };
+  const portfolioShortcut = { id: 'portfolio', title: 'Portfolio', icon: 'folder' };
   const shortcuts = [
     { id: 'linkedin', title: 'LinkedIn', icon: 'linkedin', url: shortcutURL(about.linkedin_url), message: 'My LinkedIn profile will be linked here.' },
-    { id: 'meeting', title: 'Book a meeting', icon: 'calendar', url: shortcutURL(about.meeting_url), message: 'My meeting calendar will be linked here.' },
     { id: 'cv', title: 'CV', icon: 'cv', url: shortcutURL(about.cv_url), message: 'An updated CV is in review. You can find me on LinkedIn or book a conversation through Contact.' },
+    { id: 'meeting', title: 'Book a Meeting', icon: 'calendar', url: shortcutURL(about.meeting_url), message: 'My meeting calendar will be linked here.' },
   ];
+  const email = about.email;
+  shortcuts.push({
+    id: 'email', title: 'Email', icon: 'email',
+    url: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || '') ? `mailto:${email}` : '',
+    message: 'You can reach me through LinkedIn or book a meeting.',
+  });
+  const substack = {
+    id: 'substack', title: 'Substack', icon: 'substack', url: shortcutURL(about.substack_url),
+  };
   document.body.dataset.variant = variant;
   if (params.has('embed')) document.body.classList.add('embedded');
 
@@ -42,20 +53,22 @@
     campaign: '<path d="M4 12h10L28 4v23l-14-8H4z" fill="#eee" stroke="#262626" stroke-width="2"/><path d="M14 12l12-6v19l-12-7z" fill="#c95248"/><path d="M8 20h7v10H9z" fill="#334f84" stroke="#222"/><path d="M2 13h5v6H2z" fill="#669cbe"/><path d="M28 5v21" stroke="#ffaaa0"/>',
     writing: '<path d="M6 2h16l5 5v24H6z" fill="#fffff5" stroke="#222"/><path d="M22 2v6h5M10 11h12M10 15h12M10 19h9M10 23h8" stroke="#777"/><path d="M22 13l6 3-8 15-5 1 1-5z" fill="#e7c04f" stroke="#333"/><path d="M16 27l4 4-5 1z" fill="#333"/>',
     mail: '<path d="M2 8h29v20H2z" fill="#ffffe8" stroke="#222"/><path d="M3 9l13 10L30 9M3 27l10-10M30 27L20 17" fill="none" stroke="#777"/><path d="M25 5h6v7h-6z" fill="#ba5d64" stroke="#222"/>',
+    email: '<path d="M2 7h29v21H2z" fill="#fff5d3" stroke="#222"/><path d="M3 8l13 10L30 8M3 27l10-10M30 27L20 17" fill="none" stroke="#5a6f84"/><path d="M24 1h10v10H24z" fill="#1d5491" stroke="#222"/><path d="M26 3h6v6h-6V3m2 2h2v2h-2z" fill="#fff" fill-rule="evenodd"/>',
     linkedin: '<path d="M3 3h28v28H3z" fill="#075a8c" stroke="#222"/><path d="M4 4h26v2H6v24H4z" fill="#78b7d6"/><path d="M7 8h5v5H7zM7 15h5v12H7zM15 15h4v2l3-2h3l3 3v9h-5v-8h-4v8h-4z" fill="#fff"/>',
     calendar: '<path d="M3 6h28v25H3z" fill="#ffffee" stroke="#222"/><path d="M4 7h26v7H4z" fill="#bd4f4b"/><path d="M5 8h24v2H5z" fill="#f49d8d"/><path d="M9 3h3v7H9zM22 3h3v7h-3z" fill="#c0c0c0" stroke="#333"/><path d="M7 17h4v3H7zM14 17h4v3h-4zM21 17h4v3h-4zM7 23h4v3H7zM14 23h4v3h-4z" fill="#587e9b"/><path d="M21 23h5v5h-5z" fill="#bd4f4b"/><path d="M4 30h26" stroke="#92928a"/>',
     cv: '<path d="M6 2h16l6 6v23H6z" fill="#fffff5" stroke="#222"/><path d="M22 2v6h6" fill="#c0c0c0" stroke="#777"/><path d="M10 11h4v4h-4zM9 16h6v3H9z" fill="#366b9a"/><path d="M18 12h6M18 16h6M10 23h14M10 26h14" stroke="#777"/><path d="M7 3h13M7 3v27" stroke="#fff"/>',
+    substack: '<path fill="#ff6819" stroke="#8c3300" d="M5 3h24v4H5zM5 10h24v3H5zM5 16h24v15l-12-6-12 6z"/>',
     start: '<path d="M2 5l12-2v12H2z" fill="#dd5046"/><path d="M17 3l12 2v10H17z" fill="#459965"/><path d="M2 18h12v12L2 28z" fill="#3e79cb"/><path d="M17 18h12v10l-12 2z" fill="#e9c659"/><path d="M1 4l13-2M16 2l14 2M1 17h13M16 17h14" stroke="#222"/>',
   };
   const icon = (name = 'folder', small = false) => `<svg class="pixel-icon ${small ? 'small-icon' : ''}" viewBox="0 0 34 34" aria-hidden="true" shape-rendering="crispEdges">${drawings[name] || drawings.folder}</svg>`;
   const shortcutLink = (link, className) => {
     const label = `${icon(link.icon)}<span>${e(link.title)}</span>`;
-    return link.url
-      ? `<a class="${className}" data-shortcut href="${e(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="${e(link.title)} (opens in a new tab)">${label}</a>`
-      : `<button class="${className}" data-open="${e(link.id)}">${label}</button>`;
+    if (!link.url) return `<button class="${className}" data-open="${e(link.id)}">${label}</button>`;
+    const external = link.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener noreferrer"';
+    return `<a class="${className}" data-shortcut href="${e(link.url)}"${external}>${label}</a>`;
   };
   const portrait = (caption = true) => `<figure class="portrait-frame"><img class="portrait" src="assets/nobel-portrait.jpg" alt="Portrait of Nobel Rimal">${caption ? '<figcaption>nobel.jpg</figcaption>' : ''}</figure>`;
-  const row = (entry, extra = '') => `<button class="work-row ${extra}" data-open="${e(entry.id)}">${icon(entry.icon)}<span class="row-copy"><strong>${e(entry.short_title || entry.title)}</strong><small>${e(entry.type)} · ${e(entry.role)}</small></span><span class="arrow" aria-hidden="true">↗</span></button>`;
+  const row = entry => `<button class="work-row" data-open="${e(entry.id)}">${icon(entry.icon)}<span class="row-copy"><strong>${e(entry.short_title || entry.title)}</strong><small>${e(entry.type)} · ${e(entry.role)}</small></span><span class="arrow" aria-hidden="true">↗</span></button>`;
   const featuredHeading = '<div class="section-heading"><h2>Selected work</h2><button class="text-button" data-open="work">Open all work ↗</button></div>';
 
   const skillsIndex = () => `<section class="skills-index" aria-label="Skills and examples"><h2>Explore by skill</h2>${(data.skills || []).map(skill => `<details><summary>${e(skill.title)}</summary><div class="prose">${skill.html}</div></details>`).join('')}</section>`;
@@ -71,8 +84,28 @@
   }
 
   function VariantB() {
-    const lead = featured[0];
-    return `<div class="explorer-address"><span>Address</span><span class="inset">C:\\Nobel\\About Me</span></div><div class="explorer-layout"><nav class="explorer-tree" aria-label="Portfolio directory"><div class="tree-root">${icon('person', true)} Nobel's computer</div><button class="tree-item current" data-open="about">${icon('person')} About Me</button><button class="tree-item" data-open="work">${icon('folder')} Work</button><div class="tree-label">Selected work</div>${featured.map(entry => `<button class="tree-item" data-open="${e(entry.id)}">${icon(entry.icon)} ${e(entry.short_title || entry.title)}</button>`).join('')}<div class="tree-label">Elsewhere</div><button class="tree-item" data-open="writing">${icon('writing')} Writing & talks</button><button class="tree-item" data-open="contact">${icon('mail')} Contact</button></nav><section class="directory-main"><div class="directory-heading"><div><div class="eyebrow">${e(about.location)}</div><h1>${e(about.name)}</h1></div><img class="portrait" src="assets/nobel-portrait.jpg" alt="Nobel Rimal"></div><p>${e(about.summary)}</p>${profileDetails()}${lead ? `<div class="directory-lead"><div class="eyebrow">Start here / ${e(lead.type)}</div><h2>${e(lead.title)}</h2><p>${e(lead.summary)}</p><button class="classic-button" data-open="${e(lead.id)}">Open the case study ${icon(lead.icon, true)}</button></div>` : ''}${featuredHeading}${featured.slice(1).map(entry => row(entry, 'directory-link')).join('')}${skillsIndex()}</section></div>`;
+    return `<div class="explorer-address"><span>Address</span><span class="inset">C:\\Nobel\\About Me</span></div>
+      <div class="explorer-layout">
+        <nav class="explorer-tree" aria-label="About Me links">
+          <div class="tree-root">${icon('person', true)} Nobel's computer</div>
+          <button class="tree-item current" data-open="about" aria-current="page">${icon('person')} About Me</button>
+          ${shortcutLink(portfolioShortcut, 'tree-item')}
+          <h2 class="tree-label">Contact</h2>
+          ${[contactShortcut, ...shortcuts].map(link => shortcutLink(link, 'tree-item')).join('')}
+          ${substack.url ? `<h2 class="tree-label">Elsewhere</h2>${shortcutLink(substack, 'tree-item')}` : ''}
+        </nav>
+        <section class="directory-main">
+          <div class="directory-heading">
+            <div><div class="eyebrow">${e(about.location)}</div><h1>${e(about.name)}</h1></div>
+            <img class="portrait" src="assets/nobel-portrait.jpg" alt="Nobel Rimal">
+          </div>
+          <p>${e(about.summary)}</p>
+          ${profileDetails()}
+          <div class="portfolio-cta">
+            <button class="classic-button" data-open="portfolio">Explore my portfolio ${icon('folder', true)}</button>
+          </div>
+        </section>
+      </div>`;
   }
 
   function VariantC() {
@@ -87,7 +120,10 @@
       status: data.journey.title,
     };
     if (id === 'about') return { title: 'About Me', icon: 'person', body: ({ A: VariantA, B: VariantB, C: VariantC })[variant](), about: true, status: 'A few things about Nobel Rimal' };
-    if (id === 'work') return { title: 'Work', icon: 'folder', body: `<section class="work-directory"><div class="eyebrow">Research, projects & experience</div><h1>Work</h1><p>Open an entry for my part in the work and what came out of it.</p>${workDirectory()}</section>`, status: `${entries.length} work entries` };
+    if (id === 'portfolio') return {
+      title: 'Portfolio', icon: 'folder', body: window.PortfolioReader.render(), status: 'Portfolio',
+    };
+    if (id === 'work') return { title: 'Work archive', icon: 'folder', body: `<section class="work-directory"><div class="eyebrow">Research, projects & experience</div><h1>Work archive</h1><p>Open an entry for my part in the work and what came out of it.</p>${workDirectory()}</section>`, status: `${entries.length} work entries` };
     if (id === 'writing' || id === 'contact') {
       const page = data.pages[id];
       const routes = id === 'contact' ? `<div class="contact-routes">${shortcuts.filter(item => item.url).map(item => shortcutLink(item, 'contact-link')).join('')}</div><p><button class="text-button" data-open="cv">CV</button></p>` : '';
@@ -105,10 +141,22 @@
   }
 
   function renderDesktop() {
-    const links = [{ id: 'journey', title: 'Journey', icon: 'journey' }, { id: 'about', title: 'About Me', icon: 'person' }, { id: 'work', title: 'Work', icon: 'folder' }, ...featured.map(entry => ({ id: entry.id, title: entry.short_title || entry.title, icon: entry.icon })), { id: 'writing', title: 'Writing & talks', icon: 'writing' }, { id: 'contact', title: 'Contact', icon: 'mail' }, ...shortcuts];
+    const links = [
+      { id: 'about', title: 'About Me', icon: 'person' },
+      { id: 'journey', title: 'Journey', icon: 'journey' },
+      portfolioShortcut,
+      shortcuts.find(item => item.id === 'cv'),
+      contactShortcut,
+      shortcuts.find(item => item.id === 'linkedin'),
+    ];
     document.querySelector('#desktop').innerHTML = `<nav class="desktop-icons" aria-label="Desktop icons">${links.map(link => shortcutLink(link, 'desktop-icon')).join('')}</nav><div class="wallpaper-mark" aria-hidden="true">nobel<br>rimal</div>`;
-    const otherWork = entries.filter(entry => !entry.featured).map(entry => ({ id: entry.id, title: entry.short_title || entry.title, icon: entry.icon }));
-    document.querySelector('#start-menu').innerHTML = [...links, ...otherWork].map(link => shortcutLink(link, 'start-item')).join('');
+    const startLinks = [
+      ...links, ...shortcuts.filter(item => !links.includes(item)),
+      { id: 'writing', title: 'Writing & talks', icon: 'writing' },
+      { id: 'work', title: 'Work archive', icon: 'folder' },
+      ...entries.map(entry => ({ id: entry.id, title: entry.short_title || entry.title, icon: entry.icon })),
+    ];
+    document.querySelector('#start-menu').innerHTML = startLinks.map(link => shortcutLink(link, 'start-item')).join('');
   }
 
   function updateAddress(id, mode = 'push') {
@@ -116,7 +164,7 @@
     const chapter = isJourney && data.journey.chapters.find(part => part.id === windows.get(id).chapter);
     document.title = isJourney
       ? [chapter?.title, data.journey.title, about.name].filter(Boolean).join(' — ')
-      : desktopTitle;
+      : id === 'portfolio' ? `Portfolio — ${about.name}` : desktopTitle;
     description.content = isJourney
       ? `Nobel Rimal’s internet autobiography. ${chapter?.title || data.journey.title}.`
       : about.summary;
@@ -124,7 +172,10 @@
 
     const url = new URL(location.href);
     if (isJourney) url.hash = chapter ? `journey/${chapter.id}` : 'journey';
-    else url.hash = id && id !== 'about' ? `work/${encodeURIComponent(id)}` : '';
+    else if (id === 'portfolio') {
+      const beat = windows.get(id).chapter;
+      url.hash = beat ? `portfolio/${beat}` : 'portfolio';
+    } else url.hash = id && id !== 'about' ? `work/${encodeURIComponent(id)}` : '';
     const desktopOnly = id === null;
     if (url.href === location.href && desktopOnly === Boolean(history.state?.desktopOnly)) return;
     history[mode === 'replace' ? 'replaceState' : 'pushState']({ desktopOnly }, '', url);
@@ -158,12 +209,12 @@
     }
     const el = document.createElement('section');
     el.className = `window ${spec.about ? 'about-window' : 'content-window'}`;
-    if (id === 'journey') el.classList.add('journey-window');
+    if (id === 'journey' || id === 'portfolio') el.classList.add(`${id}-window`);
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', spec.title);
     el.tabIndex = -1;
     el.dataset.window = id;
-    el.innerHTML = `<header class="titlebar">${icon(spec.icon)}<span class="window-title">${e(spec.title)}</span><div class="window-controls"><button class="window-control bevel" data-action="minimise" aria-label="Minimise ${e(spec.title)}"><span class="minimise-mark" aria-hidden="true"></span></button><button class="window-control bevel" data-action="maximise" aria-label="Maximise ${e(spec.title)}">□</button><button class="window-control bevel" data-action="close" aria-label="Close ${e(spec.title)}">×</button></div></header><nav class="window-menubar" aria-label="Window navigation"><button class="menu-button" data-open="about">About Me</button><button class="menu-button" data-open="journey">Journey</button><button class="menu-button" data-open="work">Work</button><button class="menu-button" data-open="writing">Writing & talks</button><button class="menu-button" data-open="contact">Contact</button></nav><div class="window-main inset">${spec.body}</div><footer class="statusbar"><span>${e(spec.status)}</span><span>${e(about.location)} · ${e(about.name)}</span></footer>`;
+    el.innerHTML = `<header class="titlebar">${icon(spec.icon)}<span class="window-title">${e(spec.title)}</span><div class="window-controls"><button class="window-control bevel" data-action="minimise" aria-label="Minimise ${e(spec.title)}"><span class="minimise-mark" aria-hidden="true"></span></button><button class="window-control bevel" data-action="maximise" aria-label="Maximise ${e(spec.title)}">□</button><button class="window-control bevel" data-action="close" aria-label="Close ${e(spec.title)}">×</button></div></header><nav class="window-menubar" aria-label="Window navigation"><button class="menu-button" data-open="about">About Me</button><button class="menu-button" data-open="journey">Journey</button><button class="menu-button" data-open="portfolio">Portfolio</button><button class="menu-button" data-open="writing">Writing & talks</button><button class="menu-button" data-open="contact">Contact</button></nav><div class="window-main inset">${spec.body}</div><footer class="statusbar"><span>${e(spec.status)}</span><span>${e(about.location)} · ${e(about.name)}</span></footer>`;
     document.querySelector('#windows').append(el);
     const item = { element: el, spec, chapter: chapter || '' };
     windows.set(id, item);
@@ -176,6 +227,11 @@
         if (active === id) updateAddress(id, 'replace');
       });
       item.chapter = chapter || '';
+    } else if (id === 'portfolio') {
+      item.reader = window.PortfolioReader.mount(el, beat => {
+        item.chapter = beat;
+        updateAddress(id);
+      });
     }
     focusWindow(id, moveFocus, historyMode);
     if (chapter !== undefined) item.reader?.go(chapter, moveFocus);
@@ -203,7 +259,7 @@
       updateAddress(null);
       renderTaskbar();
       const target = [...document.querySelectorAll('.desktop-icon')].find(button => button.dataset.open === id);
-      (target || document.querySelector('.desktop-icon[data-open="work"]'))?.focus();
+      (target || document.querySelector('.desktop-icon[data-open="portfolio"]'))?.focus();
     }
     document.querySelector('#announcer').textContent = `${item.spec.title} closed`;
   }
@@ -211,6 +267,7 @@
   function minimiseWindow(id) {
     const item = windows.get(id);
     if (!item) return;
+    item.reader?.pause?.();
     item.element.hidden = true;
     active = null;
     const remaining = [...windows.entries()].filter(([, value]) => !value.element.hidden);
@@ -326,7 +383,7 @@
 
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.target.closest('input, textarea, select, [contenteditable]')) return;
-    if (localPreview && active !== 'journey' && !params.has('embed') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    if (localPreview && !['journey', 'portfolio'].includes(active) && !params.has('embed') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
       event.preventDefault();
       switchVariant(event.key === 'ArrowLeft' ? -1 : 1);
     }
@@ -351,14 +408,16 @@
       return;
     }
     const journey = hash === '#journey' || hash.startsWith('#journey/');
-    let id = journey ? 'journey' : 'about';
+    const portfolio = hash === '#portfolio' || hash.startsWith('#portfolio/');
+    let id = journey ? 'journey' : portfolio ? 'portfolio' : 'about';
     if (hash.startsWith('#work/')) {
       const slug = hash.slice(6);
       const valid = ['writing', 'work', 'contact', 'about', ...shortcuts.map(item => item.id)];
       if (valid.includes(slug) || entries.some(entry => entry.id === slug)) id = slug;
     }
-    const chapter = journey ? journeyChapter(hash) : undefined;
-    if (active !== id || (journey && windows.get(id)?.chapter !== chapter)) {
+    const chapter = journey ? journeyChapter(hash)
+      : portfolio ? window.PortfolioReader.matchBeat(hash.slice('#portfolio/'.length)) : undefined;
+    if (active !== id || ((journey || portfolio) && windows.get(id)?.chapter !== chapter)) {
       openWindow(id, moveFocus, 'none', chapter);
     }
     updateAddress(id, 'replace');

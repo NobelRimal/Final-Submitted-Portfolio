@@ -88,7 +88,8 @@ async function desktop(page) {
   const archiveURLs = await archive.locator('a').evaluateAll(links => links.map(link => link.href));
   for (const href of ['https://nepalitimes.com/the-content-ification-of-disaster', 'https://www.memelord.blog/p/nepal-protest-memes', 'https://substack.com/@cubbycalam/p-165775267', 'https://www.youtube.com/watch?v=0xM6gHBJCts']) assert.ok(archiveURLs.includes(href), href);
   assert.ok(archiveURLs.filter(url => url.startsWith('https://nepalitimes.com/')).length >= 11);
-  await archive.locator('[data-open="work"]').click();
+  await page.locator('#start-toggle').click();
+  await page.locator('#start-menu [data-open="work"]').click();
   const ids = await page.locator('[data-window="work"] .work-row').evaluateAll(nodes => nodes.map(node => node.dataset.open));
   assert.ok(ids.length >= 15);
   for (const id of [...ids, 'contact', 'cv']) {

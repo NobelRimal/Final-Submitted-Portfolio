@@ -251,3 +251,11 @@ Compared published content with the brief and the previous archive. The export c
 Before the release, the HTML, JavaScript and CSS served by Netlify on nobelrimal.net matched the earlier GitHub production build. The domain already pointed to the existing site.
 
 Pushed `aff4bf3` to `NobelRimal/personal-website` on `main`. Netlify served the new reader after the push. Verified HTTP 200 and matching SHA-256 hashes for all nine public files. Ran `node .scratch/portfolio-refresh/prototype/tests/journey.cjs https://nobelrimal.net/` against the live HTTPS site. The desktop, 320px and 390px browser checks passed. [Open the live Journey](https://nobelrimal.net/#journey).
+
+## 14 December 2026 · Final Submitted Portfolio
+
+The desktop now shows About Me, Journey, Portfolio, CV, Contact and LinkedIn. About Me opens first. Its contact group includes LinkedIn, CV, Book a Meeting and the email Nobel supplied. Elsewhere opens Cubby Calam on Substack. The Explore my portfolio button opens the same window as the Portfolio shortcut. Nobel will add the final CV. Both CV shortcuts use the existing review message while the file is pending.
+
+Integrated the four case studies from the 37-step reader with its Contents, project artwork, local explainer video and direct step links. Start still provides access to the Work archive and Writing & talks. The site is prepared for the separate private Final Submitted Portfolio repository. The existing hosting configuration is available for static builds.
+
+Built the offline and Netlify exports and checked JavaScript syntax and Git whitespace. In Chrome, verified the desktop shortcuts, About Me links, CV fallback, sizing, and Portfolio at 1440, 1024, 390 and 320 CSS pixels. Exercised all 37 steps with Next, Contents and browser Back. Verified direct links, reload, the project artwork tiles, local video, window controls and the one-window phone layout. The Journey regression suite passed on desktop and at 320 and 390 CSS pixels, including the legacy Work archive routes. The Substack homepage returned HTTP 200.
