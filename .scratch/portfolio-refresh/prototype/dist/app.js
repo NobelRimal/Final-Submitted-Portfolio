@@ -91,7 +91,7 @@
           <button class="tree-item current" data-open="about" aria-current="page">${icon('person')} About Me</button>
           ${shortcutLink(portfolioShortcut, 'tree-item')}
           <h2 class="tree-label">Contact</h2>
-          ${[contactShortcut, ...shortcuts].map(link => shortcutLink(link, 'tree-item')).join('')}
+          ${shortcuts.map(link => shortcutLink(link, 'tree-item')).join('')}
           ${substack.url ? `<h2 class="tree-label">Elsewhere</h2>${shortcutLink(substack, 'tree-item')}` : ''}
         </nav>
         <section class="directory-main">

@@ -265,3 +265,5 @@ Built the offline and Netlify exports and checked JavaScript syntax and Git whit
 Used Georgia for Portfolio headings and Tahoma for the body, controls, captions, quotes and labels. Decorative ASCII patterns retain their fixed-width grid. Rebuilt the static preview and checked Portfolio in Chrome at 1440, 1024, 390 and 320 CSS pixels.
 
 Changed the Portfolio headings and project titles to regular-weight Georgia. Rebuilt the static preview.
+
+Removed the Contact button from the About Me sidebar. The Contact heading groups the direct links.
