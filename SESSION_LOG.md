@@ -286,3 +286,5 @@ Moved the Contents heading and links below the practice introduction and added w
 Added the My Craft heading above the practice introduction, with Contents below it.
 
 Added a divider under My Craft using the same border as Contents.
+
+Replaced the Languages dropdown with Skills & Interests. The five categories come from the About Me content file. Checked the copy and dropdown behavior with mouse and keyboard at 1440, 1024, 390 and 320 CSS pixels.

@@ -86,7 +86,10 @@ figure { margin: 0; }
 .directory-main > p { font-size: 12px; line-height: 1.7; color: #444; }
 .about-copy { font-size: 12px; line-height: 1.7; color: #444; }
 .about-copy p { margin: 10px 0; }
-.language-note { font-size: 11px; line-height: 1.7; margin-top: 10px; }
+.profile-skills { font-size: 11px; line-height: 1.7; margin-top: 10px; }
+.profile-skills dl { display: grid; gap: 6px; margin: 8px 0 0; }
+.profile-skills dt, .profile-skills dd { display: inline; margin: 0; }
+.profile-skills dt { font-weight: bold; }
 summary { cursor: pointer; }
 summary:focus-visible { outline: 2px dotted #181818; outline-offset: 3px; }
 .skills-index { margin-top: 22px; padding-top: 15px; border-top: 1px solid #ccc; }
@@ -206,8 +209,8 @@ body.embedded #prototype-controls { display: none; }
   .directory-main { padding: 22px 19px 30px; }
   .directory-heading h1 { font-size: 30px; }
   .directory-main > p { font-size: 13px; }
-  .about-copy, .language-note, .skills-index .prose { font-size: 13px; }
-  .skills-index summary, .language-note summary { min-height: 40px; padding-top: 10px; }
+  .about-copy, .profile-skills, .skills-index .prose { font-size: 13px; }
+  .skills-index summary, .profile-skills summary { min-height: 40px; padding-top: 10px; }
   .notebook-layout { grid-template-columns: 1fr; }
   .notebook-paper { padding: 22px 24px 15px 35px; }
   .notebook-paper h1 { font-size: 32px; margin-top: 16px; }

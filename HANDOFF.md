@@ -11,7 +11,7 @@ The Windows 98 portfolio has a local design preview and a static Netlify build. 
 
 ## Final Submitted Portfolio
 
-This checkout keeps the existing desktop window manager and integrates the split-pane Portfolio reader with its original four case studies and 37 steps. The About Me sidebar uses the public email supplied by Nobel and links to Substack, LinkedIn and Calendly. The CV buttons use the existing review window until Nobel adds a public PDF or URL. The setup is in [README.md](README.md).
+This checkout keeps the existing desktop window manager and integrates the split-pane Portfolio reader with its original four case studies and 37 steps. The About Me sidebar uses the public email supplied by Nobel and links to Substack, LinkedIn and Calendly. About Me has a Skills & Interests dropdown sourced from `content/about.md`. The CV buttons use the existing review window until Nobel adds a public PDF or URL. The setup is in [README.md](README.md).
 
 Portfolio opens on Contents with Nobel’s practice introduction and four project links. The Portfolio windows, Contents links and step controls support direct links such as `/#portfolio/memepatra-3`. The earlier work entries and Writing & talks can still be opened from Start or their original routes. On a phone, the About Me sidebar links appear below the introduction and portfolio button.
 

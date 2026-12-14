@@ -72,7 +72,21 @@
   const featuredHeading = '<div class="section-heading"><h2>Selected work</h2><button class="text-button" data-open="work">Open all work ↗</button></div>';
 
   const skillsIndex = () => `<section class="skills-index" aria-label="Skills and examples"><h2>Explore by skill</h2>${(data.skills || []).map(skill => `<details><summary>${e(skill.title)}</summary><div class="prose">${skill.html}</div></details>`).join('')}</section>`;
-  const profileDetails = () => `<div class="about-copy">${about.html}</div><details class="language-note"><summary>Languages</summary><p>${e(about.languages)}</p></details>`;
+  const profileDetails = () => {
+    const skills = [
+      ['Languages', about.languages],
+      ['Research methods', about.research_methods],
+      ['Data, code, and archives', about.data_code_archives],
+      ['Design and media', about.design_media],
+      ['Interests', about.interests],
+    ];
+    return `<div class="about-copy">${about.html}</div>
+      <details class="profile-skills">
+        <summary>Skills &amp; Interests</summary>
+        <dl>${skills.map(([label, value]) =>
+          `<div><dt>${label}:</dt> <dd>${e(value)}</dd></div>`).join('')}</dl>
+      </details>`;
+  };
 
   function workDirectory() {
     const groups = [...new Set(entries.map(entry => entry.category || 'Other work'))];
