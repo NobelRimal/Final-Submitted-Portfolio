@@ -1,5 +1,6 @@
 /* The reader shares the outer desktop window and owns these pane styles. */
 :root { --ui: Tahoma, Verdana, Arial, sans-serif; }
+.portfolio-window .window-title { font: 12px Georgia, serif; }
 .portfolio-window .window-control { font-family: var(--ui); }
 .portfolio-window .window-main { display: flex; overflow: hidden; padding: 0; }
 .window.portfolio-window {
@@ -26,7 +27,7 @@
 }
 
 @scope (.portfolio-reader) {
-.study-window h3 { font-family: var(--serif); }
+.study-window h3 { font-family: var(--serif); font-weight: normal; }
 a, button { color: inherit; }
 a:focus-visible, button:focus-visible, .editorial:focus-visible { outline: 2px dashed #165a98; outline-offset: -3px; }
 .chrome-icon { display: flex; flex: 0 0 21px; }
@@ -92,7 +93,7 @@ a:focus-visible, button:focus-visible, .editorial:focus-visible { outline: 2px d
 }
 .beat :is(h1, h2) {
   margin: 0;
-  font: bold clamp(24px, 3vw, 48px)/1.05 var(--serif);
+  font: clamp(24px, 3vw, 48px)/1.05 var(--serif);
   letter-spacing: -.037em;
   overflow-wrap: anywhere;
 }
@@ -146,7 +147,7 @@ a:hover > .badge, .entity-pill:hover, .entity-pill:focus-visible { background: #
   color: #fff;
   font: bold 17px/1.15 var(--ui);
 }
-.viewer-title h2 { margin: 0; font: inherit; font-family: var(--serif); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.viewer-title h2 { margin: 0; font: inherit; font-family: var(--serif); font-weight: normal; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .viewer[data-theme="cobalt"] .viewer-title { background: #1424a8; }
 .viewer[data-theme="nepstalgia"] .viewer-title { background: #104a40; }
 
@@ -328,7 +329,7 @@ a:hover > .badge, .entity-pill:hover, .entity-pill:focus-visible { background: #
   padding: 5px 8px;
   background: var(--chrome);
   color: #fff;
-  font: bold clamp(12px, 1.25vw, 17px)/1.2 var(--ui);
+  font: clamp(12px, 1.25vw, 17px)/1.2 var(--serif);
 }
 .clipping-title a { text-underline-offset: 3px; }
 .clipping-title a:focus-visible { outline-color: #fff; }
@@ -450,7 +451,7 @@ a:hover > .badge, .entity-pill:hover, .entity-pill:focus-visible { background: #
 }
 .contents-term { display: inline-block; white-space: nowrap; }
 .contents-copy > p { margin: 0; font: clamp(16px, 1.4vw, 18px)/1.45 var(--ui); }
-.contents-copy #toc-heading { font: bold 15px var(--serif); letter-spacing: 0; }
+.contents-copy #toc-heading { font: 15px var(--serif); letter-spacing: 0; }
 .contents-list {
   margin: 8px 0 0;
   padding-inline-start: 1.9em;
@@ -461,7 +462,7 @@ a:hover > .badge, .entity-pill:hover, .entity-pill:focus-visible { background: #
 .contents-list li::marker { color: var(--navy); font: bold 12px var(--ui); }
 .contents-list a { display: block; padding: 8px 5px; text-decoration: none; }
 .contents-list a:is(:hover, :focus-visible) { background: #e3e8f1; }
-.contents-list strong { color: var(--navy); font: bold clamp(17px, 1.5vw, 22px) var(--serif); }
+.contents-list strong { color: var(--navy); font: clamp(17px, 1.5vw, 22px) var(--serif); }
 .contents-list em { display: inline-block; font: italic 14px var(--ui); }
 .contents-hook { display: block; margin-top: 4px; font: 15px/1.3 var(--ui); }
 
@@ -511,12 +512,12 @@ a:hover > .badge, .entity-pill:hover, .entity-pill:focus-visible { background: #
   font-family: var(--ui);
 }
 .index-paper span { border-bottom: 2px solid; font: bold clamp(11px, 6cqmin, 20px)/1.1 var(--ui); }
-.index-paper b { font-family: var(--serif); font-size: clamp(11px, 10cqmin, 30px); line-height: 1.05; }
+.index-paper b { font-family: var(--serif); font-weight: normal; font-size: clamp(11px, 10cqmin, 30px); line-height: 1.05; }
 .index-paper small { font: clamp(8px, 4cqmin, 12px)/1 var(--ui); }
 .index-label {
   padding: clamp(3px, 1cqmin, 8px);
   color: #131313;
-  font: bold clamp(12px, 2.4cqmin, 18px)/1.15 var(--ui);
+  font: clamp(12px, 2.4cqmin, 18px)/1.15 var(--serif);
 }
 .index-tile.index-highlight, .index-grid:not(:has(.index-highlight)) .index-tile:is(:hover, :focus-visible) {
   --label-background: var(--navy);
