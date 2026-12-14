@@ -58,9 +58,9 @@
 
     const contentsHTML = `<section class="beat contents-beat" id="contents" aria-labelledby="contents-heading">
       <div class="contents-copy">
-        <h1 id="contents-heading" tabindex="-1">${escapeHTML(contents.heading)}</h1>
         <p>${escapeHTML(contents.text)}</p>
         <nav aria-labelledby="contents-heading">
+          <h1 id="contents-heading" tabindex="-1">${escapeHTML(contents.heading)}</h1>
           <ol class="contents-list">${chapters.map(chapter => `<li>
             <a href="#portfolio/${chapter.id}-1" data-chapter="${chapter.id}">
               <strong>${escapeHTML(chapter.title)}</strong>
