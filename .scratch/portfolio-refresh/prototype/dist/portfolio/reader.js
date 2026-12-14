@@ -58,9 +58,12 @@
 
     const contentsHTML = `<section class="beat contents-beat" id="contents" aria-labelledby="contents-heading">
       <div class="contents-copy">
-        <p>${escapeHTML(contents.text)}</p>
+        <div class="contents-intro">
+          <h1 tabindex="-1">My Craft</h1>
+          <p>${escapeHTML(contents.text)}</p>
+        </div>
         <nav aria-labelledby="contents-heading">
-          <h1 id="contents-heading" tabindex="-1">${escapeHTML(contents.heading)}</h1>
+          <h2 id="contents-heading" tabindex="-1">${escapeHTML(contents.heading)}</h2>
           <ol class="contents-list">${chapters.map(chapter => `<li>
             <a href="#portfolio/${chapter.id}-1" data-chapter="${chapter.id}">
               <strong>${escapeHTML(chapter.title)}</strong>
@@ -178,7 +181,7 @@
     nextStep.addEventListener('click', () => moveStep(1));
     app.querySelector('#contents-button').addEventListener('click', () => {
       jumpTo(contentsSection, true);
-      contentsSection.querySelector('h1').focus({ preventScroll: true });
+      contentsSection.querySelector('#contents-heading').focus({ preventScroll: true });
     });
 
     reader.addEventListener('keydown', event => {

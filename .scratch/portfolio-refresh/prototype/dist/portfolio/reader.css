@@ -429,9 +429,9 @@ a:hover > .badge, .entity-pill:hover, .entity-pill:focus-visible { background: #
   margin: auto;
 }
 .contents-copy > nav { width: 100%; }
-#contents-heading { font-size: clamp(24px, 3vw, 36px); margin-bottom: 8px; }
+.contents-intro h1, #contents-heading { font-size: clamp(24px, 3vw, 36px); margin-bottom: 8px; }
 .contents-term { display: inline-block; white-space: nowrap; }
-.contents-copy > p { margin: 0; font: clamp(16px, 1.4vw, 18px)/1.45 var(--ui); }
+.contents-intro p { margin: 0; font: clamp(16px, 1.4vw, 18px)/1.45 var(--ui); }
 .contents-list {
   margin: 0;
   padding-inline-start: 1.9em;
