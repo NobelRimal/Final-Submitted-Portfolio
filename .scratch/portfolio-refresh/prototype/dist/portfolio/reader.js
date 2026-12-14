@@ -146,6 +146,7 @@
       const intro = project ? intros[project.id] : contents;
       viewer.querySelector('.chrome-icon').innerHTML = icon(intro.icon);
       stage.show(beats[index], intro);
+      if (previous) onBeat(project ? current.id : '', 'replace');
       if (current === contentsSection) syncIndexHighlight();
       else hoveredChapter = undefined;
     }
@@ -163,8 +164,8 @@
       const center = reader.getBoundingClientRect().top + reader.clientHeight / 2;
       const bounds = section.getBoundingClientRect();
       const top = section === contentsSection ? 0 : reader.scrollTop + bounds.top + bounds.height / 2 - center;
+      if (changeAddress) onBeat(section === contentsSection ? '' : section.id, 'push');
       reader.scrollTop = top;
-      if (changeAddress) onBeat(section === contentsSection ? '' : section.id);
       syncReader();
     }
 
@@ -325,11 +326,5 @@
     };
   }
 
-  function matchBeat(id) {
-    if (id === 'memepatra-features') return 'memepatra-3';
-    return window.PORTFOLIO_COPY.projects.some(project => id === project.id ||
-      window.PORTFOLIO_STEPS[project.id].some((_, index) => id === `${project.id}-${index + 1}`)) ? id : '';
-  }
-
-  window.PortfolioReader = { render, mount, matchBeat };
+  window.PortfolioReader = { render, mount };
 })();

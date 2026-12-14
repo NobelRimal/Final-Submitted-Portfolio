@@ -1,6 +1,6 @@
 # Portfolio Agent Handoff
 
-Last updated: 14 December 2026, Asia/Kathmandu.
+Last updated: 15 December 2026, Asia/Kathmandu.
 
 ## Start Here
 
@@ -15,7 +15,15 @@ This checkout keeps the existing desktop window manager and integrates the split
 
 Portfolio opens on Contents with Nobel’s practice introduction and four project links. The Portfolio windows, Contents links and step controls support direct links such as `/#portfolio/memepatra-3`. The earlier work entries and Writing & talks can still be opened from Start or their original routes. On a phone, the About Me sidebar links appear below the introduction and portfolio button.
 
-The [original repository](https://github.com/NobelRimal/personal-website) is the source of the earlier live release. The [Final Submitted Portfolio repository](https://github.com/NobelRimal/Final-Submitted-Portfolio) is the separate submission edition.
+The [original repository](https://github.com/NobelRimal/personal-website) is the live site source (`upstream`). The [Final Submitted Portfolio repository](https://github.com/NobelRimal/Final-Submitted-Portfolio) is the separate submission edition (`origin`).
+
+## Addresses and Back
+
+The desktop manages addresses in `dist/app.js`. About Me opens at the site root. Window addresses include `#portfolio`, `#journey`, `#writing`, `#work`, `#work/<entry>`, `#contact`, `#cv` and `#desktop`. Keep old links working when editing the address list. Portfolio steps and Journey chapters update the current address as the reader scrolls. Choosing a link or opening a window adds a visit to browser history.
+
+Each window shows a path with links to its parent folders and a Copy link button. Back follows the visit history. From a shared link with no earlier site visit, Back goes up the folder path to About Me. The empty desktop has Back on its taskbar.
+
+Run `node .scratch/portfolio-refresh/prototype/tests/navigation.cjs http://127.0.0.1:8766/` with Playwright and the local preview running. The test uses a stand-in clipboard to avoid changing the system clipboard.
 
 ## Journey
 

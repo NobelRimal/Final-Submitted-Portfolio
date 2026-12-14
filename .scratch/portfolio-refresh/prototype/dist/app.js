@@ -1,4 +1,4 @@
-/* THROWAWAY: three compositions, one Markdown collection, no saved UI state. */
+/* Desktop windows, navigation and Markdown content. */
 (async function () {
   const params = new URLSearchParams(location.search);
   const variants = { A: 'Personal desktop', B: 'Research directory', C: 'Open notebook' };
@@ -98,8 +98,7 @@
   }
 
   function VariantB() {
-    return `<div class="explorer-address"><span>Address</span><span class="inset">C:\\Nobel\\About Me</span></div>
-      <div class="explorer-layout">
+    return `<div class="explorer-layout">
         <nav class="explorer-tree" aria-label="About Me links">
           <div class="tree-root">${icon('person', true)} Nobel's computer</div>
           <button class="tree-item current" data-open="about" aria-current="page">${icon('person')} About Me</button>
@@ -176,52 +175,214 @@
     document.querySelector('#start-menu').innerHTML = startLinks.map(link => shortcutLink(link, 'start-item')).join('');
   }
 
-  function updateAddress(id, mode = 'push') {
-    const isJourney = id === 'journey';
-    const chapter = isJourney && data.journey.chapters.find(part => part.id === windows.get(id).chapter);
-    document.title = isJourney
+  // One address for each desktop window, chapter and portfolio step.
+  const pages = new Map();
+  const routes = new Map();
+
+  function register(id, hash, label, parent, chapter = '') {
+    const address = { id, hash, label, parent, chapter };
+    routes.set(hash, address);
+    if (!chapter) pages.set(id, address);
+    return address;
+  }
+
+  const home = register('about', '', 'About Me');
+  const desktop = register(null, '#desktop', 'Desktop');
+  const journey = register('journey', '#journey', 'Journey');
+  const portfolio = register('portfolio', '#portfolio', 'Portfolio');
+  const archive = register('work', '#work', 'Work archive');
+  register('writing', '#writing', data.pages.writing.title);
+  register('contact', '#contact', data.pages.contact.title);
+  for (const shortcut of shortcuts) {
+    register(shortcut.id, '#' + shortcut.id, shortcut.title);
+  }
+  for (const entry of entries) {
+    register(entry.id, '#work/' + encodeURIComponent(entry.id), entry.short_title || entry.title, archive);
+  }
+  for (const chapter of data.journey.chapters) {
+    register('journey', '#journey/' + chapter.id, chapter.label, journey, chapter.id);
+  }
+  for (const project of window.PORTFOLIO_COPY.projects) {
+    let opening;
+    const title = project.id === 'zine' ? 'Zine' : project.title;
+    window.PORTFOLIO_STEPS[project.id].forEach((step, index) => {
+      const beat = project.id + '-' + (index + 1);
+      const label = index === 0 ? title : (index + 1) + '. ' + step.heading;
+      const address = register('portfolio', '#portfolio/' + beat, label, opening || portfolio, beat);
+      if (!index) {
+        opening = address;
+        routes.set('#portfolio/' + project.id, address);
+      }
+    });
+  }
+
+  // Accept bookmarks made before top-level windows had their own URLs.
+  routes.set('#about', home);
+  routes.set('#portfolio/memepatra-features', routes.get('#portfolio/memepatra-3'));
+  for (const page of pages.values()) {
+    if (page.id) routes.set('#work/' + encodeURIComponent(page.id), page);
+  }
+
+  function resolveAddress(hash) {
+    if (routes.has(hash)) return routes.get(hash);
+    if (hash.startsWith('#journey/')) return journey;
+    if (hash.startsWith('#portfolio/')) return portfolio;
+    return home;
+  }
+
+  const backButton = `<button class="site-back bevel" data-back>
+    <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+      <path d="M1 8l7-7v4h7v6H8v4z" fill="currentColor" stroke="#163720"/>
+      <path d="M3 8l4-4v2h7" fill="none" stroke="#b6f6b3"/>
+    </svg>Back</button>`;
+
+  function addressBar() {
+    return `<div class="explorer-address">
+      ${backButton}
+      <span class="address-label">Address</span>
+      <nav class="address-path inset" aria-label="Address"></nav>
+      <button class="copy-address bevel" data-copy-link aria-label="Copy link" title="Copy link">
+        <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+          <path d="M1 1h8v11H1z" fill="white" stroke="#222"/>
+          <path d="M3 4h4M3 6h4M3 8h3" stroke="#727272"/>
+          <path d="M6 4h6l3 3v8H6z" fill="#ffffe8" stroke="#222"/>
+          <path d="M12 4v3h3M8 9h5M8 11h5M8 13h4" fill="none" stroke="#124e9b"/>
+        </svg><span>Copy link</span>
+      </button>
+    </div>`;
+  }
+
+  function renderPath(item) {
+    const { address, element, spec } = item;
+    const path = element.querySelector('.address-path');
+    if (path.dataset.hash === address.hash) return;
+    path.dataset.hash = address.hash;
+    const parts = [];
+    for (let part = address; part; part = part.parent) parts.unshift(part);
+    const labels = ['C:\\Nobel', ...parts.map(part => part.label)];
+    path.title = labels.join('\\');
+    const root = `<a class="address-root" href="#" title="About Me">${labels[0]}</a>`;
+    const crumbs = parts.map(part => part === address
+      ? `<span aria-current="page">${e(part.label)}</span>`
+      : `<a href="${e(part.hash)}">${e(part.label)}</a>`);
+    path.innerHTML = icon(spec.icon, true) + [root, ...crumbs].join('<span class="path-separator" aria-hidden="true">\\</span>');
+  }
+
+  async function copyLink(button) {
+    const address = windows.get(button.closest('.window').dataset.window).address;
+    const url = new URL(location.href);
+    url.hash = address.hash;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      const label = button.querySelector('span');
+      label.textContent = 'Copied';
+      button.classList.add('copied');
+      document.querySelector('#announcer').textContent = 'Link copied';
+      setTimeout(() => {
+        label.textContent = 'Copy link';
+        button.classList.remove('copied');
+      }, 1500);
+    } catch {
+      window.prompt('Copy this link', url.href);
+    }
+  }
+
+  function updateBackButtons() {
+    // Only traverse browser history when this site created the preceding visit.
+    const atStart = active === 'about' && !history.state?.siteBack;
+    document.querySelectorAll('[data-back]').forEach(button => { button.disabled = atStart; });
+  }
+
+  function goBack() {
+    document.querySelector('#start-menu').hidden = true;
+    if (history.state?.siteBack) {
+      rememberPosition();
+      history.back();
+      return;
+    }
+    // A shared link can be the first page of a visit.
+    const parent = windows.get(active)?.address.parent || home;
+    if (active && parent.id !== active) removeWindow(active);
+    openWindow(parent.id, true, 'replace', parent);
+  }
+
+  function rememberPosition() {
+    const item = windows.get(active);
+    if (!item || item.address.hash !== location.hash) return;
+    const pane = item.scroller;
+    const position = { top: pane.scrollTop, width: pane.clientWidth, height: pane.clientHeight };
+    history.replaceState({ ...history.state, position }, '');
+  }
+
+  function updateAddress(mode) {
+    const item = windows.get(active);
+    const address = item?.address || desktop;
+    const chapter = active === 'journey' && data.journey.chapters.find(part => part.id === address.chapter);
+    document.title = active === 'journey'
       ? [chapter?.title, data.journey.title, about.name].filter(Boolean).join(' — ')
-      : id === 'portfolio' ? `Portfolio — ${about.name}` : desktopTitle;
-    description.content = isJourney
+      : active === 'about' ? desktopTitle : `${address.label} — ${about.name}`;
+    description.content = active === 'journey'
       ? `Nobel Rimal’s internet autobiography. ${chapter?.title || data.journey.title}.`
       : about.summary;
+    if (item) renderPath(item);
     if (mode === 'none') return;
 
     const url = new URL(location.href);
-    if (isJourney) url.hash = chapter ? `journey/${chapter.id}` : 'journey';
-    else if (id === 'portfolio') {
-      const beat = windows.get(id).chapter;
-      url.hash = beat ? `portfolio/${beat}` : 'portfolio';
-    } else url.hash = id && id !== 'about' ? `work/${encodeURIComponent(id)}` : '';
-    const desktopOnly = id === null;
-    if (url.href === location.href && desktopOnly === Boolean(history.state?.desktopOnly)) return;
-    history[mode === 'replace' ? 'replaceState' : 'pushState']({ desktopOnly }, '', url);
+    url.hash = address.hash;
+    const push = mode === 'push' && url.href !== location.href;
+    const state = {
+      siteBack: push || Boolean(history.state?.siteBack),
+      openWindows: [...windows.keys()],
+      minimised: [...windows.keys()].filter(id => windows.get(id).element.hidden),
+    };
+    // Keep the saved offset when revisiting the same entry with Back or Forward.
+    if (url.href === location.href && history.state?.position) state.position = history.state.position;
+    if (push) history.pushState(state, '', url);
+    else history.replaceState(state, '', url);
+    updateBackButtons();
   }
 
   function focusWindow(id, moveFocus = false, historyMode = 'push') {
     const item = windows.get(id);
     if (!item) return;
+    if (historyMode === 'push' && active !== id) rememberPosition();
     item.element.hidden = false;
     active = id;
     item.element.style.zIndex = ++layer;
     windows.forEach((window, key) => window.element.classList.toggle('inactive', key !== active));
     if (moveFocus) item.element.focus({ preventScroll: true });
-    updateAddress(id, historyMode);
+    updateAddress(historyMode);
     renderTaskbar();
   }
 
-  function openWindow(id, moveFocus = true, historyMode = 'push', chapter) {
+  function readerChanged(item, chapter, mode = 'replace') {
+    if (item.element.hidden || !item.element.isConnected) return;
+    const page = pages.get(item.address.id);
+    const address = chapter ? routes.get(page.hash + '/' + chapter) : page;
+    if (!address || address === item.address) return;
+    const isActive = active === address.id;
+    if (isActive && mode === 'push') rememberPosition();
+    item.address = address;
+    if (isActive) updateAddress(mode);
+    else renderPath(item);
+  }
+
+  function openWindow(id, moveFocus = true, historyMode = 'push', address) {
     document.querySelector('#start-menu').hidden = true;
     if (windows.has(id)) {
       const item = windows.get(id);
-      if (chapter !== undefined) item.chapter = chapter;
+      if (address) {
+        if (historyMode === 'push' && active === id) rememberPosition();
+        item.address = address;
+      }
       focusWindow(id, moveFocus, historyMode);
-      if (chapter !== undefined) item.reader?.go(chapter, moveFocus);
+      if (address) item.reader?.go(address.chapter, moveFocus);
       return;
     }
     const spec = getWindowContent(id);
     if (!spec) return;
     if (mobile.matches) {
+      if (historyMode === 'push') rememberPosition();
       windows.forEach((_, key) => removeWindow(key));
     }
     const el = document.createElement('section');
@@ -231,27 +392,24 @@
     el.setAttribute('aria-label', spec.title);
     el.tabIndex = -1;
     el.dataset.window = id;
-    el.innerHTML = `<header class="titlebar">${icon(spec.icon)}<span class="window-title">${e(spec.title)}</span><div class="window-controls"><button class="window-control bevel" data-action="minimise" aria-label="Minimise ${e(spec.title)}"><span class="minimise-mark" aria-hidden="true"></span></button><button class="window-control bevel" data-action="maximise" aria-label="Maximise ${e(spec.title)}">□</button><button class="window-control bevel" data-action="close" aria-label="Close ${e(spec.title)}">×</button></div></header><nav class="window-menubar" aria-label="Window navigation"><button class="menu-button" data-open="about">About Me</button><button class="menu-button" data-open="journey">Journey</button><button class="menu-button" data-open="portfolio">Portfolio</button><button class="menu-button" data-open="writing">Writing & talks</button><button class="menu-button" data-open="contact">Contact</button></nav><div class="window-main inset">${spec.body}</div><footer class="statusbar"><span>${e(spec.status)}</span><span>${e(about.location)} · ${e(about.name)}</span></footer>`;
+    el.innerHTML = `<header class="titlebar">${icon(spec.icon)}<span class="window-title">${e(spec.title)}</span><div class="window-controls"><button class="window-control bevel" data-action="minimise" aria-label="Minimise ${e(spec.title)}"><span class="minimise-mark" aria-hidden="true"></span></button><button class="window-control bevel" data-action="maximise" aria-label="Maximise ${e(spec.title)}">□</button><button class="window-control bevel" data-action="close" aria-label="Close ${e(spec.title)}">×</button></div></header><nav class="window-menubar" aria-label="Window navigation"><button class="menu-button" data-open="about">About Me</button><button class="menu-button" data-open="journey">Journey</button><button class="menu-button" data-open="portfolio">Portfolio</button><button class="menu-button" data-open="writing">Writing & talks</button><button class="menu-button" data-open="contact">Contact</button></nav>
+      ${addressBar()}
+      <div class="window-main inset">${spec.body}</div><footer class="statusbar"><span>${e(spec.status)}</span><span>${e(about.location)} · ${e(about.name)}</span></footer>`;
     document.querySelector('#windows').append(el);
-    const item = { element: el, spec, chapter: chapter || '' };
+    const scroller = el.querySelector('#editorial') || el.querySelector('.window-main');
+    const item = { element: el, spec, scroller, address: address || pages.get(id) };
     windows.set(id, item);
-    el.addEventListener('pointerdown', () => { if (active !== id) focusWindow(id); });
+    el.addEventListener('pointerdown', event => {
+      if (active !== id && !event.target.closest('[data-back]')) focusWindow(id);
+    });
     wireDrag(el);
     if (id === 'journey') {
-      item.reader = window.JourneyReader.mount(el, data.journey, current => {
-        if (el.hidden || !el.isConnected) return;
-        item.chapter = current;
-        if (active === id) updateAddress(id, 'replace');
-      });
-      item.chapter = chapter || '';
+      item.reader = window.JourneyReader.mount(el, data.journey, chapter => readerChanged(item, chapter));
     } else if (id === 'portfolio') {
-      item.reader = window.PortfolioReader.mount(el, beat => {
-        item.chapter = beat;
-        updateAddress(id);
-      });
+      item.reader = window.PortfolioReader.mount(el, (beat, mode) => readerChanged(item, beat, mode));
     }
     focusWindow(id, moveFocus, historyMode);
-    if (chapter !== undefined) item.reader?.go(chapter, moveFocus);
+    if (address) item.reader?.go(address.chapter, moveFocus);
     document.querySelector('#announcer').textContent = `${spec.title} opened`;
   }
 
@@ -266,6 +424,7 @@
   function closeWindow(id) {
     const item = windows.get(id);
     if (!item) return;
+    rememberPosition();
     removeWindow(id);
     const remaining = [...windows.entries()].filter(([, value]) => !value.element.hidden);
     if (remaining.length) {
@@ -273,7 +432,7 @@
       focusWindow(remaining[0][0], true);
     } else {
       active = null;
-      updateAddress(null);
+      updateAddress('push');
       renderTaskbar();
       const target = [...document.querySelectorAll('.desktop-icon')].find(button => button.dataset.open === id);
       (target || document.querySelector('.desktop-icon[data-open="portfolio"]'))?.focus();
@@ -284,6 +443,7 @@
   function minimiseWindow(id) {
     const item = windows.get(id);
     if (!item) return;
+    rememberPosition();
     item.reader?.pause?.();
     item.element.hidden = true;
     active = null;
@@ -291,7 +451,7 @@
     remaining.sort((a, b) => Number(b[1].element.style.zIndex) - Number(a[1].element.style.zIndex));
     if (remaining.length) focusWindow(remaining[0][0], true);
     else {
-      updateAddress(null);
+      updateAddress('push');
       renderTaskbar();
       document.querySelector(`[data-task="${CSS.escape(id)}"]`)?.focus();
     }
@@ -299,7 +459,7 @@
 
   function renderTaskbar() {
     const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kathmandu' }).format(new Date());
-    document.querySelector('#taskbar').innerHTML = `<button class="start-button bevel" id="start-toggle" aria-expanded="${!document.querySelector('#start-menu').hidden}">${icon('start')}Start</button><span class="task-divider"></span><div class="tasks">${[...windows.entries()].map(([id, item]) => `<button class="task-button bevel ${id === active ? 'active' : ''}" data-task="${e(id)}" aria-label="Restore ${e(item.spec.title)}">${icon(item.spec.icon)}<span>${e(item.spec.title)}</span></button>`).join('')}</div><div class="task-clock" title="Kathmandu time">${time} NPT</div>`;
+    document.querySelector('#taskbar').innerHTML = `<button class="start-button bevel" id="start-toggle" aria-expanded="${!document.querySelector('#start-menu').hidden}">${icon('start')}Start</button><span class="task-divider"></span>${active === null ? backButton : ''}<div class="tasks">${[...windows.entries()].map(([id, item]) => `<button class="task-button bevel ${id === active ? 'active' : ''}" data-task="${e(id)}" aria-label="Restore ${e(item.spec.title)}">${icon(item.spec.icon)}<span>${e(item.spec.title)}</span></button>`).join('')}</div><div class="task-clock" title="Kathmandu time">${time} NPT</div>`;
     const state = document.querySelector('.state-label');
     if (state) state.textContent = active ? `${windows.get(active).spec.title} open` : 'Desktop';
   }
@@ -357,12 +517,13 @@
   }
 
   document.addEventListener('click', event => {
-    const internalLink = event.target.closest('a[href^="#work/"], a[href="#journey"], a[href^="#journey/"]');
+    if (event.defaultPrevented) return;
+    const internalLink = event.target.closest('a[href^="#"]');
     if (internalLink && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      const address = routes.get(internalLink.hash);
+      if (!address) return;
       event.preventDefault();
-      const hash = internalLink.getAttribute('href');
-      if (hash.startsWith('#work/')) openWindow(hash.slice(6));
-      else openWindow('journey', true, 'push', journeyChapter(hash));
+      openWindow(address.id, true, 'push', address);
       return;
     }
     if (event.target.closest('a[data-shortcut]')) {
@@ -372,6 +533,8 @@
     }
     const button = event.target.closest('button');
     if (!button) return;
+    if (button.hasAttribute('data-back')) return goBack();
+    if (button.hasAttribute('data-copy-link')) return copyLink(button);
     if (button.dataset.open) openWindow(button.dataset.open);
     if (button.dataset.task) {
       if (active === button.dataset.task) minimiseWindow(button.dataset.task);
@@ -410,38 +573,36 @@
     }
   });
 
-  function journeyChapter(hash) {
-    const slug = hash.slice('#journey/'.length);
-    return data.journey.chapters.find(part => part.id === slug)?.id || '';
-  }
-
   function followAddress(moveFocus = true) {
-    const hash = location.hash;
-    if (!hash && history.state?.desktopOnly) {
+    const address = resolveAddress(location.hash);
+    const { openWindows, minimised = [], position } = history.state || {};
+    // Undo opening a window when the visitor retraces their steps on desktop.
+    if (openWindows) {
+      windows.forEach((item, id) => {
+        if (!openWindows.includes(id)) removeWindow(id);
+        else item.element.hidden = minimised.includes(id);
+      });
+    }
+    if (address === desktop) {
       windows.forEach((item, id) => { if (!item.element.hidden) removeWindow(id); });
-      updateAddress(null, 'none');
+      active = null;
+      updateAddress('replace');
       renderTaskbar();
       if (moveFocus) document.querySelector('.desktop-icon')?.focus();
       return;
     }
-    const journey = hash === '#journey' || hash.startsWith('#journey/');
-    const portfolio = hash === '#portfolio' || hash.startsWith('#portfolio/');
-    let id = journey ? 'journey' : portfolio ? 'portfolio' : 'about';
-    if (hash.startsWith('#work/')) {
-      const slug = hash.slice(6);
-      const valid = ['writing', 'work', 'contact', 'about', ...shortcuts.map(item => item.id)];
-      if (valid.includes(slug) || entries.some(entry => entry.id === slug)) id = slug;
+    openWindow(address.id, moveFocus, 'replace', address);
+    const pane = windows.get(address.id).scroller;
+    if (position && pane.clientWidth === position.width && pane.clientHeight === position.height) {
+      pane.scrollTop = position.top;
     }
-    const chapter = journey ? journeyChapter(hash)
-      : portfolio ? window.PortfolioReader.matchBeat(hash.slice('#portfolio/'.length)) : undefined;
-    if (active !== id || ((journey || portfolio) && windows.get(id)?.chapter !== chapter)) {
-      openWindow(id, moveFocus, 'none', chapter);
-    }
-    updateAddress(id, 'replace');
   }
 
   window.addEventListener('popstate', () => followAddress());
-  window.addEventListener('hashchange', () => followAddress());
+  window.addEventListener('hashchange', () => {
+    // Most browsers also fire popstate for fragment links.
+    if ((windows.get(active)?.address || desktop).hash !== location.hash) followAddress();
+  });
 
   mobile.addEventListener('change', () => {
     if (mobile.matches) {
@@ -451,7 +612,7 @@
   });
   renderDesktop();
   renderSwitcher();
-  if (!mobile.matches && location.hash) openWindow('about', false, 'none');
+  if (!mobile.matches && location.hash && location.hash !== desktop.hash) openWindow('about', false, 'none');
   followAddress(false);
   setInterval(renderTaskbar, 60000);
 })();

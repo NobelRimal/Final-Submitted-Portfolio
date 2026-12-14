@@ -288,3 +288,11 @@ Added the My Craft heading above the practice introduction, with Contents below 
 Added a divider under My Craft using the same border as Contents.
 
 Replaced the Languages dropdown with Skills & Interests. The five categories come from the About Me content file. Checked the copy and dropdown behavior with mouse and keyboard at 1440, 1024, 390 and 320 CSS pixels.
+
+## 15 December 2026
+
+Added a shared address bar, Back and Copy link to every window. The address follows Portfolio steps and Journey chapters as the reader scrolls. Selecting a destination adds a browser history entry. Back restores the previous window and reading position when the pane size matches. Direct visits can go up to the parent folder and About Me. Old work and Portfolio links still open.
+
+Built the static export and checked the scripts with Node. The new navigation test passed in Chrome at 1440, 390 and 320 CSS pixels. It checks the link sent to a test clipboard, browser history, reading position, shared links, window controls and the empty desktop. Portfolio checks passed at 1440, 1024, 390 and 320 pixels, including all 37 steps on desktop. One concurrent Journey run timed out loading About Me. Two standalone runs passed, including all ten chapters, the work archive and mobile navigation.
+
+This change is for the submission edition. The live repository was last updated at `ec8c473`. Portfolio copy edits and a public CV link are still pending.
