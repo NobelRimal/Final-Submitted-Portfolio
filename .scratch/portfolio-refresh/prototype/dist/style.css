@@ -82,7 +82,7 @@ figure { margin: 0; }
 .directory-heading { display: grid; grid-template-columns: 1fr 75px; gap: 15px; align-items: start; }
 .directory-heading .portrait { height: 84px; border: 1px solid #bbb; padding: 3px; }
 .directory-heading h1 { font: 32px Georgia, serif; margin: 5px 0 10px; }
-.directory-byline { margin: 0; color: #444; font-size: 12px; line-height: 1.6; }
+.directory-byline { margin: 0; color: #666; font-style: italic; font-size: 12px; line-height: 1.6; }
 .directory-main > p { font-size: 12px; line-height: 1.7; color: #444; }
 .about-copy { font-size: 12px; line-height: 1.7; color: #444; }
 .about-copy p { margin: 10px 0; }

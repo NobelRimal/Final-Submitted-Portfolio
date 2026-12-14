@@ -269,3 +269,5 @@ Changed the Portfolio headings and project titles to regular-weight Georgia. Reb
 Removed the Contact button from the About Me sidebar. The Contact heading groups the direct links.
 
 Removed the location label above the About Me heading and added the pronouns and role below the name.
+
+Styled the About Me byline in italic gray.
