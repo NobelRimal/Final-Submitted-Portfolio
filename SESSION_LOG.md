@@ -278,3 +278,5 @@ Matched both Portfolio title bars to the desktop’s bold Tahoma. Project headin
 
 - Portfolio case-study copy edits are still pending.
 - Portfolio fonts are fixed. Project headings use regular Georgia. Title bars use bold Tahoma, and body text uses Tahoma.
+
+Replaced the Portfolio Contents portrait, name heading and previous intro with the Contents heading and Nobel’s supplied practice introduction. Verified the exact intro, four project links and focus on return to Contents in Chrome. Portfolio navigation passed at 1440, 1024, 390 and 320 CSS pixels, including stepping through all 37 case-study screens on desktop.

@@ -82,9 +82,8 @@ window.PORTFOLIO_PROJECT_INTROS = {
 
 window.PORTFOLIO_STEPS = {
   contents: {
-    mode: 'index', heading: 'Nobel Rimal', title: 'Portfolio Index', theme: 'index', icon: 'folder',
-    text: 'I’m Nobel Rimal, based in Kathmandu. I study how memes shape political life in [[nepal]] and other non-English contexts. What do people recognise in a joke that AI misses?',
-    entities: { nepal: { label: 'Nepal', icon: 'nepal', note: 'Kathmandu, Nepal.' } },
+    mode: 'index', heading: 'Contents', title: 'Portfolio Index', theme: 'index', icon: 'folder',
+    text: 'Nobel Rimal investigates emerging technology, digital subcultures, new media, and speculative design, working with technology toward political and poetic ends. Through craft and cunning, he builds small nodes of subversion and resistance to create imagery and artifacts meant to haunt the mind.',
   },
   zine: [
     {

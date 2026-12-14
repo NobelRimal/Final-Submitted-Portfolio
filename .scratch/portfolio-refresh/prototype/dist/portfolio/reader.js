@@ -58,13 +58,9 @@
 
     const contentsHTML = `<section class="beat contents-beat" id="contents" aria-labelledby="contents-heading">
       <div class="contents-copy">
-        <header class="contents-profile">
-          <img src="assets/nobel-portrait.jpg" width="384" height="480" alt="Portrait of Nobel Rimal">
-          <h1 id="contents-heading" tabindex="-1">${escapeHTML(contents.heading)}</h1>
-        </header>
-        <p>${paragraphHTML(contents)}</p>
-        <nav aria-labelledby="toc-heading">
-          <h2 id="toc-heading">Contents</h2>
+        <h1 id="contents-heading" tabindex="-1">${escapeHTML(contents.heading)}</h1>
+        <p>${escapeHTML(contents.text)}</p>
+        <nav aria-labelledby="contents-heading">
           <ol class="contents-list">${chapters.map(chapter => `<li>
             <a href="#portfolio/${chapter.id}-1" data-chapter="${chapter.id}">
               <strong>${escapeHTML(chapter.title)}</strong>
