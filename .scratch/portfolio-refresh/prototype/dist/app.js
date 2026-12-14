@@ -96,7 +96,10 @@
         </nav>
         <section class="directory-main">
           <div class="directory-heading">
-            <div><div class="eyebrow">${e(about.location)}</div><h1>${e(about.name)}</h1></div>
+            <div>
+              <h1>${e(about.name)}</h1>
+              <p class="directory-byline">he/they<br>researcher, designer and journalist</p>
+            </div>
             <img class="portrait" src="assets/nobel-portrait.jpg" alt="Nobel Rimal">
           </div>
           <p>${e(about.summary)}</p>
