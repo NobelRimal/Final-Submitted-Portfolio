@@ -1,3 +1,8 @@
 [build]
   command = "python3 .scratch/portfolio-refresh/prototype/build_netlify.py"
   publish = ".netlify/portfolio-dist"
+
+[[redirects]]
+  from = "/assets/nobel-rimal-cv.pdf"
+  to = "/assets/Rimal_CV.pdf"
+  status = 301

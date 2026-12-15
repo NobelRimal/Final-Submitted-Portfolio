@@ -37,9 +37,10 @@
     url: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || '') ? `mailto:${email}` : '',
     message: 'You can reach me through LinkedIn or book a meeting.',
   });
-  const substack = {
-    id: 'substack', title: 'Substack', icon: 'substack', url: shortcutURL(about.substack_url),
-  };
+  const elsewhere = [
+    { title: 'Substack', icon: 'substack', url: shortcutURL(about.substack_url) },
+    { title: 'Twitter', icon: 'twitter', url: shortcutURL(about.twitter_url) },
+  ].filter(link => link.url);
   document.body.dataset.variant = variant;
   if (params.has('embed')) document.body.classList.add('embedded');
 
@@ -58,6 +59,7 @@
     calendar: '<path d="M3 6h28v25H3z" fill="#ffffee" stroke="#222"/><path d="M4 7h26v7H4z" fill="#bd4f4b"/><path d="M5 8h24v2H5z" fill="#f49d8d"/><path d="M9 3h3v7H9zM22 3h3v7h-3z" fill="#c0c0c0" stroke="#333"/><path d="M7 17h4v3H7zM14 17h4v3h-4zM21 17h4v3h-4zM7 23h4v3H7zM14 23h4v3h-4z" fill="#587e9b"/><path d="M21 23h5v5h-5z" fill="#bd4f4b"/><path d="M4 30h26" stroke="#92928a"/>',
     cv: '<path d="M6 2h16l6 6v23H6z" fill="#fffff5" stroke="#222"/><path d="M22 2v6h6" fill="#c0c0c0" stroke="#777"/><path d="M10 11h4v4h-4zM9 16h6v3H9z" fill="#366b9a"/><path d="M18 12h6M18 16h6M10 23h14M10 26h14" stroke="#777"/><path d="M7 3h13M7 3v27" stroke="#fff"/>',
     substack: '<path fill="#ff6819" stroke="#8c3300" d="M5 3h24v4H5zM5 10h24v3H5zM5 16h24v15l-12-6-12 6z"/>',
+    twitter: '<path fill="#1da1f2" shape-rendering="geometricPrecision" d="M32 7a13 13 0 0 1-3.6 1 6.3 6.3 0 0 0 2.8-3.5 13 13 0 0 1-4 1.5A6.3 6.3 0 0 0 16.4 12 18 18 0 0 1 3.5 5.5a6.3 6.3 0 0 0 2 8.4A6 6 0 0 1 2.7 13a6.3 6.3 0 0 0 5 6.3 6 6 0 0 1-2.8.1 6.3 6.3 0 0 0 5.9 4.4A12.7 12.7 0 0 1 1.5 26.4 17.9 17.9 0 0 0 29 10.2 13 13 0 0 0 32 7Z"/>',
     start: '<path d="M2 5l12-2v12H2z" fill="#dd5046"/><path d="M17 3l12 2v10H17z" fill="#459965"/><path d="M2 18h12v12L2 28z" fill="#3e79cb"/><path d="M17 18h12v10l-12 2z" fill="#e9c659"/><path d="M1 4l13-2M16 2l14 2M1 17h13M16 17h14" stroke="#222"/>',
   };
   const icon = (name = 'folder', small = false) => `<svg class="pixel-icon ${small ? 'small-icon' : ''}" viewBox="0 0 34 34" aria-hidden="true" shape-rendering="crispEdges">${drawings[name] || drawings.folder}</svg>`;
@@ -105,7 +107,8 @@
           ${shortcutLink(portfolioShortcut, 'tree-item')}
           <h2 class="tree-label">Contact</h2>
           ${shortcuts.map(link => shortcutLink(link, 'tree-item')).join('')}
-          ${substack.url ? `<h2 class="tree-label">Elsewhere</h2>${shortcutLink(substack, 'tree-item')}` : ''}
+          ${elsewhere.length ? '<h2 class="tree-label">Elsewhere</h2>' : ''}
+          ${elsewhere.map(link => shortcutLink(link, 'tree-item')).join('')}
         </nav>
         <section class="directory-main">
           <div class="directory-heading">
@@ -202,17 +205,26 @@
   for (const chapter of data.journey.chapters) {
     register('journey', '#journey/' + chapter.id, chapter.label, journey, chapter.id);
   }
-  for (const project of window.PORTFOLIO_COPY.projects) {
+  const { projects, archive: archivedProjects } = window.PORTFOLIO_COPY;
+  for (const project of [...projects, ...archivedProjects]) {
     let opening;
-    const title = project.id === 'zine' ? 'Zine' : project.title;
+    const title = project.title;
     window.PORTFOLIO_STEPS[project.id].forEach((step, index) => {
-      const beat = project.id + '-' + (index + 1);
+      const beat = window.portfolioBeatId(project.id, step, index);
       const label = index === 0 ? title : (index + 1) + '. ' + step.heading;
       const address = register('portfolio', '#portfolio/' + beat, label, opening || portfolio, beat);
       if (!index) {
         opening = address;
         routes.set('#portfolio/' + project.id, address);
       }
+    });
+  }
+
+  for (const [project, rows] of Object.entries(window.PORTFOLIO_LEGACY_ROWS)) {
+    rows.forEach((row, i) => {
+      const step = window.PORTFOLIO_STEPS[project][row - 1];
+      const id = window.portfolioBeatId(project, step, row - 1);
+      routes.set('#portfolio/' + project + '-' + (i + 1), routes.get('#portfolio/' + id));
     });
   }
 

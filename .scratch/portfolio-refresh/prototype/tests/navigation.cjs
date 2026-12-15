@@ -31,26 +31,27 @@ async function checkNavigation(browser, width) {
   assert.ok(await back.isDisabled());
   await current.getByRole('button', { name: 'Explore my portfolio' }).click();
   await check('#portfolio', 'Portfolio');
-  await current.locator('[data-tile="memepatra"]').click();
+  assert.deepEqual(await current.locator('.contents-list strong').allTextContents(), ['MemePack HQ', 'MemePatra', 'Writing.exe']);
+  await current.locator(width > 700 ? '[data-tile="memepatra"]' : '[data-chapter="memepatra"]').click();
   await check('#portfolio/memepatra-1', 'MemePatra');
   await current.locator('#next-step').click();
-  await check('#portfolio/memepatra-2', 'The pitch came first');
+  await check('#portfolio/memepatra-system-features', 'Start with one account');
   await current.getByRole('button', { name: 'Copy link' }).click();
   assert.equal(await page.evaluate(() => window.copiedURL), page.url());
   await back.click();
   await check('#portfolio/memepatra-1', 'MemePatra');
   await page.goForward();
-  await check('#portfolio/memepatra-2', 'The pitch came first');
+  await check('#portfolio/memepatra-system-features', 'Start with one account');
 
   // Reading changes the address without accumulating stops for every paragraph.
   const historyLength = await page.evaluate(() => history.length);
   await current.locator('#writing-1').evaluate(el => el.scrollIntoView({ block: 'center' }));
-  await check('#portfolio/writing-1', 'Writing');
+  await check('#portfolio/writing-1', 'Writing.exe');
   assert.equal(await page.evaluate(() => history.length), historyLength);
   await path.getByRole('link', { name: 'Portfolio' }).click();
   await check('#portfolio', 'Portfolio');
   await back.click();
-  await check('#portfolio/writing-1', 'Writing');
+  await check('#portfolio/writing-1', 'Writing.exe');
   await current.locator('#writing-1.active-beat').waitFor();
 
   await menu('writing').click();
@@ -91,7 +92,7 @@ async function checkNavigation(browser, width) {
   await page.goto('about:blank');
   await page.goto(base + '#portfolio/memepatra-3');
   await page.reload();
-  await check('#portfolio/memepatra-3', 'Map relationships');
+  await check('#portfolio/memepatra-system-features', 'Start with one account');
   await back.click();
   await check('#portfolio/memepatra-1', 'MemePatra');
   await back.click();

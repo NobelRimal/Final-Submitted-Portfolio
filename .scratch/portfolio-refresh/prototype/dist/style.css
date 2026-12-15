@@ -16,6 +16,13 @@ button:disabled { cursor: default; color: #727272; }
 .classic-button:active { border-color: #222 #fff #fff #222; box-shadow: inset 1px 1px #808080; }
 .inset { border: 2px solid; border-color: #808080 #fff #fff #808080; box-shadow: inset 1px 1px #222; }
 #desktop { position: absolute; inset: 0 0 38px; padding: 23px 18px; background-image: radial-gradient(#a5c5bb33 .6px, transparent .6px); background-size: 4px 4px; }
+.site-loader { position: fixed; inset: 0; display: grid; place-items: center; cursor: wait; }
+.site-loader img { display: block; filter: drop-shadow(3px 3px #163d3d70); }
+#taskbar:empty, #prototype-controls:empty { display: none; }
+@media (scripting: none) {
+  .site-loader { display: none; }
+  #desktop noscript { color: white; }
+}
 .desktop-icons { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, 88px); grid-auto-columns: 80px; gap: 9px 5px; width: max-content; max-width: 100%; }
 .desktop-icon { border: 0; background: transparent; padding: 6px 2px; width: 100%; min-height: 88px; display: flex; align-items: center; justify-content: flex-start; flex-direction: column; gap: 7px; color: white; text-shadow: 1px 1px #173f3f; }
 .desktop-icon span { font-size: 12px; line-height: 1.35; text-align: center; max-width: 94px; padding: 2px 3px; }

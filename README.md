@@ -8,7 +8,7 @@ This repository contains the Final Submitted Portfolio edition of Nobel’s Wind
 
 **Layout B: Research directory** is the selected layout and the default. Nobel chose it on 20 October 2026. It opens About Me first, with an Explorer-style sidebar, contact links and a button that opens Portfolio. Desktop windows can move, minimise, maximise, and close. Phones show one window at a time.
 
-**Portfolio** opens four case studies in a split-pane reader with 37 steps. Open the Contents at `/#portfolio` or share a step such as `/#portfolio/memepatra-3`. The desktop also links to About Me, Journey, CV, Contact and LinkedIn.
+**Portfolio** opens My Craft and Contents at `/#portfolio`. Its 13 beats cover MemePack HQ, MemePatra and Writing.exe. Desktop uses two panes. Phones show each visual below its text. Share a beat such as `/#portfolio/memepatra-system-features`. Older numbered addresses and the archived Nepstalgia reader still work. The desktop also links to About Me, Journey, CV, Contact and LinkedIn.
 
 Layouts A and C remain available as design references.
 
@@ -45,6 +45,7 @@ The build command and public output folder are in `netlify.toml`. Run `python3 .
 - Edit the introduction and shortcut destinations in [`content/about.md`](.scratch/portfolio-refresh/prototype/content/about.md).
 - To add the CV, place the public PDF in `dist/assets/` and set `cv_url` to its path, such as `assets/nobel-rimal-cv.pdf`. A full HTTPS URL works too. Both CV shortcuts use this field.
 - Edit the case-study steps in [`dist/portfolio/steps.js`](.scratch/portfolio-refresh/prototype/dist/portfolio/steps.js), and the Contents titles and summaries in [`dist/portfolio/project-info.js`](.scratch/portfolio-refresh/prototype/dist/portfolio/project-info.js).
+- The interactive map and phone list use `dist/portfolio/writing-data.js`. Keep full article text and private source files outside `dist/`. The static build copies that directory in full.
 - Edit Writing & talks in `content/writing.md`, Contact in `content/contact.md`, and skill examples in `content/skills/`.
 - Edit the Journey opening in `content/journey.md` and individual chapters in `content/journey/`. Journey and Writing & talks both read `content/publications.json`.
 - Edit independent work entries in [`content/work/`](.scratch/portfolio-refresh/prototype/content/work/).

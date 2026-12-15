@@ -5,24 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Nobel Rimal — Portfolio Design Preview</title>
+  <link rel="preload" as="image" href="assets/hourglass.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="journey.css">
   <link rel="stylesheet" href="journey-art.css">
   <script defer src="content.js"></script>
   <script defer src="journey-art.js"></script>
   <script defer src="journey-reader.js"></script>
-  <link rel="stylesheet" href="portfolio/reader.css">
+  <link rel="stylesheet" href="portfolio/reader.css?v=tiktok-source">
+  <link rel="stylesheet" href="portfolio/audience-archetypes.css?v=1">
   <script defer src="portfolio/icons.js"></script>
   <script defer src="portfolio/project-info.js"></script>
   <script defer src="portfolio/assets.js"></script>
   <script defer src="portfolio/steps.js"></script>
+  <script defer src="portfolio/writing-data.js"></script>
+  <script defer src="portfolio/writing-map.js"></script>
+  <script defer src="portfolio/audience-archetypes.js"></script>
+  <script defer src="portfolio/media.js?v=tiktok-source"></script>
   <script defer src="portfolio/stage.js"></script>
   <script defer src="portfolio/reader.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <!-- Local throwaway prototype. ?variant=A, B, or C selects the composition. -->
-  <main id="desktop" aria-label="Nobel Rimal's portfolio desktop"></main>
+  <main id="desktop" aria-label="Nobel Rimal's portfolio desktop">
+    <div class="site-loader" role="status">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/hourglass.svg#still">
+        <img src="assets/hourglass.svg" width="81" height="78" alt="Loading Nobel Rimal’s portfolio">
+      </picture>
+    </div>
+    <noscript>Enable JavaScript to open the portfolio.</noscript>
+  </main>
   <div id="windows" aria-label="Open windows"></div>
   <nav id="start-menu" aria-label="Start menu" hidden></nav>
   <footer id="taskbar"></footer>

@@ -296,3 +296,74 @@ Added a shared address bar, Back and Copy link to every window. The address foll
 Built the static export and checked the scripts with Node. The new navigation test passed in Chrome at 1440, 390 and 320 CSS pixels. It checks the link sent to a test clipboard, browser history, reading position, shared links, window controls and the empty desktop. Portfolio checks passed at 1440, 1024, 390 and 320 pixels, including all 37 steps on desktop. One concurrent Journey run timed out loading About Me. Two standalone runs passed, including all ten chapters, the work archive and mobile navigation.
 
 This change is for the submission edition. The live repository was last updated at `ec8c473`. Portfolio copy edits and a public CV link are still pending.
+
+## 15 December 2026 · Local three-project Portfolio revision
+
+Read the project notes, reader, visual stage, contents, step definitions and tests. Matched the supplied Markdown, writing data and both ZIPs to the local source files. Replaced the previous active sequence with six MemePack HQ beats, four MemePatra beats and three Writing.exe beats. Kept My Craft, About Me and desktop controls. Added named beat addresses with old number aliases. Kept the eight Nepstalgia beats accessible separately, plus the existing Work and Writing & talks routes.
+
+- The desktop zine walkthrough moves through the full scan, tools, language panel, missing QR and ambulance in one beat. The next beat has the existing local poster and manual video playback. Both supplied protest photos retain their Memelord credits. Added keyboard-accessible zoom and inline media on phones.
+- MemePatra uses 16 local slide previews from the supplied PDF and a link to the unchanged original. Nobel confirmed the contact slide should stay intact. Kept all ten interactive System Features cards. Used the supplied archetypes screen and generated meme image.
+- Writing.exe uses all 17 approved records, six fields, supplied similarity positions and selected-piece edges. Nobel requested the Google Doc link. Two unpublished pieces have no URL. The separate writing table supplies the final punctuation. Excluded full articles and ZIPs from the export.
+- Four labelled gaps remain in MemePack HQ. Beat 1.2 needs a post and replies. Beat 1.3 needs the QR side of the zine. Beat 1.4 needs timed captions. Beat 1.5 needs Telegram screenshots with a template or clip. No additional visual assets are pending for the other two projects.
+
+Rebuilt with `python3 .scratch/portfolio-refresh/prototype/serve.py --build-only` and `python3 .scratch/portfolio-refresh/prototype/build_netlify.py`. The sandbox denied the loopback port. Used Playwright with locally installed single-process headless Chromium and file URLs for the offline preview and static export. For the existing suites a temporary launcher isolated each viewport in a fresh Chromium process. No site dependencies changed.
+
+The new Portfolio suite passed at 1440, 1024, 390 and 320 CSS pixels on both builds. Verified all 13 beats, controls, zoom, stage cues, decoded video playback, all slides, cards, graph, mobile groups, reduced motion, legacy links and the archive. Navigation passed on both builds at 1440, 390 and 320, including Back, Forward, Copy link and reading position. Journey passed on the static export at those three widths. Fixed an empty desktop pane and preview toolbar overlap on phones, and cropped the zine details to the correct panels.
+
+Compared rendered narrative paragraphs, subtitles, headings, captions and CTA in order with both Markdown files. Checked all graph records against the supplied values, confirmed the deck matches the original bytes and checked that the public export excludes raw articles. An isolated add/remove test restored the original 15 work entries. JavaScript syntax and Git whitespace checks passed. No physical phone, external link permissions, hosting or deployment checks. Kept all work local.
+
+### Release attempt
+
+Rebuilt the Netlify export and passed JavaScript syntax and Git whitespace checks. The managed shell could neither write the Git index nor resolve GitHub. The GitHub integration returned 403 when creating a blob in the submission repository and 404 for the production repository. Neither branch was updated. The Netlify deployment remains pending.
+
+### 15 December 2026 · MemePack HQ screenshots
+
+Used the four supplied PNGs from Desktop/Portfolio Assets. Beat 1.2 shows the Nepobaby post grid as supplied. Beat 1.3 replaces the expired QR close-up with the three protest memes, preserving the historical sentence and the Memelord credit. Beat 1.5 now pairs the Telegram channel with the remix instructions. Fixed clipped desktop enlarge controls and tested both the desktop pair and the stacked phone layout. Only the 1.4 video caption track remains outstanding.
+
+Rebuilt the offline snapshot and static export. Chromium opened both local index files and passed the Portfolio suite at 1440, 1024, 390 and 320 CSS pixels, including keyboard zoom, Escape and image loading. Navigation passed on the export at 1440, 390 and 320. JavaScript syntax and Git whitespace checks passed. Review captures are under prototype/screenshots/memepack-*.png. No push or deployment.
+
+### 15 December 2026 · Prepare the three-project release
+
+Nobel requested publication after the four screenshot replacements. Rebuilt the offline and Netlify exports and checked both main branches in GitHub. The source checkout had read-only Git metadata and the integration denied writes. Prepared a clean release checkout under the ignored .netlify/portfolio-release directory using submission main as the parent. Production main is its ancestor. Keep the Netlify publish path at .netlify/portfolio-dist.
+
+### 15 December 2026 · Smaller MemePack HQ images
+
+Nobel pushed ce3e86b to both main branches. The public site showed the revised three-project Contents. Replaced the four new PNG screenshots with Nobel’s matching WebPs in the source and release checkouts. Matched the originals by file hash and confirmed unchanged pixel dimensions. The four files total 306,516 bytes, down from 7,249,010. The viewer and zoom use the same assets.
+
+Rebuilt both Netlify exports. JavaScript syntax and Git whitespace passed. On the release export Chromium passed Portfolio at 1440, 1024, 390 and 320 CSS pixels, including zoom, plus Navigation at 1440, 390 and 320. Production verification remains pending until the WebP update is published.
+
+### 15 December 2026 · CV PDF
+
+Added Nobel’s supplied three-page PDF as `dist/assets/nobel-rimal-cv.pdf` and set the About Me `cv_url` to that file. Rebuilt the offline snapshot and Netlify export. Both copies match the supplied PDF byte for byte. The local server returned HTTP 200 with `application/pdf`. The browser showed the About Me and desktop CV shortcuts both pointing to the PDF in a new tab. Production publication is pending.
+
+### 15 December 2026 · Interactive Nepali Twitter audience map
+
+Replaced the old screenshot in Give the group a name with the supplied Stitch page’s six archetypes. Preserved the names, shares, descriptions and detail fields. Added share and alphabetical sorting, card selection, Previous and Next controls, and keyboard close with focus returned to the card. Reused matching portrait crops from the old screenshot and labelled the supplied figures as illustrative. The grid opens inside the right pane on desktop and inline on phones.
+
+Rebuilt the offline snapshot and Netlify export. The Portfolio browser suite passed at 1440, 1024, 390 and 320 CSS pixels, including panel sizing, all six portraits, both sort orders, detail navigation, Escape and focus return. Verified the corrected pane width and opened and closed a card in the local preview. JavaScript syntax and Git whitespace checks passed. Production publication is pending.
+
+### 15 December 2026 · Explainer source link
+
+Replaced the caption notice below the MemePack HQ explainer with a link to Nobel’s original TikTok. The link opens in a new tab and stays available during local playback. Fixed a scroll jump when opening the video at narrow phone widths. Verified the link in the local preview and ran the Portfolio suite on the static export at 1440, 1024, 390 and 320 CSS pixels. Production publication is pending.
+
+### 15 December 2026 · Publish the CV, archetypes and TikTok link
+
+Confirmed production main was `7080726`. Prepared the 14 files for the requested changes in the release checkout and pushed `68fb1bd` to `NobelRimal/personal-website` main. The release export matched the local export. The existing Netlify site picked up the commit.
+
+On nobelrimal.net, 13 public files matched the release export byte for byte, including the PDF, both archetypes source files, all six portraits and the video source link in `media.js`. The PDF returned `application/pdf`. A live browser check verified both CV shortcuts. The live Portfolio suite passed at 1440, 1024, 390 and 320 CSS pixels, including the archetypes and TikTok source link.
+
+### 15 December 2026 · Hourglass loader
+
+Traced Nobel’s hourglass on a 13 by 22 pixel grid. The SVG flips in six steps and drops grains of sand. The desktop replaces the loading image when the initial window is ready. There is no minimum wait.
+
+Checked delayed startup at 1440, 390 and 320 CSS pixels in Chrome, including a direct Writing.exe link and the still frame for reduced motion. Reviewed the rotation and sand frames. Rebuilt the static export and verified About Me, window controls and navigation. The navigation suite passed at all three widths. The loader is local pending publication.
+
+### 16 December 2026 · About Me, CV and zine
+
+Used sentence case for the interests and added a Twitter link to @nobelprimal below Substack with the blue bird. Changed the site PDF filename to `Rimal_CV.pdf` and its embedded title to `Rimal_CV`. Added a Netlify redirect from the old address. Removed the selected street paragraph and switched the ambulance photo to a short heading with its existing credit.
+
+All three PDF page renders matched the original pixel for pixel. Checked the local About Me links, interests, CV and photo at 1392, 390 and 320 CSS pixels. The Portfolio suite passed on the export at 1440, 1024, 390 and 320. JavaScript syntax and Git whitespace checks passed. The Netlify redirect and changes await deployment.
+
+### 16 December 2026 · Portfolio icons
+
+Exported five transparent 360 × 360 crops from Gemini_Generated_Image_pi8matpi8matpi8m.png in Downloads. Saved PNG and lossless WebP in the portfolio source, Downloads and Desktop/FinalApplicationMaterials/portfolioassets/icons. Checked the WebP preview, visible pixels, alpha and byte equality across folders. No interface changes.
