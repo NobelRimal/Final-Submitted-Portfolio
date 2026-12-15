@@ -423,3 +423,9 @@ Added Nobel’s exact paragraphs under Protest memes and At the protest in the l
 ### 16 December 2026 · Writing.exe map icons
 
 Applied the six supplied field icons to the legend, points, Index preview and mobile groups. Updated the caption and hover instructions. Used slow CSS motion on the artwork to keep the links and relationship lines anchored. Verified all six filters, image loading, hover pause and reduced motion in Chromium. Reviewed layouts at 1392, 1024, 390 and 320 CSS pixels. Portfolio passed at 1440, 1024, 390 and 320. Local only.
+
+### 16 December 2026 · Publish extra-retro
+
+Saved the redesign as 8db5dfc. Merged it into production main as a502f32 with an identical source tree and pushed to NobelRimal/personal-website. Netlify published it on nobelrimal.net. The original uncropped legend sheet stays local.
+
+Verified 20 live files byte for byte, including both SVGs, all eleven WebP icons and the updated scripts and styles. Portfolio passed on the export and live at 1440, 1024, 390 and 320 CSS pixels. Navigation passed on both at 1440, 390 and 320. The first live run timed out loading the home page at 320. The rerun passed with a longer page-load timeout. Opened the live site for review.
