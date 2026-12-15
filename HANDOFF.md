@@ -39,7 +39,7 @@ The Nepali Twitter audience map in `#portfolio/memepatra-archetypes` uses the su
 
 Beat 1.2 uses the supplied nine-post Nepobaby grid. The screenshot contains no individual comments. In 1.3 the full zine leads to Grab Your Tools, Break the Barrier, the three protest memes and the ambulance. The original story still describes the QR code at the time of the protest. Its expired close-up has been retired. Beat 1.5 shows the Telegram channel and remix instructions side by side on desktop and stacked on phones. Each screenshot opens separately for zoom.
 
-Beat 1.4, What next? Let's strategize, keeps the local video and links to Nobel’s original TikTok below it.
+Beat 1.4, What next? Let's strategize, uses Nobel’s supplied screenshot as the local video thumbnail and links to his original TikTok below it.
 
 The offline snapshot and static export passed the Portfolio suite at 1440, 1024, 390 and 320 CSS pixels. Navigation passed on the export at 1440, 390 and 320. Journey passed at those widths during the preceding reader update.
 

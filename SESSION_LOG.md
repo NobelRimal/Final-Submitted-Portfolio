@@ -373,3 +373,7 @@ Exported five transparent 360 × 360 crops from Gemini_Generated_Image_pi8matpi8
 Saved the existing portfolio progress as commit `eb5903d` on the submission repository branch `codex/portfolio-progress-2026-12-16`. GitHub main had newer history, so the checkpoint uses a separate branch. No deployment was run.
 
 Set the title in the root HTML, removed the runtime title assignment and removed the static export's title rewrite. Updated the Journey regression check to expect the fixed title during navigation and scrolling. The local static export, JavaScript syntax and Git whitespace checks passed. Chromium passed title checks during Portfolio, Journey and shared navigation at desktop and phone viewport widths.
+
+### 16 December 2026 · Explainer thumbnail
+
+Replaced the What next? Let's strategize thumbnail and video poster with Nobel's supplied 608 × 910 screenshot. The local export matches the original PNG byte for byte. Chromium confirmed the thumbnail, poster and video playback at 1440, 1024, 390 and 320 CSS pixels. Saved to the GitHub checkpoint branch. Deployment is pending.
