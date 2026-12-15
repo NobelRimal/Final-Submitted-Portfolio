@@ -296,3 +296,32 @@ Added a shared address bar, Back and Copy link to every window. The address foll
 Built the static export and checked the scripts with Node. The new navigation test passed in Chrome at 1440, 390 and 320 CSS pixels. It checks the link sent to a test clipboard, browser history, reading position, shared links, window controls and the empty desktop. Portfolio checks passed at 1440, 1024, 390 and 320 pixels, including all 37 steps on desktop. One concurrent Journey run timed out loading About Me. Two standalone runs passed, including all ten chapters, the work archive and mobile navigation.
 
 This change is for the submission edition. The live repository was last updated at `ec8c473`. Portfolio copy edits and a public CV link are still pending.
+
+## 15 December 2026 · Local three-project Portfolio revision
+
+Read the project notes, reader, visual stage, contents, step definitions and tests. Matched the supplied Markdown, writing data and both ZIPs to the local source files. Replaced the previous active sequence with six MemePack HQ beats, four MemePatra beats and three Writing.exe beats. Kept My Craft, About Me and desktop controls. Added named beat addresses with old number aliases. Kept the eight Nepstalgia beats accessible separately, plus the existing Work and Writing & talks routes.
+
+- The desktop zine walkthrough moves through the full scan, tools, language panel, missing QR and ambulance in one beat. The next beat has the existing local poster and manual video playback. Both supplied protest photos retain their Memelord credits. Added keyboard-accessible zoom and inline media on phones.
+- MemePatra uses 16 local slide previews from the supplied PDF and a link to the unchanged original. Nobel confirmed the contact slide should stay intact. Kept all ten interactive System Features cards. Used the supplied archetypes screen and generated meme image.
+- Writing.exe uses all 17 approved records, six fields, supplied similarity positions and selected-piece edges. Nobel requested the Google Doc link. Two unpublished pieces have no URL. The separate writing table supplies the final punctuation. Excluded full articles and ZIPs from the export.
+- Four labelled gaps remain in MemePack HQ. Beat 1.2 needs a post and replies. Beat 1.3 needs the QR side of the zine. Beat 1.4 needs timed captions. Beat 1.5 needs Telegram screenshots with a template or clip. No additional visual assets are pending for the other two projects.
+
+Rebuilt with `python3 .scratch/portfolio-refresh/prototype/serve.py --build-only` and `python3 .scratch/portfolio-refresh/prototype/build_netlify.py`. The sandbox denied the loopback port. Used Playwright with locally installed single-process headless Chromium and file URLs for the offline preview and static export. For the existing suites a temporary launcher isolated each viewport in a fresh Chromium process. No site dependencies changed.
+
+The new Portfolio suite passed at 1440, 1024, 390 and 320 CSS pixels on both builds. Verified all 13 beats, controls, zoom, stage cues, decoded video playback, all slides, cards, graph, mobile groups, reduced motion, legacy links and the archive. Navigation passed on both builds at 1440, 390 and 320, including Back, Forward, Copy link and reading position. Journey passed on the static export at those three widths. Fixed an empty desktop pane and preview toolbar overlap on phones, and cropped the zine details to the correct panels.
+
+Compared rendered narrative paragraphs, subtitles, headings, captions and CTA in order with both Markdown files. Checked all graph records against the supplied values, confirmed the deck matches the original bytes and checked that the public export excludes raw articles. An isolated add/remove test restored the original 15 work entries. JavaScript syntax and Git whitespace checks passed. No physical phone, external link permissions, hosting or deployment checks. Kept all work local.
+
+### Release attempt
+
+Rebuilt the Netlify export and passed JavaScript syntax and Git whitespace checks. The managed shell could neither write the Git index nor resolve GitHub. The GitHub integration returned 403 when creating a blob in the submission repository and 404 for the production repository. Neither branch was updated. The Netlify deployment remains pending.
+
+### 15 December 2026 · MemePack HQ screenshots
+
+Used the four supplied PNGs from Desktop/Portfolio Assets. Beat 1.2 shows the Nepobaby post grid as supplied. Beat 1.3 replaces the expired QR close-up with the three protest memes, preserving the historical sentence and the Memelord credit. Beat 1.5 now pairs the Telegram channel with the remix instructions. Fixed clipped desktop enlarge controls and tested both the desktop pair and the stacked phone layout. Only the 1.4 video caption track remains outstanding.
+
+Rebuilt the offline snapshot and static export. Chromium opened both local index files and passed the Portfolio suite at 1440, 1024, 390 and 320 CSS pixels, including keyboard zoom, Escape and image loading. Navigation passed on the export at 1440, 390 and 320. JavaScript syntax and Git whitespace checks passed. Review captures are under prototype/screenshots/memepack-*.png. No push or deployment.
+
+### 15 December 2026 · Prepare the three-project release
+
+Nobel requested publication after the four screenshot replacements. Rebuilt the offline and Netlify exports and checked both main branches in GitHub. The source checkout had read-only Git metadata and the integration denied writes. Prepared a clean release checkout under the ignored .netlify/portfolio-release directory using submission main as the parent. Production main is its ancestor. Keep the Netlify publish path at .netlify/portfolio-dist.

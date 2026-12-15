@@ -4,18 +4,34 @@ Last updated: 15 December 2026, Asia/Kathmandu.
 
 ## Start Here
 
-This is the continuity record for `/Users/nobelrimal/Documents/ChatGPT/personal website`. Read this file, [SESSION_LOG.md](SESSION_LOG.md), and [AGENTS.md](AGENTS.md) before continuing. The [planning map](.scratch/portfolio-refresh/map.md) holds the decision tickets; [CONTEXT.md](CONTEXT.md) defines shared terms.
+This is the continuity record for `/Users/nobelrimal/Desktop/FinalPortfolio14Dec`. Read this file, [SESSION_LOG.md](SESSION_LOG.md), and [AGENTS.md](AGENTS.md) before continuing. The [planning map](.scratch/portfolio-refresh/map.md) holds the decision tickets; [CONTEXT.md](CONTEXT.md) defines shared terms.
 
 The Windows 98 portfolio has a local design preview and a static Netlify build. On 29 November, the HTML, CSS and JavaScript on nobelrimal.net matched the earlier production export from this checkout. Use the existing Netlify project for this domain. The separate `/Users/nobelrimal/Documents/personalwebsite` checkout is a different project.
 
 
 ## Final Submitted Portfolio
 
-This checkout keeps the existing desktop window manager and integrates the split-pane Portfolio reader with its original four case studies and 37 steps. The About Me sidebar uses the public email supplied by Nobel and links to Substack, LinkedIn and Calendly. About Me has a Skills & Interests dropdown sourced from `content/about.md`. The CV buttons use the existing review window until Nobel adds a public PDF or URL. The setup is in [README.md](README.md).
+This checkout keeps the desktop window manager and its split-pane Portfolio reader. The local revision has 13 story beats across MemePack HQ (6), MemePatra (4) and Writing.exe (3). The About Me sidebar uses the public email supplied by Nobel and links to Substack, LinkedIn and Calendly. About Me has a Skills & Interests dropdown sourced from `content/about.md`. The CV buttons use the existing review window until Nobel adds a public PDF or URL. The setup is in [README.md](README.md).
 
-Portfolio opens on Contents with Nobel’s practice introduction and four project links. The Portfolio windows, Contents links and step controls support direct links such as `/#portfolio/memepatra-3`. The earlier work entries and Writing & talks can still be opened from Start or their original routes. On a phone, the About Me sidebar links appear below the introduction and portfolio button.
+Portfolio opens on My Craft and Contents with three project links in the order above. The Portfolio windows, Contents links and step controls support direct links such as `/#portfolio/memepatra-3`. The earlier work entries and Writing & talks can still be opened from Start or their original routes. On a phone, the About Me sidebar links appear below the introduction and portfolio button.
 
 The [original repository](https://github.com/NobelRimal/personal-website) is the live site source (`upstream`). The [Final Submitted Portfolio repository](https://github.com/NobelRimal/Final-Submitted-Portfolio) is the separate submission edition (`origin`).
+
+## Portfolio revision · 15 December 2026
+
+The 15 December release was prepared against submission main at `7666c48` and production main at `ec8c473`. Both heads were checked on GitHub. Pushing to production main triggers the existing Netlify build. Verify the published Contents and new media on nobelrimal.net after release. In `prototype/dist/portfolio/`, edit narrative copy in `steps.js`, project titles and route aliases in `project-info.js`, and media controls and pending assets in `media.js`. The desktop viewer follows the midpoint of the copy pane. The zine close-ups and ambulance change the visual within one beat. Phones up to 700 CSS pixels wide show visuals inline. The preview switcher hides while Portfolio is active to keep its controls reachable.
+
+The active sequence ends with Writing.exe. Older numeric addresses resolve to the corresponding current beat. For example, `#portfolio/zine-7` opens `#portfolio/zine-walkthrough` and `#portfolio/memepatra-3` opens `#portfolio/memepatra-system-features`. Nepstalgia remains available through `#portfolio/nepstalgia-1` to `-8` and `#work/nepstalgia`. The Writing & talks archive remains separate.
+
+Nobel approved the complete original 16-page pitch PDF, including the final contact slide. Local page previews in `assets/pitch/` keep navigation available without a PDF plug-in. Replace both the previews and PDF together if the deck changes. Writing.exe uses 17 approved records in `writing-data.js`, including three unpublished class pieces, one with the supplied Google Doc link. The other two have summaries only. Coordinates, fields, summaries and edges came from the supplied graph. Never copy raw article text or the input ZIPs into the public directory.
+
+### MemePack HQ visuals
+
+Beat 1.2 uses the supplied nine-post Nepobaby grid. The screenshot contains no individual comments. In 1.3 the full zine leads to Grab Your Tools, Break the Barrier, the three protest memes and the ambulance. The original story still describes the QR code at the time of the protest. Its expired close-up has been retired. Beat 1.5 shows the Telegram channel and remix instructions side by side on desktop and stacked on phones. Each screenshot opens separately for zoom.
+
+The only outstanding asset is a timed caption track for the local video in 1.4, What next? Let's strategize.
+
+The offline snapshot and static export passed the Portfolio suite at 1440, 1024, 390 and 320 CSS pixels. Navigation passed on the export at 1440, 390 and 320. Journey passed at those widths during the preceding reader update.
 
 ## Addresses and Back
 
@@ -23,7 +39,7 @@ The desktop manages addresses in `dist/app.js`. About Me opens at the site root.
 
 Each window shows a path with links to its parent folders and a Copy link button. Back follows the visit history. From a shared link with no earlier site visit, Back goes up the folder path to About Me. The empty desktop has Back on its taskbar.
 
-Run `node .scratch/portfolio-refresh/prototype/tests/navigation.cjs http://127.0.0.1:8766/` with Playwright and the local preview running. The test uses a stand-in clipboard to avoid changing the system clipboard.
+Run `node .scratch/portfolio-refresh/prototype/tests/navigation.cjs http://127.0.0.1:8766/` with Playwright and the local preview running. The test uses a stand-in clipboard to avoid changing the system clipboard. Run `tests/portfolio.cjs` and `tests/journey.cjs` from the same prototype directory with the same URL. All three accept a local index file URL.
 
 ## Journey
 

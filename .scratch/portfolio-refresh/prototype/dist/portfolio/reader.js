@@ -9,7 +9,7 @@
     const track = app.querySelector('#scroll-track');
     const thumb = app.querySelector('#scroll-thumb');
     const viewer = app.querySelector('.viewer');
-    const { about, projects } = window.PORTFOLIO_COPY;
+    const { about, projects, archive } = window.PORTFOLIO_COPY;
     const status = app.querySelector('#step-position');
     const previousStep = app.querySelector('#previous-step');
     const nextStep = app.querySelector('#next-step');
@@ -31,14 +31,16 @@
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
-    const stage = window.createPortfolioStage(viewer, escapeHTML);
-    const projectLabel = project => project.id === 'zine' ? 'Zine' : project.title;
+    const media = window.createPortfolioMedia(app, escapeHTML);
+    const stage = window.createPortfolioStage(viewer, escapeHTML, media);
+    const phone = matchMedia('(max-width: 700px)');
+    const allProjects = [...projects, ...archive];
     const intros = window.PORTFOLIO_PROJECT_INTROS;
     const chapters = projects.map(({ id, title }) => ({
-      ...intros[id], id, workTitle: title, title: steps[id][0].heading, clip: steps[id][0].clip,
+      ...intros[id], id, title,
     }));
     const contents = { ...steps.contents, chapters };
-    const beats = [contents, ...projects.flatMap(project => steps[project.id])];
+    let beats;
 
     function paragraphHTML(step) {
       return step.text.split(/(\[\[[a-z-]+\]\])/).map(part => {
@@ -67,33 +69,80 @@
           <ol class="contents-list">${chapters.map(chapter => `<li>
             <a href="#portfolio/${chapter.id}-1" data-chapter="${chapter.id}">
               <strong>${escapeHTML(chapter.title)}</strong>
-              ${chapter.workTitle !== chapter.title ? `<em>(${escapeHTML(chapter.workTitle)})</em>` : ''}
               <span class="contents-hook">${contentsSummary(chapter.id)}</span>
             </a></li>`).join('')}</ol>
         </nav>
       </div>
     </section>`;
 
-    reader.innerHTML = contentsHTML + projects.map(project => `
-      <article class="project" id="${project.id}" data-label="${escapeHTML(projectLabel(project))}">
+    function slot(mode) {
+      return `<div class="mobile-media" data-visual="${mode}"></div>`;
+    }
+
+    function story(step) {
+      const copy = `<p>${paragraphHTML(step)}</p>`;
+      if (!step.media) return copy;
+      if (step.scene) {
+        const scene = inline(step.scene).replace('I heard shots and ran', '<span data-cue="ambulance">I heard shots and ran</span>');
+        return `${copy}${slot('walkthrough')}
+          <div class="zine-detail" data-cue="tools"><strong>Grab Your Tools</strong><p>${inline(step.tools)}</p></div>
+          ${slot('tools')}
+          <div class="zine-detail" data-cue="barrier"><strong>Break the Barrier</strong><p>${inline(step.barrier)}</p></div>
+          ${slot('barrier')}
+          <div class="zine-detail" data-cue="memes"><strong>Protest memes</strong></div>${slot('memes')}
+          <p class="street">${scene}</p>${slot('ambulance')}`;
+      }
+      const reflection = step.reflection ? `<p>${inline(step.reflection)}</p>` : '';
+      const caption = step.caption ? `<p class="map-caption">${inline(step.caption)}</p>` : '';
+      return copy + reflection + caption + slot(step.media);
+    }
+
+    reader.innerHTML = contentsHTML + allProjects.map(project => `
+      <article class="project" id="${project.id}" data-label="${escapeHTML(project.title)}">
         ${steps[project.id].map((step, index, list) => {
           const heading = index === 0 ? 'h1' : 'h2';
-          const id = `${project.id}-${index + 1}`;
-          const link = step.link ? `<p class="step-source${step.link.button ? ' step-button' : ''}">${outbound(step.link.url, escapeHTML(step.link.label) + ' ↗')}</p>` : '';
+          const id = window.portfolioBeatId(project.id, step, index);
+          const link = step.link ? `<p class="step-source${step.link.button ? ' step-button' : ''}">${outbound(step.link.url, inline(step.link.label) + ' ↗')}</p>` : '';
           const subtitle = index === 0 ? `<p class="project-subtitle">${escapeHTML(intros[project.id].subtitle)}</p>` : '';
           return `<section class="beat" id="${id}" data-step="${index + 1}" data-total="${list.length}" aria-labelledby="${id}-heading">
             <div class="beat-copy">
               <${heading} id="${id}-heading" tabindex="-1">${escapeHTML(step.heading)}</${heading}>
+              ${step.media ? '<button class="bevel to-visual">Go to visual</button>' : ''}
               ${subtitle}
-              <p>${paragraphHTML(step)}</p>
+              ${story(step)}
               ${link}
             </div>
           </section>`;
         }).join('')}
       </article>`).join('');
 
-    const sections = [...reader.querySelectorAll('.beat')];
-    const contentsSection = sections[0];
+    const contentsSection = reader.querySelector('.contents-beat');
+    const articles = [...reader.querySelectorAll('.project')];
+    let sections;
+    let archived;
+    let visual;
+
+    function selectEdition(legacy) {
+      if (archived === legacy) return;
+      archived = legacy;
+      app.classList.toggle('archived', legacy);
+      sections?.[activeIndex]?.classList.remove('active-beat');
+      sections?.[activeIndex]?.removeAttribute('aria-current');
+      activeIndex = -1;
+      const edition = legacy ? archive : projects;
+      for (const article of articles) article.hidden = !edition.some(project => project.id === article.id);
+      sections = [contentsSection, ...reader.querySelectorAll('.project:not([hidden]) .beat')];
+      beats = [contents, ...edition.flatMap(project => steps[project.id])];
+    }
+    selectEdition(false);
+
+    function placeMedia() {
+      for (const container of reader.querySelectorAll('.mobile-media')) {
+        const mode = container.dataset.visual;
+        container.innerHTML = phone.matches ? media.markup(mode) + media.caption(mode) : '';
+      }
+    }
+    placeMedia();
     const toc = contentsSection.querySelector('.contents-list');
     let hoveredChapter;
 
@@ -131,6 +180,8 @@
     function activate(index) {
       if (index === activeIndex) return;
       const previous = sections[activeIndex];
+      media.pauseVideo();
+      visual = null;
       previous?.classList.remove('active-beat');
       previous?.removeAttribute('aria-current');
       unpin();
@@ -145,10 +196,9 @@
       nextStep.setAttribute('aria-disabled', String(index === sections.length - 1));
       const intro = project ? intros[project.id] : contents;
       viewer.querySelector('.chrome-icon').innerHTML = icon(intro.icon);
-      stage.show(beats[index], intro);
+
       if (previous) onBeat(project ? current.id : '', 'replace');
-      if (current === contentsSection) syncIndexHighlight();
-      else hoveredChapter = undefined;
+      if (current !== contentsSection) hoveredChapter = undefined;
     }
 
     function syncReader() {
@@ -157,13 +207,37 @@
       syncScrollbar();
       const center = reader.getBoundingClientRect().top + reader.clientHeight / 2;
       const current = sections.findIndex(section => section.getBoundingClientRect().bottom > center);
+      if (current === 0 && archived) {
+        selectEdition(false);
+        onBeat('', 'replace');
+      }
       activate(current < 0 ? sections.length - 1 : current);
+      const section = sections[activeIndex];
+      const step = beats[activeIndex];
+      if (phone.matches && !archived && step !== contents) {
+        if (visual !== 'inline') viewer.querySelector('#asset-surface').replaceChildren();
+        visual = 'inline';
+        return;
+      }
+      let mode = step.media;
+      if (step.scene) {
+        for (const cue of section.querySelectorAll('[data-cue]')) {
+          if (cue.getBoundingClientRect().top <= center) mode = cue.dataset.cue;
+        }
+      }
+      const key = mode || section.id;
+      if (key !== visual) {
+        visual = key;
+        stage.show(step, intros[section.closest('.project')?.id] || contents, mode);
+        if (step === contents) syncIndexHighlight();
+      }
     }
 
     function jumpTo(section, changeAddress = false) {
+      selectEdition(Boolean(section.closest('#nepstalgia')));
       const center = reader.getBoundingClientRect().top + reader.clientHeight / 2;
       const bounds = section.getBoundingClientRect();
-      const top = section === contentsSection ? 0 : reader.scrollTop + bounds.top + bounds.height / 2 - center;
+      const top = section === contentsSection ? 0 : reader.scrollTop + bounds.top + Math.min(bounds.height, reader.clientHeight) / 2 - center;
       if (changeAddress) onBeat(section === contentsSection ? '' : section.id, 'push');
       reader.scrollTop = top;
       syncReader();
@@ -208,7 +282,7 @@
 
     reader.addEventListener('focusin', event => {
       const section = event.target.closest('.beat');
-      if (section && section !== sections[activeIndex] && !event.target.matches('h1, h2')) {
+      if (section && section !== sections[activeIndex] && !event.target.closest('h1, h2, .mobile-media')) {
         if (section === contentsSection) {
           event.target.scrollIntoView({ block: 'center', behavior: 'instant' });
           syncReader();
@@ -294,6 +368,16 @@
     reader.addEventListener('scroll', queueSync, { passive: true });
 
     app.addEventListener('click', event => {
+      if (event.target.closest('.to-visual')) {
+        viewer.querySelector('button:enabled, a, video, summary')?.focus();
+        return;
+      }
+      if (event.target.closest('[data-browse]')) {
+        const map = findBeat('writing-map');
+        jumpTo(map, true);
+        map.querySelector('summary').focus();
+        return;
+      }
       const link = event.target.closest('.contents-list a, a.index-tile');
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -311,16 +395,27 @@
     });
 
     function findBeat(id) {
-      return sections.find(section => section.id === id || section.id === id + '-1') || contentsSection;
+      return [...reader.querySelectorAll('.beat')].find(section => section.id === id || section.id === id + '-1') || contentsSection;
     }
+
+    function changeLayout() {
+      const current = sections[activeIndex] || contentsSection;
+      media.pauseVideo();
+      placeMedia();
+      visual = null;
+      jumpTo(current);
+    }
+    phone.addEventListener('change', changeLayout);
 
     return {
       go(id) { jumpTo(findBeat(id)); },
-      pause: stage.pauseVideo,
+      pause: media.pauseVideo,
       destroy() {
         resize.disconnect();
         observer?.disconnect();
         cancelAnimationFrame(frame);
+        phone.removeEventListener('change', changeLayout);
+        media.pauseVideo();
         stage.destroy();
       },
     };

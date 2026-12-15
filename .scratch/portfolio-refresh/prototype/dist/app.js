@@ -202,17 +202,26 @@
   for (const chapter of data.journey.chapters) {
     register('journey', '#journey/' + chapter.id, chapter.label, journey, chapter.id);
   }
-  for (const project of window.PORTFOLIO_COPY.projects) {
+  const { projects, archive: archivedProjects } = window.PORTFOLIO_COPY;
+  for (const project of [...projects, ...archivedProjects]) {
     let opening;
-    const title = project.id === 'zine' ? 'Zine' : project.title;
+    const title = project.title;
     window.PORTFOLIO_STEPS[project.id].forEach((step, index) => {
-      const beat = project.id + '-' + (index + 1);
+      const beat = window.portfolioBeatId(project.id, step, index);
       const label = index === 0 ? title : (index + 1) + '. ' + step.heading;
       const address = register('portfolio', '#portfolio/' + beat, label, opening || portfolio, beat);
       if (!index) {
         opening = address;
         routes.set('#portfolio/' + project.id, address);
       }
+    });
+  }
+
+  for (const [project, rows] of Object.entries(window.PORTFOLIO_LEGACY_ROWS)) {
+    rows.forEach((row, i) => {
+      const step = window.PORTFOLIO_STEPS[project][row - 1];
+      const id = window.portfolioBeatId(project, step, row - 1);
+      routes.set('#portfolio/' + project + '-' + (i + 1), routes.get('#portfolio/' + id));
     });
   }
 
