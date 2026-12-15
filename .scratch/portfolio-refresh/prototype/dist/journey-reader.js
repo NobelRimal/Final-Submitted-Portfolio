@@ -10,34 +10,70 @@ window.JourneyReader = (() => {
     return years[0] || period;
   }
 
+  // Keep the original export numbers even when chapters move.
+  const artwork = ['opening', 'origins', 'multiplayer', 'university', 'research',
+    'nepstalgia', 'attention', 'movements', 'politics', 'disaster', 'future'];
+
+  function chapterIcon(id = 'opening', size = 20) {
+    const number = artwork.indexOf(id) + 1;
+    if (!number) return desktopIcon('writing');
+    const file = String(number).padStart(2, '0') + '-' + id + '.webp';
+    const path = pixels => 'portfolio/assets/icons/journey/' + pixels + '/' + file;
+    const densities = size === 20 ? [1, 2] : [1, 2, 3];
+    return `<img alt="" width="${size}" height="${size}" src="${path(size)}"
+      srcset="${densities.map(scale => path(size * scale) + ' ' + scale + 'x').join(', ')}">`;
+  }
+
+  function desktopIcon(name) {
+    return `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 34 34">${window.PORTFOLIO_ICONS[name]}</svg>`;
+  }
+
   function render(journey) {
     const contents = [{ id: '', label: 'Opening', title: journey.title, period: '' }, ...journey.chapters];
     const links = contents.map(({ id, label, period }) => `
       <a class="journey-stop" href="#journey${id ? '/' + escape(id) : ''}" data-stop="${escape(id)}">
-        <span class="journey-stop-label">${escape(label)}</span><small>${escape(shortPeriod(period))}</small>
+        ${chapterIcon(id || 'opening')}<span class="journey-stop-label">${escape(label)}</span><small>${escape(shortPeriod(period))}</small>
       </a>`).join('');
     const options = contents.map(({ id, label, period }) =>
       `<option value="${escape(id)}">${escape([period, label].filter(Boolean).join(' · '))}</option>`).join('');
     const chapters = journey.chapters.map(chapter => `
-      <section class="journey-chapter" data-chapter="${escape(chapter.id)}" aria-labelledby="journey-heading-${escape(chapter.id)}">
-        <h2 tabindex="-1" id="journey-heading-${escape(chapter.id)}">
-          <span class="journey-heading-text"><small>${escape(chapter.period)}</small>${escape(chapter.title)}</span>
-        </h2>
+      <fieldset class="journey-chapter" data-chapter="${escape(chapter.id)}" aria-labelledby="journey-heading-${escape(chapter.id)}">
+        <legend><h2 tabindex="-1" id="journey-heading-${escape(chapter.id)}">
+          ${chapterIcon(chapter.id, 24)}
+          <span class="journey-heading-text">${escape(chapter.period)} · ${escape(chapter.title)}</span>
+        </h2></legend>
         <div class="journey-prose">${chapter.html}</div>
-      </section>`).join('');
+      </fieldset>`).join('');
     const title = escape(journey.title).replace('as a Story', '<em>as a Story</em>');
-    const period = [journey.chapters[0].period, journey.chapters.at(-1).period].join(' — ');
+    const period = [journey.chapters[0].period, journey.chapters.at(-1).period].join(' – ');
     return `<div class="journey-layout">
       <aside class="journey-rail" aria-label="Journey log">
-        <div class="journey-index-head"><span>Journey log</span></div>
-        <nav class="journey-stops" aria-label="Chapters">${links}</nav>
+        <div class="journey-index-head">${desktopIcon('journey')}Journey log</div>
+        <nav class="journey-stops" aria-label="Chapters">
+          <div class="journey-root">${desktopIcon('folder')}${escape(journey.title)}</div>${links}
+        </nav>
         <label class="journey-mobile-index"><span>Chapter</span><select aria-label="Choose a Journey chapter">${options}</select></label>
-        <figure class="journey-map" hidden><figcaption>World map</figcaption><div aria-hidden="true"></div></figure>
+        <figure class="journey-map" hidden><figcaption>${desktopIcon('research')}World map</figcaption><div aria-hidden="true"></div></figure>
       </aside>
+      <div class="journey-toolbar">
+        <strong>${desktopIcon('writing')}Timeline Reader: Journey</strong>
+        <button class="journey-print classic-button" type="button">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" shape-rendering="crispEdges">
+            <path fill="white" stroke="black" d="M4 1h10v7H4z"/>
+            <path fill="#aaa" stroke="black" d="M1 8l3-3h10l3 3v6H1z"/>
+            <path stroke="white" d="M2 8h14"/><path stroke="green" d="M13 10h2"/>
+            <path fill="white" stroke="black" d="M5 11h8v6H5z"/><path stroke="#555" d="M6 13h6m-6 2h5"/>
+          </svg>Print
+        </button>
+      </div>
       <article class="journey-paper" aria-labelledby="journey-title">
         <header class="journey-cover">
-          <div class="journey-byline"><span>Nobel Rimal</span><span>${escape(period)}</span></div>
-          <div class="journey-cover-head"><h1 tabindex="-1" id="journey-title">${title}</h1></div>
+          <div class="journey-cover-head">
+            <div>
+              <h1 tabindex="-1" id="journey-title">${chapterIcon('opening', 32)} ${title}</h1>
+              <div class="journey-byline"><span>Chronology of Curiosity</span><span>${escape(period)}</span><span>Nobel Rimal</span></div>
+            </div>
+          </div>
           <div class="journey-intro">${journey.html}</div>
         </header>
         ${chapters}
@@ -67,16 +103,17 @@ window.JourneyReader = (() => {
       mark.innerHTML = art.icon(id);
       heading.prepend(mark);
     }
-    paper.querySelector('.journey-cover-head').append(scene('origins', 'journey-cover-art'));
+    const cover = scene('origins', 'journey-cover-art bevel');
+    cover.insertAdjacentHTML('beforeend', '<figcaption>Computer room, Nepal</figcaption>');
+    paper.querySelector('.journey-cover-head').append(cover);
     for (const section of sections) {
       const id = section.dataset.chapter;
-      addIcon(section.querySelector('h2'), id);
       for (const heading of section.querySelectorAll('h3')) {
         const source = heading.nextElementSibling?.dataset.publication;
         addIcon(heading, publicationIcons[source] || id);
       }
       if (['multiplayer', 'nepstalgia', 'attention', 'future'].includes(id)) {
-        section.querySelector('h2').after(scene(id, 'journey-plate'));
+        section.querySelector('legend').after(scene(id, 'journey-plate'));
       }
     }
     const album = paper.querySelector('[data-journey-beat="album"]');
@@ -93,6 +130,8 @@ window.JourneyReader = (() => {
     const scroller = el.querySelector('.window-main');
     const paper = scroller.querySelector('.journey-paper');
     const rail = scroller.querySelector('.journey-rail');
+    const toolbar = scroller.querySelector('.journey-toolbar');
+    toolbar.querySelector('button').addEventListener('click', () => window.print());
     const mobileControl = rail.querySelector('.journey-mobile-index');
     const select = mobileControl.querySelector('select');
     const stops = Array.from(rail.querySelectorAll('[data-stop]'));
@@ -154,8 +193,14 @@ window.JourneyReader = (() => {
       const previous = current;
       current = id;
       for (const stop of stops) {
-        if (stop.dataset.stop === id) stop.setAttribute('aria-current', 'location');
-        else stop.removeAttribute('aria-current');
+        if (stop.dataset.stop === id) {
+          stop.setAttribute('aria-current', 'location');
+          const list = stop.parentElement;
+          const top = stop.offsetTop - list.scrollTop;
+          if (top < 0 || top + stop.offsetHeight > list.clientHeight) {
+            list.scrollTop = stop.offsetTop - list.clientHeight / 2;
+          }
+        } else stop.removeAttribute('aria-current');
       }
       select.value = id;
       status.firstElementChild.textContent = labels.get(id) || journey.title;
@@ -165,7 +210,7 @@ window.JourneyReader = (() => {
     function measure() {
       if (!scroller.clientHeight) return;
       rail.style.setProperty('--journey-port-height', scroller.clientHeight + 'px');
-      stickyHeight = mobileControl.offsetHeight ? rail.getBoundingClientRect().height : 0;
+      stickyHeight = toolbar.offsetHeight;
       sectionTops = sections.map(section => scrollY(section.querySelector('h2')));
       beatTops = beats.map(node => ({
         id: node.closest('[data-chapter]').dataset.chapter,

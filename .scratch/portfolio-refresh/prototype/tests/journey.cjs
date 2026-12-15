@@ -23,6 +23,17 @@ async function capture(page, filename) {
   if (screenshotDir) await page.screenshot({ path: path.join(screenshotDir, filename), animations: 'disabled' });
 }
 
+async function checkPrint(reader) {
+  const button = reader.getByRole('button', { name: 'Print', exact: true });
+  const bounds = await button.boundingBox();
+  const pane = await reader.locator('.window-main').boundingBox();
+  assert.ok(Math.abs(bounds.y - pane.y) < 12);
+  assert.ok(Math.abs(bounds.x + bounds.width - pane.x - pane.width) < 35);
+  await reader.evaluate(() => { window.print = () => { window.printRequested = true; }; });
+  await button.click();
+  assert.ok(await reader.evaluate(() => window.printRequested));
+}
+
 async function desktop(page) {
   await page.goto(base);
   await page.locator('[data-window="about"]').waitFor();
@@ -43,6 +54,8 @@ async function desktop(page) {
   const sources = await reader.locator('article a[href^="http"]').evaluateAll(links => links.map(link => [link.href, link.target, link.rel]));
   assert.ok(sources.length >= 16);
   assert.ok(sources.every(([href, target, rel]) => href.startsWith('https://') && target === '_blank' && rel.includes('noopener')));
+  await reader.locator('.journey-layout img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+  assert.equal(await reader.locator('.journey-stop img').count(), chapters.length + 1);
   await capture(page, 'journey-desktop.png');
 
   // Click the sticky index, traverse history, then open the actual project.
@@ -76,6 +89,7 @@ async function desktop(page) {
   const scroller = reader.locator('.window-main');
   await scroller.evaluate(el => { el.scrollTop = el.scrollHeight; });
   await checkChapter(page, 'future');
+  await checkPrint(reader);
   assert.equal(await reader.locator('progress').evaluate(el => el.value), 100);
   await scroller.evaluate(el => { el.scrollTop = 0; });
   await checkChapter(page, '');
@@ -113,6 +127,7 @@ async function phone(browser, width, errors) {
     await checkChapter(page, id);
     assert.ok(await reader.locator('.window-main').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'Overflow at ' + width + ' in ' + id);
   }
+  await checkPrint(reader);
   await menu.selectOption('');
   await checkChapter(page, '');
   if (width === 390) await capture(page, 'journey-phone.png');
@@ -120,7 +135,8 @@ async function phone(browser, width, errors) {
   assert.equal(await page.locator('.window').count(), 0);
   await page.locator('#desktop [data-open="journey"]').tap();
   await checkChapter(page, '');
-  await reader.getByRole('button', { name: 'Writing & talks', exact: true }).tap();
+  await page.locator('#start-toggle').tap();
+  await page.locator('#start-menu [data-open="writing"]').tap();
   await page.locator('[data-window="writing"]').waitFor();
   assert.equal(await page.locator('.window').count(), 1);
   await page.goBack();

@@ -429,3 +429,13 @@ Applied the six supplied field icons to the legend, points, Index preview and mo
 Saved the redesign as 8db5dfc. Merged it into production main as a502f32 with an identical source tree and pushed to NobelRimal/personal-website. Netlify published it on nobelrimal.net. The original uncropped legend sheet stays local.
 
 Verified 20 live files byte for byte, including both SVGs, all eleven WebP icons and the updated scripts and styles. Portfolio passed on the export and live at 1440, 1024, 390 and 320 CSS pixels. Navigation passed on both at 1440, 390 and 320. The first live run timed out loading the home page at 320. The rerun passed with a longer page-load timeout. Opened the live site for review.
+
+### 16 December 2026 · Journey icon exports
+
+Cropped all 11 icons at source resolution. Sharpened the 16, 20, 24, 32, 40, 48, 64, 72 and 96 px exports separately from the masters. Checked visible pixels and alpha across both formats. Reviewed five sizes from 16 to 72 px and verified matching Desktop and Downloads copies. No site code changed.
+
+### 16 December 2026 · Journey reader
+
+Applied the Windows 98 reference to the opening, folder tree, map and chapter frames. Used the 11 supplied icons. Kept continuous scrolling, chapter links, scene changes, progress and the shared Back button. Print stays in view on desktop and phones. The print stylesheet removes the desktop and keeps the closing chapter together.
+
+Rebuilt the static export. Node syntax and Git whitespace checks passed. Journey and navigation passed in Chromium at 1440, 390 and 320 px. Updated the phone test to open Writing & talks from Start. Checked icon decoding and the Print action, reviewed the 920 px layout and refreshed both Journey screenshots. Printed from Research to a ten-page A4 PDF and checked the opening and final chapter with PDFKit. Verified the local server supplies the updated script. No deployment or physical phone test.

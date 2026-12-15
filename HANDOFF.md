@@ -69,7 +69,9 @@ Run `node .scratch/portfolio-refresh/prototype/tests/navigation.cjs http://127.0
 
 ## Journey
 
-Journey opens *The Internet as a Story* from the desktop, the Start menu or the window navigation. About Me still opens on arrival. The opening uses `/#journey` and chapter links use `/#journey/<id>`. The reader tracks the chapter and progress as the window scrolls. On a phone a chapter selector replaces the side index. Nepstalgia opens its existing work window.
+The local Windows 98 reader uses a folder tree, framed chapters and a sticky Print button. The phone selector shares the Print row. The shared address bar keeps Back. There are no reader paging controls. Chromium passed Journey and navigation checks at 1440, 390 and 320 px. A4 output includes the complete story. Updated screenshots are in the prototype screenshots folder. This change is local and has not been published.
+
+Journey opens *The Internet as a Story* from the desktop or the Start menu. About Me still opens on arrival. The opening uses `/#journey` and chapter links use `/#journey/<id>`. The reader tracks the chapter and progress as the window scrolls. On a phone a chapter selector replaces the side index. Nepstalgia opens its existing work window.
 
 Edit the narrative in `prototype/content/journey.md` and `prototype/content/journey/*.md` under `.scratch/portfolio-refresh/`. The twelve shared publication records are in `content/publications.json`. The reader, its styles and the original symbolic SVG scenes are in `dist/journey-*` and `dist/journey.css`. The neutral Factions avatar is provisional. The original Homie Minister collage was absent, so that checkpoint uses its article link. Add the original image if recovered. The CIJ talk has no supplied event link. Exit 11 lists the essay on printed page 286. The Issuu viewer restricted direct access.
 
@@ -191,3 +193,7 @@ After meaningful work, update this current-state record, append a dated session 
 ### Writing.exe legend assets
 
 Six 512 × 512 transparent PNG and lossless WebP pairs are in `dist/portfolio/assets/icons/`. The filenames start with `legend-` and use the field names from the reference screenshot. The map has not been changed.
+
+### Journey icon exports
+
+The 11 numbered PNG and lossless WebP pairs in `dist/portfolio/assets/icons/journey/` are 272 px square. Use the numbered size folders for small icons. For a 24 px slot, use 24, 48 and 72 for 1×, 2× and 3× screens. The local Journey reader uses the numbered WebPs alongside the existing scroll-driven scenes. Keep the icon folder with the reader when publishing.
