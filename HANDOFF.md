@@ -11,15 +11,15 @@ The Windows 98 portfolio has a local design preview and a static Netlify build. 
 
 ## Final Submitted Portfolio
 
-The 16 December checkpoint is on the submission repository branch [codex/portfolio-progress-2026-12-16](https://github.com/NobelRimal/Final-Submitted-Portfolio/tree/codex/portfolio-progress-2026-12-16). GitHub main had newer history, so the checkpoint uses a separate branch. The root HTML sets the fixed tab title `<(o_o<) Nobel Rimal`. The local static export keeps the same title. Deployment is pending.
+The 16 December checkpoint is on the submission repository branch [codex/portfolio-progress-2026-12-16](https://github.com/NobelRimal/Final-Submitted-Portfolio/tree/codex/portfolio-progress-2026-12-16). GitHub main had newer history, so the checkpoint uses a separate branch. The root HTML sets the fixed tab title `<(o_o<) Nobel Rimal`. The local static export keeps the same title. Netlify deployed this checkpoint from production commit `055dfea`. The workspace is now on `extra-retro` for design experiments.
 
 Five transparent PNG and lossless WebP pairs are ready in `dist/portfolio/assets/icons/`. The site still uses its existing icons. See the 16 December icon entry in SESSION_LOG.md for checks and copies.
 
-The local site uses `dist/assets/hourglass.svg` as its startup loader. The initial `#desktop` markup in `dist/index.html` shows it until `renderDesktop()` draws the shortcuts. Reduced motion uses the still frame. The local export includes the loader. The live release below predates it.
+The local site uses `dist/assets/hourglass.svg` as its startup loader. The initial `#desktop` markup in `dist/index.html` shows it until `renderDesktop()` draws the shortcuts. Reduced motion uses the still frame. The local export includes the loader. The live release includes the loader.
 
 This checkout keeps the desktop window manager and its split-pane Portfolio reader. The local revision has 13 story beats across MemePack HQ (6), MemePatra (4) and Writing.exe (3). About Me reads Skills & Interests and the Substack and Twitter links from `content/about.md`. Both CV shortcuts open `assets/Rimal_CV.pdf` in a new tab. The PDF title is `Rimal_CV`. The Netlify configuration redirects the previous CV path after deployment. The setup is in [README.md](README.md).
 
-The local zine walkthrough uses the heading At the protest to show the credited ambulance photo. Nobel removed the paragraph that previously triggered the photo. The 16 December changes are pending publication.
+The local zine walkthrough uses the heading At the protest to show the credited ambulance photo. Nobel removed the paragraph that previously triggered the photo. The 16 December changes are live.
 
 Portfolio opens on My Craft and Contents with three project links in the order above. The Portfolio windows, Contents links and step controls support direct links such as `/#portfolio/memepatra-3`. The earlier work entries and Writing & talks can still be opened from Start or their original routes. On a phone, the About Me sidebar links appear below the introduction and portfolio button.
 
@@ -27,7 +27,7 @@ The [original repository](https://github.com/NobelRimal/personal-website) is the
 
 ## Portfolio revision · 15 December 2026
 
-Production main at `NobelRimal/personal-website` is at `68fb1bd`. Netlify serves the CV PDF, interactive archetypes and TikTok source link on nobelrimal.net. This release builds on `7080726`, which uses the four matching WebPs in MemePack HQ. The release checkout is in `.netlify/portfolio-release`. Pushing to production main triggers the existing Netlify build. In `prototype/dist/portfolio/`, edit narrative copy in `steps.js`, project titles and route aliases in `project-info.js`, and media controls in `media.js`. The desktop viewer follows the midpoint of the copy pane. The zine close-ups and ambulance change the visual within one beat. Phones up to 700 CSS pixels wide show visuals inline. The preview switcher hides while Portfolio is active to keep its controls reachable.
+Production main at `NobelRimal/personal-website` is at `055dfea`. Netlify serves the CV PDF, interactive archetypes and TikTok source link on nobelrimal.net. This release builds on `7080726`, which uses the four matching WebPs in MemePack HQ. The release checkout is in `.netlify/portfolio-release`. Pushing to production main triggers the existing Netlify build. In `prototype/dist/portfolio/`, edit narrative copy in `steps.js`, project titles and route aliases in `project-info.js`, and media controls in `media.js`. The desktop viewer follows the midpoint of the copy pane. The zine close-ups and ambulance change the visual within one beat. Phones up to 700 CSS pixels wide show visuals inline. The preview switcher hides while Portfolio is active to keep its controls reachable.
 
 The active sequence ends with Writing.exe. Older numeric addresses resolve to the corresponding current beat. For example, `#portfolio/zine-7` opens `#portfolio/zine-walkthrough` and `#portfolio/memepatra-3` opens `#portfolio/memepatra-system-features`. Nepstalgia remains available through `#portfolio/nepstalgia-1` to `-8` and `#work/nepstalgia`. The Writing & talks archive remains separate.
 

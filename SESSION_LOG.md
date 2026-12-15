@@ -377,3 +377,9 @@ Set the title in the root HTML, removed the runtime title assignment and removed
 ### 16 December 2026 · Explainer thumbnail
 
 Replaced the What next? Let's strategize thumbnail and video poster with Nobel's supplied 608 × 910 screenshot. The local export matches the original PNG byte for byte. Chromium confirmed the thumbnail, poster and video playback at 1440, 1024, 390 and 320 CSS pixels. Saved to the GitHub checkpoint branch. Deployment is pending.
+
+### 16 December 2026 · Publish the checkpoint and start retro experiments
+
+Confirmed submission checkpoint `9a30985` was saved on GitHub. Published its exact source tree as merge commit `055dfea` on production main, preserving production history. The Netlify export matched the workspace export. Confirmed seven live files match the build, including the title, loader, CV and explainer thumbnail. The old CV URL returned a 301 redirect to the new one.
+
+Created and switched to `extra-retro` from the saved checkpoint. Git branch names cannot contain spaces. Retro design work starts on this branch.
