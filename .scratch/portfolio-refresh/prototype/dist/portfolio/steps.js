@@ -96,11 +96,13 @@ window.PORTFOLIO_STEPS = {
       "text": "I designed *Memes Are the Only Option* around a simple invitation. Grab a template and see what you can make. A QR code inside took readers to MemePack HQ on Telegram.",
       "media": "walkthrough",
       "tools": "I grew up building things in Minecraft, like a lot of people my age. I put those tools in the zine because I wanted asking someone to make a meme to feel like handing them a pickaxe and saying, \"Here, see what you can build.\"",
-      "barrier": "I wanted people to make memes in the languages they actually spoke. If we stayed in English, a lot of people would miss the joke."
+      "barrier": "I wanted people to make memes in the languages they actually spoke. If we stayed in English, a lot of people would miss the joke.",
+      "memes": "Examples of memes circulating during the protests, mostly rough, low-quality edits made quickly on phones.",
+      "protest": "I took stacks of the zine to the protest on September 8th and handed them out in the street. As we got closer to the front, I was still passing them around when I heard gunshots all around me and ran for my life."
     },
     {
       "heading": "What next? Let's strategize",
-      "text": "I felt hopeless when I got home. Then I saw people making edits again, and I did what a nerd obsessed with memes and holding a camera does. I recorded an explainer about how other groups were trying to claim the protest's story.",
+      "text": "I felt hopeless when I got home. Then I saw people making edits again, and I did what a nerd obsessed with memes and holding a camera does. My video got **140K+** views. More people in our community started helping us counter disinformation about the protests.",
       "media": "explainer"
     },
     {
@@ -152,7 +154,7 @@ window.PORTFOLIO_STEPS = {
       "heading": "Follow an idea across the map",
       "text": "I started by asking how a Facebook page becomes a media institution. I’m still drawn to things people do online that are easy to overlook until you get close enough to see how they work. This map lets you follow those questions across my writing.",
       "media": "map",
-      "caption": "Each dot is a piece I wrote. Colour shows the field I assigned it. Pieces with similar subjects sit closer together."
+      "caption": "Each icon represents a piece I wrote and shows the field I assigned it. Pieces with similar subjects sit closer together."
     },
     {
       "heading": "The letters I got back",

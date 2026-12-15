@@ -13,12 +13,31 @@ async function checkPortfolio(browser, width) {
   page.setDefaultTimeout(5000);
   page.on('pageerror', error => errors.push(error.message));
   const find = selector => page.locator(selector);
-  const next = () => find('#next-step').click();
+  const next = () => find('.active-beat + .beat').evaluate(el => {
+    const pane = el.closest('#editorial');
+    el.scrollIntoView({ block: el.offsetHeight > pane.clientHeight ? 'start' : 'center' });
+  });
+  const explore = () => find('.story-cover:visible .explore-story').click();
+  async function nextProject() {
+    const story = find('.active-beat');
+    const last = await story.getAttribute('id');
+    await find('#editorial').evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await page.waitForTimeout(100);
+    assert.equal(await story.getAttribute('id'), last);
+    await find('.reader-back').click();
+    await find('.story-pages [data-next]').click();
+  }
   const stage = mode => phone ? find(`[data-visual="${mode}"]`) : find(`#asset-surface[data-asset="${mode}"]`);
   async function beat(id, mode) {
     await page.waitForFunction(id => location.hash === '#portfolio/' + id, id);
     await find('#' + id + '.active-beat').waitFor();
     await stage(mode).waitFor();
+    if (id.endsWith('-1')) {
+      const paper = find('.story-cover.active-beat');
+      assert.equal(await paper.evaluate(el => getComputedStyle(el.parentElement).backgroundColor), 'rgb(255, 255, 255)');
+      assert.ok(await find('.story-tools').evaluate(el => el.scrollWidth <= el.clientWidth));
+      await paper.locator('.explore-story').waitFor();
+    }
     assert.ok(await find('#editorial').evaluate(el => el.clientWidth >= el.scrollWidth));
     if (phone) {
       assert.equal(await find('.window').count(), 1);
@@ -30,11 +49,27 @@ async function checkPortfolio(browser, width) {
     await trigger.focus();
     await trigger.press('Enter');
     await find('.art-dialog[open]').waitFor();
-    assert.equal(await find('.zoom-scroll img').getAttribute('src'), await trigger.getAttribute('data-enlarge'));
-    await find('.zoom-scroll img').evaluate(el => el.decode());
+    const pages = find('.zoom-scroll img');
+    await pages.evaluateAll(images => Promise.all(images.map(image => image.decode())));
+    assert.equal(await pages.first().getAttribute('src'), await trigger.getAttribute('data-enlarge'));
+    if (await trigger.getByText('Open full zine').count()) {
+      assert.deepEqual(await pages.evaluateAll(images => images.map(image => image.src.split('/').pop())),
+        ['Zine_Front.svg', 'Zine_Back.svg']);
+      assert.ok(await pages.evaluateAll(([front, back]) => back.offsetTop >= front.offsetTop + front.offsetHeight));
+      assert.equal(await find('.zoom-scroll').evaluate(el => el.scrollTop), 0);
+    } else assert.equal(await pages.count(), 1);
     if (mode === 'sign') await find('.zoom-credit a').waitFor();
     await find('[data-zoom="1"]').click();
     assert.ok(await find('.zoom-scroll').evaluate(el => el.scrollWidth > el.clientWidth));
+    if (await pages.count() === 2) {
+      await find('.zoom-scroll').evaluate(el => { el.scrollTop = el.scrollHeight; });
+      await pages.last().scrollIntoViewIfNeeded();
+      assert.ok(await find('.zoom-scroll').evaluate(el => el.scrollTop > 0));
+      await find('[data-zoom="-1"]').click();
+      await find('[data-zoom="1"]').click();
+      await find('[data-zoom="0"]').click();
+      assert.ok(await find('.zoom-scroll').evaluate(el => el.scrollWidth === el.clientWidth));
+    }
     await page.keyboard.press('Escape');
     await find('.art-dialog').waitFor({ state: 'hidden' });
     await find('.portfolio-reader').waitFor();
@@ -43,7 +78,7 @@ async function checkPortfolio(browser, width) {
   await page.goto(base);
   await page.getByRole('button', { name: 'Explore my portfolio' }).click();
   assert.deepEqual(await find('.contents-list strong').allTextContents(), ['MemePack HQ', 'MemePatra', 'Writing.exe']);
-  assert.equal(await find('.project:not([hidden]) .beat').count(), 13);
+  assert.equal(await find('.project:not(#nepstalgia) .beat').count(), 13);
   if (!phone) {
     const win = find('.portfolio-window');
     await win.locator('[data-action="maximise"]').click();
@@ -54,7 +89,12 @@ async function checkPortfolio(browser, width) {
   }
   await find('[data-chapter="zine"]').click();
   await beat('zine-1', 'cover');
-  await next();
+  await zoom('cover');
+  await find('.story-pages [data-next]').click();
+  await beat('memepatra-1', 'pitch');
+  await find('.story-tools [data-previous]').click();
+  await beat('zine-1', 'cover');
+  await explore();
   await beat('zine-replies', 'replies');
   await zoom('replies');
   await next();
@@ -95,7 +135,7 @@ async function checkPortfolio(browser, width) {
   await beat('zine-sign', 'sign');
   await zoom('sign');
   await find(phone ? '[data-visual=sign] a' : '#asset-caption a').waitFor();
-  await next();
+  await nextProject();
   await beat('memepatra-1', 'pitch');
   for (let n = 1; n <= 16; n++) {
     if (n > 1) await find('[data-page="1"]').click();
@@ -105,7 +145,7 @@ async function checkPortfolio(browser, width) {
   await find('[data-page="-1"]').click();
   assert.match(await find('.pitch-deck img').getAttribute('src'), /slide-15.webp$/);
   assert.match(await find('.deck-nav a').getAttribute('href'), /hackathon-pitch.pdf$/);
-  await next();
+  await explore();
   await beat('memepatra-system-features', 'system-features');
   assert.equal(await find('.mp-card').count(), 10);
   for (const card of await find('.mp-card summary').all()) {
@@ -139,11 +179,11 @@ async function checkPortfolio(browser, width) {
   assert.match(await cards.first().getAttribute('aria-label'), /Chiya Pasal/);
   await next();
   await beat('memepatra-examples', 'examples');
-  await next();
+  await nextProject();
   await beat('writing-1', 'opening');
   await find('.piece-info a[href*="ronbs"]').first().waitFor();
   if (!phone) await find('.piece-dot.selected[data-piece="001"]').waitFor();
-  await next();
+  await explore();
   await beat('writing-map', 'map');
   if (phone) {
     for (const group of await find('.field-list summary').all()) await group.click();
@@ -177,7 +217,7 @@ async function checkPortfolio(browser, width) {
     await find('#' + current + '.active-beat').waitFor();
   }
   await find('#contents-button').click();
-  await next();
+  await find('#next-step').click();
   await beat('zine-1', 'cover');
   await page.goto(base + '#work/nepstalgia');
   await find('[data-window="nepstalgia"]').waitFor();

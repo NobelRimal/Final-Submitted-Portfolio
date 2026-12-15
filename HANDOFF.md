@@ -9,17 +9,29 @@ This is the continuity record for `/Users/nobelrimal/Desktop/FinalPortfolio14Dec
 The Windows 98 portfolio has a local design preview and a static Netlify build. On 29 November, the HTML, CSS and JavaScript on nobelrimal.net matched the earlier production export from this checkout. Use the existing Netlify project for this domain. The separate `/Users/nobelrimal/Documents/personalwebsite` checkout is a different project.
 
 
+The scrolling stories and Story Reader share responsive Times New Roman typography in reader.css. Active sections use the existing opacity transition without a vertical rule.
+
+The local MemePack HQ explainer shows Nobel’s reported 140K+ view count in a recessed box and describes community help against disinformation.
+
+## Local Writing.exe map
+
+The 17 pieces use six legend WebPs in the map and Index preview. The same icons appear on the field filters and phone list. Coursework represents the source field Coursework and reportage. Artwork drifts up to 3px around fixed coordinates and pauses on selection, hover and focus. Reduced motion keeps it still.
+
+## Local full zine
+
+Open full zine loads the two Figma SVGs (outside fold first, inside fold second) in `dist/portfolio/assets/FULL_Zine/`, front above back. The inline artwork and walkthrough use the existing WebP. The local viewer applies zoom to both sides.
+
 ## Final Submitted Portfolio
 
 The 16 December checkpoint is on the submission repository branch [codex/portfolio-progress-2026-12-16](https://github.com/NobelRimal/Final-Submitted-Portfolio/tree/codex/portfolio-progress-2026-12-16). GitHub main had newer history, so the checkpoint uses a separate branch. The root HTML sets the fixed tab title `<(o_o<) Nobel Rimal`. The local static export keeps the same title. Netlify deployed this checkpoint from production commit `055dfea`. The workspace is now on `extra-retro` for design experiments.
 
-Five transparent PNG and lossless WebP pairs are ready in `dist/portfolio/assets/icons/`. The site still uses its existing icons. See the 16 December icon entry in SESSION_LOG.md for checks and copies.
+Five transparent PNG and lossless WebP pairs are ready in `dist/portfolio/assets/icons/`. The local extra-retro Index uses all five WebPs. Each of the three projects opens in Story Reader. Previous and Next change projects. Explore continues at the second beat and scrolling ends within that project. Back to Story Reader returns to its introduction. The window menu contains About Me, Portfolio and Contact. Use Start for Journey and Writing & talks. See the 16 December icon entry in SESSION_LOG.md for checks and copies.
 
 The local site uses `dist/assets/hourglass.svg` as its startup loader. The initial `#desktop` markup in `dist/index.html` shows it until `renderDesktop()` draws the shortcuts. Reduced motion uses the still frame. The local export includes the loader. The live release includes the loader.
 
 This checkout keeps the desktop window manager and its split-pane Portfolio reader. The local revision has 13 story beats across MemePack HQ (6), MemePatra (4) and Writing.exe (3). About Me reads Skills & Interests and the Substack and Twitter links from `content/about.md`. Both CV shortcuts open `assets/Rimal_CV.pdf` in a new tab. The PDF title is `Rimal_CV`. The Netlify configuration redirects the previous CV path after deployment. The setup is in [README.md](README.md).
 
-The local zine walkthrough uses the heading At the protest to show the credited ambulance photo. Nobel removed the paragraph that previously triggered the photo. The 16 December changes are live.
+The local zine walkthrough includes Nobel’s supplied paragraphs under Protest memes and At the protest. The headings still trigger the meme examples and the credited ambulance photo.
 
 Portfolio opens on My Craft and Contents with three project links in the order above. The Portfolio windows, Contents links and step controls support direct links such as `/#portfolio/memepatra-3`. The earlier work entries and Writing & talks can still be opened from Start or their original routes. On a phone, the About Me sidebar links appear below the introduction and portfolio button.
 
@@ -171,3 +183,7 @@ The first commit, `7ebd4565117767a4f36715f32359f7cfbbe57e0f`, captures the proto
 `.scratch/` still holds the implementation and must remain tracked. Generated `content.js` stays local and is rebuilt when needed. GitHub Pages is not configured. Netlify configuration is in `netlify.toml`; the live domain was confirmed on 29 November. The earlier engineering-skills configuration was previewed but not applied; do not claim that setup is complete.
 
 After meaningful work, update this current-state record, append a dated session entry, and reconcile affected tickets. Record what was verified and what still needs input. Keep old screenshots and historical checks clearly dated rather than presenting them as fresh validation.
+
+### Writing.exe legend assets
+
+Six 512 × 512 transparent PNG and lossless WebP pairs are in `dist/portfolio/assets/icons/`. The filenames start with `legend-` and use the field names from the reference screenshot. The map has not been changed.

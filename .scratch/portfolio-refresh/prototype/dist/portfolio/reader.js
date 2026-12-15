@@ -1,6 +1,6 @@
 (() => {
   function render() {
-    return `<div class="portfolio-reader">${document.querySelector('#portfolio-template').innerHTML}</div>`;
+    return `<div class="portfolio-reader show-index">${document.querySelector('#portfolio-template').innerHTML}</div>`;
   }
 
   function mount(windowElement, onBeat) {
@@ -40,7 +40,6 @@
       ...intros[id], id, title,
     }));
     const contents = { ...steps.contents, chapters };
-    let beats;
 
     function paragraphHTML(step) {
       return step.text.split(/(\[\[[a-z-]+\]\])/).map(part => {
@@ -58,17 +57,19 @@
         word => `<span class="badge bevel contents-term">${icon('telegram')}${word}</span>`);
     }
 
+    const indexIcons = { zine: 'memepack-hq', memepatra: 'memepatra', writing: 'writing-exe' };
+    const indexIcon = name => `<img src="portfolio/assets/icons/${name}.webp" alt="" class="index-icon">`;
     const contentsHTML = `<section class="beat contents-beat" id="contents" aria-labelledby="contents-heading">
       <div class="contents-copy">
         <div class="contents-intro">
-          <h1 tabindex="-1">My Craft</h1>
+          <h1 tabindex="-1">${indexIcon('my-craft')}My Craft</h1>
           <p>${escapeHTML(contents.text)}</p>
         </div>
         <nav aria-labelledby="contents-heading">
-          <h2 id="contents-heading" tabindex="-1">${escapeHTML(contents.heading)}</h2>
+          <h2 id="contents-heading" tabindex="-1">${indexIcon('contents')}${escapeHTML(contents.heading)}</h2>
           <ol class="contents-list">${chapters.map(chapter => `<li>
             <a href="#portfolio/${chapter.id}-1" data-chapter="${chapter.id}">
-              <strong>${escapeHTML(chapter.title)}</strong>
+              ${indexIcon(indexIcons[chapter.id])}<strong>${escapeHTML(chapter.title)}</strong>
               <span class="contents-hook">${contentsSummary(chapter.id)}</span>
             </a></li>`).join('')}</ol>
         </nav>
@@ -88,8 +89,8 @@
           ${slot('tools')}
           <div class="zine-detail" data-cue="barrier"><strong>Break the Barrier</strong><p>${inline(step.barrier)}</p></div>
           ${slot('barrier')}
-          <div class="zine-detail" data-cue="memes"><strong>Protest memes</strong></div>${slot('memes')}
-          <div class="zine-detail" data-cue="ambulance"><strong>At the protest</strong></div>${slot('ambulance')}`;
+          <div class="zine-detail" data-cue="memes"><strong>Protest memes</strong><p>${inline(step.memes)}</p></div>${slot('memes')}
+          <div class="zine-detail" data-cue="ambulance"><strong>At the protest</strong><p>${inline(step.protest)}</p></div>${slot('ambulance')}`;
       }
       const reflection = step.reflection ? `<p>${inline(step.reflection)}</p>` : '';
       const caption = step.caption ? `<p class="map-caption">${inline(step.caption)}</p>` : '';
@@ -116,24 +117,84 @@
       </article>`).join('');
 
     const contentsSection = reader.querySelector('.contents-beat');
+    const metadata = {
+      zine: 'Issue 1 | Kathmandu · Sept 2025',
+      memepatra: 'Hackathon pitch | MemePatra',
+      writing: 'Writing.exe | Writing archive',
+    };
+    const covers = projects.map(project => {
+      const cover = reader.querySelector('#' + project.id + ' .beat');
+      cover.classList.add('story-cover');
+      const title = cover.querySelector('h1');
+      title.insertAdjacentHTML('afterbegin', icon('cv'));
+      title.insertAdjacentHTML('afterend', `<div class="document-meta">${metadata[project.id]}</div><hr>`);
+      const label = project.id === 'zine' ? 'Meme Pack HQ' : project.title;
+      cover.querySelector('.mobile-media').insertAdjacentHTML('beforebegin',
+        `<button class="bevel explore-story">Explore ${escapeHTML(label)}</button>`);
+      return cover;
+    });
+    const frameElement = reader.parentElement;
+    frameElement.insertAdjacentHTML('afterbegin', `
+      <div class="story-header">
+        <strong>${icon('cv')}Story Reader: <span></span></strong>
+        <div class="story-tools">
+          <button class="bevel" data-index>Contents</button>
+          <button class="bevel" data-previous>&lt;&lt; Previous</button>
+          <button class="bevel" data-next>Next &gt;&gt;</button>
+          <button class="bevel" data-print>Print</button>
+        </div>
+      </div>`);
+    frameElement.insertAdjacentHTML('beforeend', `
+      <div class="story-pages">
+        <button class="bevel" data-previous>&lt;&lt; Previous</button>
+        <span></span>
+        <button class="bevel" data-next>Next &gt;&gt;</button>
+      </div>`);
     const articles = [...reader.querySelectorAll('.project')];
-    let sections;
-    let archived;
+    const backToReader = document.createElement('button');
+    backToReader.className = 'bevel reader-back';
+    backToReader.textContent = 'Back to Story Reader';
+    app.querySelector('.portfolio-status').append(backToReader);
+    let sections = [contentsSection];
+    let beats = [contents];
+    let archived = false;
     let visual;
+    let projectIndex = -1;
 
-    function selectEdition(legacy) {
-      if (archived === legacy) return;
-      archived = legacy;
-      app.classList.toggle('archived', legacy);
-      sections?.[activeIndex]?.classList.remove('active-beat');
-      sections?.[activeIndex]?.removeAttribute('aria-current');
+    function selectView(section) {
+      const article = section.closest('.project');
+      const index = projects.findIndex(project => project.id === article?.id);
+      const isCover = covers.includes(section);
+      archived = article?.id === 'nepstalgia';
+      projectIndex = index;
+      app.classList.toggle('archived', archived);
+      app.classList.toggle('show-index', !article);
+      app.classList.toggle('show-cover', isCover);
+      app.classList.toggle('show-story', index >= 0 && !isCover);
+      for (const item of articles) item.hidden = item !== article;
+
+      sections[activeIndex]?.classList.remove('active-beat');
+      sections[activeIndex]?.removeAttribute('aria-current');
       activeIndex = -1;
-      const edition = legacy ? archive : projects;
-      for (const article of articles) article.hidden = !edition.some(project => project.id === article.id);
-      sections = [contentsSection, ...reader.querySelectorAll('.project:not([hidden]) .beat')];
-      beats = [contents, ...edition.flatMap(project => steps[project.id])];
+      if (!article) {
+        sections = [contentsSection];
+        beats = [contents];
+        return;
+      }
+      const pages = [...article.querySelectorAll('.beat')];
+      const storySteps = steps[article.id];
+      if (isCover) {
+        sections = [section];
+        beats = [storySteps[0]];
+        frameElement.querySelector('.story-header span').textContent = article.dataset.label;
+        frameElement.querySelector('.story-pages span').textContent = `Project ${index + 1} of ${projects.length}`;
+        for (const button of frameElement.querySelectorAll('[data-previous]')) button.disabled = index === 0;
+        for (const button of frameElement.querySelectorAll('[data-next]')) button.disabled = index === projects.length - 1;
+      } else {
+        sections = archived ? pages : pages.slice(1);
+        beats = archived ? storySteps : storySteps.slice(1);
+      }
     }
-    selectEdition(false);
 
     function placeMedia() {
       for (const container of reader.querySelectorAll('.mobile-media')) {
@@ -192,7 +253,8 @@
       current.setAttribute('aria-current', 'step');
       status.textContent = project ? `${project.dataset.label} · ${current.dataset.step} of ${current.dataset.total}` : 'Contents';
       previousStep.setAttribute('aria-disabled', String(index === 0));
-      nextStep.setAttribute('aria-disabled', String(index === sections.length - 1));
+      nextStep.setAttribute('aria-disabled', String(Boolean(project) && index === sections.length - 1));
+      if (current === covers[projectIndex]) status.textContent = project.dataset.label;
       const intro = project ? intros[project.id] : contents;
       viewer.querySelector('.chrome-icon').innerHTML = icon(intro.icon);
 
@@ -206,10 +268,6 @@
       syncScrollbar();
       const center = reader.getBoundingClientRect().top + reader.clientHeight / 2;
       const current = sections.findIndex(section => section.getBoundingClientRect().bottom > center);
-      if (current === 0 && archived) {
-        selectEdition(false);
-        onBeat('', 'replace');
-      }
       activate(current < 0 ? sections.length - 1 : current);
       const section = sections[activeIndex];
       const step = beats[activeIndex];
@@ -233,23 +291,65 @@
     }
 
     function jumpTo(section, changeAddress = false) {
-      selectEdition(Boolean(section.closest('#nepstalgia')));
+      if (changeAddress) onBeat(section === contentsSection ? '' : section.id, 'push');
+      selectView(section);
       const center = reader.getBoundingClientRect().top + reader.clientHeight / 2;
       const bounds = section.getBoundingClientRect();
-      const top = section === contentsSection ? 0 : reader.scrollTop + bounds.top + Math.min(bounds.height, reader.clientHeight) / 2 - center;
-      if (changeAddress) onBeat(section === contentsSection ? '' : section.id, 'push');
+      const top = section === sections[0] ? 0 : reader.scrollTop + bounds.top + Math.min(bounds.height, reader.clientHeight) / 2 - center;
       reader.scrollTop = top;
       syncReader();
     }
 
-    function moveStep(direction) {
-      const target = sections[activeIndex + direction];
+    function openSection(target) {
       if (!target) return;
       jumpTo(target, true);
-      if (document.activeElement.matches('.beat h1, .beat h2')) {
-        target.querySelector('h1, h2').focus({ preventScroll: true });
-      }
+      target.querySelector('h1, h2').focus({ preventScroll: true });
     }
+
+    function moveStep(direction) {
+      if (archived) openSection(sections[activeIndex + direction]);
+      else if (app.classList.contains('show-story')) {
+        const target = sections[activeIndex + direction];
+        if (!target) return;
+        target.scrollIntoView({ block: target.offsetHeight > reader.clientHeight ? 'start' : 'center' });
+        target.querySelector('h2').focus({ preventScroll: true });
+      } else openSection(covers[projectIndex + direction]);
+    }
+
+    frameElement.querySelector('[data-index]').addEventListener('click', () => openSection(contentsSection));
+    for (const button of frameElement.querySelectorAll('[data-next], [data-previous]')) {
+      button.addEventListener('click', () => moveStep(button.hasAttribute('data-next') ? 1 : -1));
+    }
+    backToReader.addEventListener('click', () => openSection(covers[projectIndex]));
+    for (const cover of covers) {
+      cover.querySelector('.explore-story').addEventListener('click', () => openSection(cover.nextElementSibling));
+    }
+    frameElement.querySelector('[data-print]').addEventListener('click', () => {
+      const printout = document.createElement('article');
+      printout.className = 'story-print';
+      const project = covers[projectIndex].closest('article');
+      const heading = document.createElement('h1');
+      heading.textContent = project.dataset.label;
+      printout.append(heading);
+      for (const copy of project.querySelectorAll('.beat-copy')) {
+        const page = copy.cloneNode(true);
+        page.querySelectorAll('.to-visual, h1 svg, .explore-story').forEach(node => node.remove());
+        for (const slot of page.querySelectorAll('.mobile-media')) {
+          const mode = slot.dataset.visual;
+          slot.innerHTML = media.markup(mode) + media.caption(mode);
+          for (const details of slot.querySelectorAll('details')) details.open = true;
+          for (const button of slot.querySelectorAll('button')) {
+            const image = button.querySelector('img, svg');
+            if (image) button.replaceWith(image);
+            else button.remove();
+          }
+        }
+        printout.append(page);
+      }
+      document.body.append(printout);
+      window.addEventListener('afterprint', () => printout.remove(), { once: true });
+      window.print();
+    });
 
     previousStep.addEventListener('click', () => moveStep(-1));
     nextStep.addEventListener('click', () => moveStep(1));
@@ -373,7 +473,7 @@
       }
       if (event.target.closest('[data-browse]')) {
         const map = findBeat('writing-map');
-        jumpTo(map, true);
+        map.scrollIntoView({ block: 'center' });
         map.querySelector('summary').focus();
         return;
       }

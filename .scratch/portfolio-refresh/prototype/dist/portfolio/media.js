@@ -2,6 +2,7 @@ window.createPortfolioMedia = function (app, escapeHTML) {
   const map = window.createWritingMap(escapeHTML);
   const folder = 'portfolio/assets/';
   const credit = '<a href="https://www.memelord.blog/p/nepal-protest-memes" target="_blank" rel="noopener">Photo as published in Memelord</a>';
+  const zineFront = folder + 'FULL_Zine/Zine_Front.svg';
   const pictures = {
     cover: ['protest-zine.webp', 'Memes Are the Only Option', '0 0 346 712'],
     walkthrough: ['protest-zine.webp', 'Full zine', '0 0 1008 712'],
@@ -42,7 +43,7 @@ window.createPortfolioMedia = function (app, escapeHTML) {
       ? crop(url, box)
       : `<img alt="${label}" src="${url}">`;
     const button = box ? 'Open full zine' : 'Enlarge';
-    return `<button class="art-button" data-enlarge="${url}" aria-label="${button} · ${label}">
+    return `<button class="art-button" data-enlarge="${box ? zineFront : url}" aria-label="${button} · ${label}">
       ${art}<span class="bevel">${button}</span></button>`;
   }
 
@@ -109,12 +110,17 @@ window.createPortfolioMedia = function (app, escapeHTML) {
   });
   const pane = dialog.querySelector('.zoom-scroll');
   const image = pane.firstElementChild;
+  const back = new Image(842, 595);
+  back.alt = 'Memes Are the Only Option — back';
   let zoom = 1;
   function scale(delta) {
     const previous = zoom;
     zoom = delta ? Math.min(8, Math.max(1, zoom * 2 ** delta)) : 1;
     const ratio = zoom / previous;
-    image.style.width = image.style.height = zoom * 100 + '%';
+    for (const page of pane.children) {
+      page.style.width = zoom * 100 + '%';
+      page.style.height = back.parentElement ? 'auto' : page.style.width;
+    }
     pane.scrollLeft = (pane.scrollLeft + pane.clientWidth / 2) * ratio - pane.clientWidth / 2;
     pane.scrollTop = (pane.scrollTop + pane.clientHeight / 2) * ratio - pane.clientHeight / 2;
   }
@@ -126,11 +132,19 @@ window.createPortfolioMedia = function (app, escapeHTML) {
     if (button.dataset.zoom) scale(Number(button.dataset.zoom));
     if (button.dataset.enlarge) {
       image.src = button.dataset.enlarge;
-      image.alt = button.getAttribute('aria-label');
+      if (button.dataset.enlarge === zineFront) {
+        image.alt = 'Memes Are the Only Option — front';
+        back.src = folder + 'FULL_Zine/Zine_Back.svg';
+        pane.append(back);
+      } else {
+        back.remove();
+        image.alt = button.getAttribute('aria-label');
+      }
       const container = button.closest('[data-asset], [data-visual]');
       dialog.querySelector('.zoom-credit').innerHTML = caption(container.dataset.asset || container.dataset.visual);
       dialog.showModal();
       scale(0);
+      pane.scrollTo(0, 0);
     }
     if (button.dataset.page) {
       const deck = button.closest('.pitch-deck');

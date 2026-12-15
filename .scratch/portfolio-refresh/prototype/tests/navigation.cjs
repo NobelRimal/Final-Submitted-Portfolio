@@ -34,7 +34,7 @@ async function checkNavigation(browser, width) {
   assert.deepEqual(await current.locator('.contents-list strong').allTextContents(), ['MemePack HQ', 'MemePatra', 'Writing.exe']);
   await current.locator(width > 700 ? '[data-tile="memepatra"]' : '[data-chapter="memepatra"]').click();
   await check('#portfolio/memepatra-1', 'MemePatra');
-  await current.locator('#next-step').click();
+  await current.locator('.explore-story:visible').click();
   await check('#portfolio/memepatra-system-features', 'Start with one account');
   await current.getByRole('button', { name: 'Copy link' }).click();
   assert.equal(await page.evaluate(() => window.copiedURL), page.url());
@@ -45,16 +45,18 @@ async function checkNavigation(browser, width) {
 
   // Reading changes the address without accumulating stops for every paragraph.
   const historyLength = await page.evaluate(() => history.length);
-  await current.locator('#writing-1').evaluate(el => el.scrollIntoView({ block: 'center' }));
-  await check('#portfolio/writing-1', 'Writing.exe');
+  await current.locator('#memepatra-examples').evaluate(el => el.scrollIntoView({ block: 'center' }));
+  await check('#portfolio/memepatra-examples', 'Take the map into a brief');
   assert.equal(await page.evaluate(() => history.length), historyLength);
   await path.getByRole('link', { name: 'Portfolio' }).click();
   await check('#portfolio', 'Portfolio');
   await back.click();
-  await check('#portfolio/writing-1', 'Writing.exe');
-  await current.locator('#writing-1.active-beat').waitFor();
+  await check('#portfolio/memepatra-examples', 'Take the map into a brief');
+  await current.locator('#memepatra-examples.active-beat').waitFor();
 
-  await menu('writing').click();
+  assert.equal(await menu('writing').count(), 0);
+  await page.locator('#start-toggle').click();
+  await page.locator('#start-menu [data-open="writing"]').click();
   await check('#writing', 'Writing & talks');
   const article = current.locator('.window-main');
   const link = article.locator('a[href="#work/selected-coursework"]');
@@ -72,7 +74,9 @@ async function checkNavigation(browser, width) {
   await check('#writing', 'Writing & talks');
   assert.equal(await article.evaluate(el => el.scrollTop), offset);
 
-  await menu('journey').click();
+  assert.equal(await menu('journey').count(), 0);
+  await page.locator('#start-toggle').click();
+  await page.locator('#start-menu [data-open="journey"]').click();
   await check('#journey', 'Journey');
   if (width > 700) await current.locator('[data-stop="research"]').click();
   else await current.getByRole('combobox').selectOption('research');

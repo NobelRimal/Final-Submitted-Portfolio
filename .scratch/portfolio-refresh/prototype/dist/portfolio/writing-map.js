@@ -1,8 +1,12 @@
 window.createWritingMap = function (escapeHTML) {
   const pieces = window.WRITING_PIECES;
   const fields = [...new Set(pieces.map(piece => piece.field))];
-  const colours = ['#006480', '#ad264e', '#5d3da3', '#b75300', '#117144', '#704a34'];
-  const colour = field => colours[fields.indexOf(field)];
+  const fieldLabel = field => field === 'Coursework and reportage' ? 'Coursework' : field;
+  function fieldIcon(field) {
+    const slug = fieldLabel(field).toLowerCase().replaceAll(' ', '-');
+    return `<img class="field-icon" alt="" draggable="false" src="portfolio/assets/icons/legend-${slug}.webp">`;
+  }
+
   const first = pieces.find(piece => piece.id === '001');
   const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 
@@ -21,7 +25,7 @@ window.createWritingMap = function (escapeHTML) {
     if (mode === 'letters') return '<button class="bevel" data-browse>Browse writing by field</button>';
     return `<div class="field-list">${fields.map(field => {
       const group = pieces.filter(piece => piece.field === field);
-      return `<details><summary style="--field:${colour(field)}">${escapeHTML(field)} (${group.length})</summary>
+      return `<details><summary>${fieldIcon(field)}${escapeHTML(fieldLabel(field))}&nbsp;(${group.length})</summary>
         ${group.map(description).join('')}</details>`;
     }).join('')}</div>`;
   }
@@ -29,12 +33,13 @@ window.createWritingMap = function (escapeHTML) {
   function dots(preview = false) {
     return pieces.map(piece => {
       const { x, y } = piece.similarity_coordinates;
-      const position = `style="left:${x * 100}%;top:${y * 100}%;--field:${colour(piece.field)}"`;
-      if (preview) return `<i ${position}></i>`;
-      const attrs = `class="piece-dot" data-piece="${piece.id}" aria-label="${escapeHTML(piece.title)}" ${position}`;
+      const icon = fieldIcon(piece.field);
+      const position = `style="left:${x * 100}%;top:${y * 100}%"`;
+      if (preview) return `<i ${position}>${icon}</i>`;
+      const attrs = `class="piece-dot" data-piece="${piece.id}" aria-label="${escapeHTML(piece.title)} · ${escapeHTML(fieldLabel(piece.field))}" ${position}`;
       return piece.article_url
-        ? `<a ${attrs} target="_blank" rel="noopener" href="${escapeHTML(piece.article_url)}"></a>`
-        : `<button ${attrs}></button>`;
+        ? `<a ${attrs} target="_blank" rel="noopener" href="${escapeHTML(piece.article_url)}">${icon}</a>`
+        : `<button ${attrs}>${icon}</button>`;
     }).join('');
   }
 
@@ -42,7 +47,7 @@ window.createWritingMap = function (escapeHTML) {
     if (mode === 'letters' && surface.querySelector('.writing-map')) return;
     surface.innerHTML = `<div class="writing-map">
       <div class="field-key" role="group" aria-label="Highlight a field">
-        ${fields.map((field, index) => `<button style="--field:${colour(field)}" aria-pressed="false" data-field="${index}">${escapeHTML(field)}</button>`).join('')}
+        ${fields.map((field, index) => `<button aria-pressed="false" data-field="${index}">${fieldIcon(field)}${escapeHTML(fieldLabel(field))}</button>`).join('')}
       </div>
       <div class="map-paper"><div class="plot">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>${dots()}
@@ -55,7 +60,7 @@ window.createWritingMap = function (escapeHTML) {
     const nodes = [...root.querySelectorAll('.piece-dot')];
     function select(piece) {
       for (const node of nodes) node.classList.toggle('selected', node.dataset.piece === piece?.id);
-      readout.innerHTML = piece ? description(piece) : 'Point to a dot or use Tab to read about a piece. Select a field to highlight it.';
+      readout.innerHTML = piece ? description(piece) : 'Point to an icon or use Tab to read about a piece. Select a field to highlight it.';
       readout.scrollTop = 0;
       edges.innerHTML = piece ? piece.related_article_ids.map(id => {
         const from = piece.similarity_coordinates;

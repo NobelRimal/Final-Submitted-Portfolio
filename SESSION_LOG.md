@@ -383,3 +383,43 @@ Replaced the What next? Let's strategize thumbnail and video poster with Nobel's
 Confirmed submission checkpoint `9a30985` was saved on GitHub. Published its exact source tree as merge commit `055dfea` on production main, preserving production history. The Netlify export matched the workspace export. Confirmed seven live files match the build, including the title, loader, CV and explainer thumbnail. The old CV URL returned a 301 redirect to the new one.
 
 Created and switched to `extra-retro` from the saved checkpoint. Git branch names cannot contain spaces. Retro design work starts on this branch.
+
+### 16 December 2026 · Local Story Reader preview
+
+Applied the approved page navigation and classic typography to the Portfolio Index and MemePack HQ opening only. Used the five prepared WebPs. Print builds a six-section MemePack HQ document. The first page has no previous page. Contents returns to the Index. A labelled next-project button is planned for the full rollout after review.
+
+Checked the Index and cover in Chromium at 1280, 1024, 390 and 320 CSS pixels. Fixed the initial view when opening Portfolio from About Me. Portfolio passed at 1440, 1024, 390 and 320. Navigation passed at 1440, 390 and 320. Tested PDF generation with print media in Chromium. Node syntax and Git whitespace checks passed. Local preview only.
+
+### 16 December 2026 · Project navigation and Explore
+
+Extended Story Reader to the three active projects on extra-retro. The two Previous and Next pairs switch introductions. Explore continues after the opening text. The scroll pane contains only that project's remaining beats. Back to Story Reader opens its introduction. Kept media, shared addresses and the Nepstalgia archive. Removed Journey and Writing & talks from the shared window menu. Both remain in Start.
+
+Reviewed the three opening panes at 1153 × 1094. Fixed the project background on the reader pages. Chromium Portfolio passed at 1440, 1024, 390 and 320 CSS pixels. Navigation passed at 1440, 390 and 320, including Start links, browser history and shared addresses. Local only.
+
+### 16 December 2026 · Full zine viewer
+
+Copied both 842 × 595 original PNGs into FULL_Zine and verified byte equality. Open full zine loads the front above the back in the shared zoom dialog. Each opening starts at the top. Checked the cover and walkthrough, page order, scrolling, zoom in and out, Fit, Escape and other single images. Chromium Portfolio passed at 1440, 1024, 390 and 320 CSS pixels. Node syntax and Git whitespace passed. Local only.
+
+### 16 December 2026 · Vector zine
+
+Replaced the viewer PNGs with byte-identical copies of the Figma SVGs. The outside fold is the front. The inside fold is the back. Updated the script version for cached browsers. Checked both pages at Fit and 8× in Chromium. Lettering stayed sharp. Portfolio tests passed at 1440, 1024, 390 and 320 CSS pixels. Local only.
+
+### 16 December 2026 · Explainer view count
+
+Replaced the selected sentence with Nobel’s reported views and community response. Styled the 140K+ count as an inset box. Checked the local explainer at 1280, 390 and 320 CSS pixels in Chromium. The text fits without horizontal scrolling.
+
+### 16 December 2026 · Writing.exe legend exports
+
+Cropped the six icons from `uncropped data legend.png` at their original scale. Verified alpha and visible pixels between formats, reviewed 96 and 24 pixel previews and compared all 12 files with the Desktop portfolio icons copies. No interface changes.
+
+### 16 December 2026 · Scrolling story typography
+
+Shared the Story Reader heading and paragraph rules with scrolling stories and removed the left accent lines. Kept the opacity transition and media cues. Chromium verified all three projects at 1280 and 390 CSS pixels. Font families, weights and rounded sizes matched and borders measured zero. Short panes use tighter line spacing. Portfolio passed at 1440, 1024, 390 and 320. Navigation passed at 1440, 390 and 320. Local only.
+
+### 16 December 2026 · Zine walkthrough copy
+
+Added Nobel’s exact paragraphs under Protest memes and At the protest in the local reader. The Portfolio suite passed at 1440, 1024, 390 and 320 CSS pixels, including both visual cues. Node syntax and Git whitespace checks passed.
+
+### 16 December 2026 · Writing.exe map icons
+
+Applied the six supplied field icons to the legend, points, Index preview and mobile groups. Updated the caption and hover instructions. Used slow CSS motion on the artwork to keep the links and relationship lines anchored. Verified all six filters, image loading, hover pause and reduced motion in Chromium. Reviewed layouts at 1392, 1024, 390 and 320 CSS pixels. Portfolio passed at 1440, 1024, 390 and 320. Local only.
