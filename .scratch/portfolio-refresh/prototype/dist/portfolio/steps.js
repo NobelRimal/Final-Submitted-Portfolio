@@ -154,7 +154,7 @@ window.PORTFOLIO_STEPS = {
       "heading": "Follow an idea across the map",
       "text": "I started by asking how a Facebook page becomes a media institution. I’m still drawn to things people do online that are easy to overlook until you get close enough to see how they work. This map lets you follow those questions across my writing.",
       "media": "map",
-      "caption": "Each icon represents a piece I wrote and shows the field I assigned it. Pieces with similar subjects sit closer together."
+      "caption": "Each icon represents a piece I wrote and shows the field I assigned it. In Relational view, pieces with similar subjects sit closer together."
     },
     {
       "heading": "The letters I got back",

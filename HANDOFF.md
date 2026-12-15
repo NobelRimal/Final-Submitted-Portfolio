@@ -2,9 +2,13 @@
 
 Last updated: 16 December 2026, Asia/Kathmandu.
 
+## Portfolio first open · 16 December 2026
+
+The local reader selects Contents on mount so project text stays hidden until selected. First open and refresh matched in Chromium on the preview and static export. Portfolio and navigation tests passed. Pending publication.
+
 ## Live release · 16 December 2026
 
-Netlify published the extra-retro checkpoint `8db5dfc` through production merge `a502f32` on [nobelrimal.net](https://nobelrimal.net). The main workspace stays on `extra-retro`. Use the release checkout in `.netlify/portfolio-release` for production. The uncropped legend source sheet is local only.
+Netlify published Journey checkpoint `a8706e9` through production merge `8cb66d9` on [nobelrimal.net](https://nobelrimal.net/#journey). The main workspace stays on `extra-retro`. Use the release checkout in `.netlify/portfolio-release` for production. The uncropped legend source sheet is local only.
 
 ## Start Here
 
@@ -18,6 +22,8 @@ The scrolling stories and Story Reader share responsive Times New Roman typograp
 The local MemePack HQ explainer shows Nobel’s reported 140K+ view count in a recessed box and describes community help against disinformation.
 
 ## Writing.exe map
+
+The local View dropdown defaults to Relational. Chronological places the 15 dated entries in publication order with two undated entries below. Desktop icons dart into place. Phones switch from field groups to a vertical timeline. See the 16 December Writing.exe views entry in SESSION_LOG.md for checks. Pending publication.
 
 The 17 pieces use six legend WebPs in the map and Index preview. The same icons appear on the field filters and phone list. Coursework represents the source field Coursework and reportage. Artwork drifts up to 3px around fixed coordinates and pauses on selection, hover and focus. Reduced motion keeps it still.
 
@@ -43,7 +49,7 @@ The [original repository](https://github.com/NobelRimal/personal-website) is the
 
 ## Portfolio revision · 15 December 2026
 
-Production main at `NobelRimal/personal-website` is at `a502f32`. Netlify serves the CV PDF, interactive archetypes and TikTok source link on nobelrimal.net. This release builds on `7080726`, which uses the four matching WebPs in MemePack HQ. The release checkout is in `.netlify/portfolio-release`. Pushing to production main triggers the existing Netlify build. In `prototype/dist/portfolio/`, edit narrative copy in `steps.js`, project titles and route aliases in `project-info.js`, and media controls in `media.js`. The desktop viewer follows the midpoint of the copy pane. The zine close-ups and ambulance change the visual within one beat. Phones up to 700 CSS pixels wide show visuals inline. The preview switcher hides while Portfolio is active to keep its controls reachable.
+Production main at `NobelRimal/personal-website` is at `8cb66d9`. Netlify serves the CV PDF, interactive archetypes and TikTok source link on nobelrimal.net. This release builds on `7080726`, which uses the four matching WebPs in MemePack HQ. The release checkout is in `.netlify/portfolio-release`. Pushing to production main triggers the existing Netlify build. In `prototype/dist/portfolio/`, edit narrative copy in `steps.js`, project titles and route aliases in `project-info.js`, and media controls in `media.js`. The desktop viewer follows the midpoint of the copy pane. The zine close-ups and ambulance change the visual within one beat. Phones up to 700 CSS pixels wide show visuals inline. The preview switcher hides while Portfolio is active to keep its controls reachable.
 
 The active sequence ends with Writing.exe. Older numeric addresses resolve to the corresponding current beat. For example, `#portfolio/zine-7` opens `#portfolio/zine-walkthrough` and `#portfolio/memepatra-3` opens `#portfolio/memepatra-system-features`. Nepstalgia remains available through `#portfolio/nepstalgia-1` to `-8` and `#work/nepstalgia`. The Writing & talks archive remains separate.
 
@@ -69,7 +75,7 @@ Run `node .scratch/portfolio-refresh/prototype/tests/navigation.cjs http://127.0
 
 ## Journey
 
-The local Windows 98 reader uses a folder tree, framed chapters and a sticky Print button. The phone selector shares the Print row. The shared address bar keeps Back. There are no reader paging controls. Chromium passed Journey and navigation checks at 1440, 390 and 320 px. A4 output includes the complete story. Updated screenshots are in the prototype screenshots folder. This change is local and has not been published.
+The published Windows 98 reader uses a folder tree, framed chapters and a sticky Print button. The phone selector shares the Print row. The shared address bar keeps Back. There are no reader paging controls. Chromium passed Journey and navigation checks at 1440, 390 and 320 px. A4 output includes the complete story. Updated screenshots are in the prototype screenshots folder. The live Journey and navigation tests passed at all three widths.
 
 Journey opens *The Internet as a Story* from the desktop or the Start menu. About Me still opens on arrival. The opening uses `/#journey` and chapter links use `/#journey/<id>`. The reader tracks the chapter and progress as the window scrolls. On a phone a chapter selector replaces the side index. Nepstalgia opens its existing work window.
 
@@ -196,4 +202,4 @@ Six 512 × 512 transparent PNG and lossless WebP pairs are in `dist/portfolio/as
 
 ### Journey icon exports
 
-The 11 numbered PNG and lossless WebP pairs in `dist/portfolio/assets/icons/journey/` are 272 px square. Use the numbered size folders for small icons. For a 24 px slot, use 24, 48 and 72 for 1×, 2× and 3× screens. The local Journey reader uses the numbered WebPs alongside the existing scroll-driven scenes. Keep the icon folder with the reader when publishing.
+The 11 numbered PNG and lossless WebP pairs in `dist/portfolio/assets/icons/journey/` are 272 px square. Use the numbered size folders for small icons. For a 24 px slot, use 24, 48 and 72 for 1×, 2× and 3× screens. The published Journey reader uses the numbered WebPs alongside the existing scroll-driven scenes. Keep the icon folder with the reader when publishing.

@@ -155,8 +155,8 @@
     backToReader.className = 'bevel reader-back';
     backToReader.textContent = 'Back to Story Reader';
     app.querySelector('.portfolio-status').append(backToReader);
-    let sections = [contentsSection];
-    let beats = [contents];
+    let sections = [];
+    let beats = [];
     let archived = false;
     let visual;
     let projectIndex = -1;
@@ -202,6 +202,7 @@
         container.innerHTML = phone.matches ? media.markup(mode) + media.caption(mode) : '';
       }
     }
+    selectView(contentsSection);
     placeMedia();
     const toc = contentsSection.querySelector('.contents-list');
     let hoveredChapter;
@@ -337,6 +338,7 @@
         for (const slot of page.querySelectorAll('.mobile-media')) {
           const mode = slot.dataset.visual;
           slot.innerHTML = media.markup(mode) + media.caption(mode);
+          slot.querySelectorAll('.writing-view, .phone-timeline').forEach(node => node.remove());
           for (const details of slot.querySelectorAll('details')) details.open = true;
           for (const button of slot.querySelectorAll('button')) {
             const image = button.querySelector('img, svg');
@@ -468,13 +470,13 @@
 
     app.addEventListener('click', event => {
       if (event.target.closest('.to-visual')) {
-        viewer.querySelector('button:enabled, a, video, summary')?.focus();
+        viewer.querySelector('button:enabled, a, video, summary, select')?.focus();
         return;
       }
       if (event.target.closest('[data-browse]')) {
         const map = findBeat('writing-map');
         map.scrollIntoView({ block: 'center' });
-        map.querySelector('summary').focus();
+        map.querySelector('select').focus({ preventScroll: true });
         return;
       }
       const link = event.target.closest('.contents-list a, a.index-tile');

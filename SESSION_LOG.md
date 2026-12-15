@@ -439,3 +439,19 @@ Cropped all 11 icons at source resolution. Sharpened the 16, 20, 24, 32, 40, 48,
 Applied the Windows 98 reference to the opening, folder tree, map and chapter frames. Used the 11 supplied icons. Kept continuous scrolling, chapter links, scene changes, progress and the shared Back button. Print stays in view on desktop and phones. The print stylesheet removes the desktop and keeps the closing chapter together.
 
 Rebuilt the static export. Node syntax and Git whitespace checks passed. Journey and navigation passed in Chromium at 1440, 390 and 320 px. Updated the phone test to open Writing & talks from Start. Checked icon decoding and the Print action, reviewed the 920 px layout and refreshed both Journey screenshots. Printed from Research to a ten-page A4 PDF and checked the opening and final chapter with PDFKit. Verified the local server supplies the updated script. No deployment or physical phone test.
+
+### 16 December 2026 · Publish Journey
+
+Versioned the Journey stylesheet and script after a stale browser preview. Pushed a8706e9 to extra-retro and 8cb66d9 to production main. Left separate Portfolio and Writing.exe edits and the uncropped sheet out. Journey and navigation passed on the isolated export and on https://nobelrimal.net/ at 1440, 390 and 320 CSS pixels. The deployed HTML, stylesheet, script and eleven 20 px WebPs matched the export byte for byte.
+
+### 16 December 2026 · Writing.exe views
+
+Added Relational and Chronological to the View dropdown. The timeline uses equal spacing in date order. Undated pieces stay separate. Desktop keeps the field filters, links and keyboard order. Reduced motion skips the movement. The phone timeline uses the existing article summaries. Print keeps one grouped copy.
+
+Rebuilt the static export. Chromium portfolio checks passed at 1440, 1024, 390 and 320 px. Navigation passed at 1440, 390 and 320 px. Checked the order, Tab navigation, restored positions, rapid switches and animation timing (430–642 ms). Reviewed the narrow layout at 720 px and checked reduced motion. Node syntax and Git whitespace checks passed. Local only. No physical phone test.
+
+### 16 December 2026 · Portfolio first open
+
+Opening Portfolio from About Me skipped view selection because the click had no explicit address. Refreshing #portfolio selected Contents. Added a browser check that failed with four visible articles. Reused selectView on mount and updated the reader script URL.
+
+At 1216 × 939 the first open fell from 12,065 to 628 px of content, matching refresh. Confirmed on the preview and rebuilt static export. Chromium Portfolio passed at 1440, 1024, 390 and 320 px. Navigation passed at 1440, 390 and 320 px. Node syntax and Git whitespace checks passed. Local only. No physical phone test.

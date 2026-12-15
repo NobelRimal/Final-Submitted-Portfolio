@@ -755,8 +755,9 @@ a:hover > .badge, .entity-pill:hover, .entity-pill:focus-visible { background: #
 
 /* Normalised positions from the writing dataset. Keep room for edge nodes. */
 .writing-map {
+  container: writing / inline-size;
   display: grid;
-  grid-template: auto minmax(180px, 1fr) minmax(124px, 25%) / minmax(0, 1fr);
+  grid-template: auto auto minmax(180px, 1fr) minmax(124px, 25%) / minmax(0, 1fr);
   width: 100%;
   height: 100%;
   overflow: auto;
@@ -764,6 +765,40 @@ a:hover > .badge, .entity-pill:hover, .entity-pill:focus-visible { background: #
   gap: 5px;
   padding: 6px;
 }
+.writing-view {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 12px var(--ui);
+}
+.writing-view select {
+  border: 2px inset #eee;
+  border-radius: 0;
+  background: white;
+  color: #111;
+  font: inherit;
+  padding: 3px;
+}
+.time-axis, .undated-label, .phone-timeline { display: none; }
+.timeline { container-type: inline-size; font: 12px var(--ui); }
+.timeline .time-axis {
+  position: absolute;
+  bottom: 64%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #686054;
+  padding-bottom: 20px;
+}
+.timeline .undated-label {
+  display: block;
+  position: absolute;
+  top: calc(92% - 34px);
+  width: 100%;
+  text-align: center;
+}
+.timeline .piece-dot { width: min(30px, 7cqw); }
+.timeline .piece-dot .field-icon { width: 95%; animation: none; }
 .field-key { display: flex; flex-wrap: wrap; gap: 3px; }
 .field-key button {
   display: flex;
@@ -778,6 +813,14 @@ a:hover > .badge, .entity-pill:hover, .entity-pill:focus-visible { background: #
 .field-icon { object-fit: contain; pointer-events: none; }
 .field-key .field-icon, .field-list .field-icon { width: 22px; height: 22px; vertical-align: middle; }
 .map-preview .field-icon { display: block; width: 100%; height: 100%; }
+@container writing (max-width: 460px) {
+  .field-key button { padding: 3px; gap: 3px; }
+  .field-key .field-icon { width: 18px; height: 18px; }
+}
+@container writing (max-width: 330px) {
+  .field-key { display: grid; grid-template-columns: 1fr 1fr; }
+  .field-key button { text-align: left; font-size: 11px; }
+}
 .field-key button:hover { background: #fafafa; }
 .field-key button[aria-pressed=true] { background: white; border-color: #333 white white #333; }
 .map-paper, .piece-readout { border: 2px inset #eee; }
@@ -844,6 +887,17 @@ a:hover > .badge, .entity-pill:hover, .entity-pill:focus-visible { background: #
   .deck-nav { padding: 6px 4px; gap: 4px; }
   .deck-nav > :is(a, button) { padding: 7px 5px; font-size: 12px; }
   [data-visual="system-features"] { container: mp-features / inline-size; }
+  .writing-view select { font-size: 16px; }
+  .writing-view:has(option[value="chronological"]:checked) ~ .field-list { display: none; }
+  .writing-view:has(option[value="chronological"]:checked) ~ .phone-timeline { display: block; }
+  .timeline-entry {
+    position: relative;
+    padding: 0 0 10px 20px;
+    margin-left: 12px;
+    border-left: 1px solid #686054;
+  }
+  .timeline-entry .field-icon { position: absolute; left: -13px; width: 25px; }
+  .phone-timeline > strong { display: block; margin: 12px 0; font: bold 14px var(--ui); }
   .field-list details { border-top: 1px solid #998c76; }
   .field-list summary { padding: 12px 2px; cursor: pointer; font: bold 14px/1.4 Arial, sans-serif; }
   .field-list .field-icon { margin-right: 5px; }

@@ -77,6 +77,7 @@ async function checkPortfolio(browser, width) {
 
   await page.goto(base);
   await page.getByRole('button', { name: 'Explore my portfolio' }).click();
+  assert.equal(await find('#editorial .project:visible').count(), 0, 'First open must show only the index');
   assert.deepEqual(await find('.contents-list strong').allTextContents(), ['MemePack HQ', 'MemePatra', 'Writing.exe']);
   assert.equal(await find('.project:not(#nepstalgia) .beat').count(), 13);
   if (!phone) {
@@ -203,6 +204,43 @@ async function checkPortfolio(browser, width) {
     assert.match(await find('.piece-readout').innerText(), /unpublished/);
     assert.equal(await find('.plot line').count(), 3);
   }
+  const view = find('.writing-view select:visible');
+  assert.equal(await view.inputValue(), 'relational');
+  const positions = () => find('.piece-dot').evaluateAll(nodes => nodes.map(node => {
+    const { x, y, width } = node.getBoundingClientRect();
+    return { id: node.dataset.piece, x, y, width };
+  }));
+  const original = await positions();
+  await view.selectOption('chronological');
+  if (phone) {
+    await find('.field-list').waitFor({ state: 'hidden' });
+    assert.equal(await find('.timeline-entry:visible').count(), 17);
+    assert.match(await find('.timeline-entry').first().innerText(), /2022/);
+    assert.match(await find('.timeline-entry').nth(14).innerText(), /15 Dec 2026/);
+  } else {
+    assert.equal(await find('.plot line').count(), 0);
+    const finishMotion = () => find('.plot').evaluate(plot =>
+      Promise.all([...plot.querySelectorAll('.piece-dot')].flatMap(node =>
+        node.getAnimations().map(animation => animation.finished))));
+    await finishMotion();
+    const row = await positions();
+    assert.deepEqual(row.map(point => point.id), [
+      '001', '018', '014', '013', '002', '003', '004', '005', '006',
+      '007', '008', '009', '010', '011', '012', '016', '020',
+    ]);
+    for (let i = 1; i < 15; i++) {
+      assert.equal(row[i].y, row[0].y);
+      assert.ok(row[i].x >= row[i - 1].x + row[i - 1].width);
+    }
+    assert.ok(row[15].y > row[0].y);
+    await find('[data-piece="001"]').focus();
+    await page.keyboard.press('Tab');
+    await find('[data-piece="018"].selected').waitFor();
+    await view.selectOption('relational');
+    await finishMotion();
+    assert.deepEqual(await positions(), original);
+  }
+  await view.selectOption('relational');
   await next();
   await beat('writing-letters', 'letters');
   assert.equal(await find('#next-step').getAttribute('aria-disabled'), 'true');
