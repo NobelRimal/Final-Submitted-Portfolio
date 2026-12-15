@@ -367,3 +367,9 @@ All three PDF page renders matched the original pixel for pixel. Checked the loc
 ### 16 December 2026 · Portfolio icons
 
 Exported five transparent 360 × 360 crops from Gemini_Generated_Image_pi8matpi8matpi8m.png in Downloads. Saved PNG and lossless WebP in the portfolio source, Downloads and Desktop/FinalApplicationMaterials/portfolioassets/icons. Checked the WebP preview, visible pixels, alpha and byte equality across folders. No interface changes.
+
+### 16 December 2026 · GitHub checkpoint and fixed tab title
+
+Saved the existing portfolio progress as commit `eb5903d` on the submission repository branch `codex/portfolio-progress-2026-12-16`. GitHub main had newer history, so the checkpoint uses a separate branch. No deployment was run.
+
+Set the title in the root HTML, removed the runtime title assignment and removed the static export's title rewrite. Updated the Journey regression check to expect the fixed title during navigation and scrolling. The local static export, JavaScript syntax and Git whitespace checks passed. Chromium passed title checks during Portfolio, Journey and shared navigation at desktop and phone viewport widths.

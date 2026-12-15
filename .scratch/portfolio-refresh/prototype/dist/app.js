@@ -16,7 +16,6 @@
   const featured = entries.filter(entry => entry.featured);
   const mobile = matchMedia('(max-width: 700px)');
   const windows = new Map();
-  const desktopTitle = document.title;
   const description = document.createElement('meta');
   description.name = 'description';
   document.head.append(description);
@@ -330,9 +329,6 @@
     const item = windows.get(active);
     const address = item?.address || desktop;
     const chapter = active === 'journey' && data.journey.chapters.find(part => part.id === address.chapter);
-    document.title = active === 'journey'
-      ? [chapter?.title, data.journey.title, about.name].filter(Boolean).join(' — ')
-      : active === 'about' ? desktopTitle : `${address.label} — ${about.name}`;
     description.content = active === 'journey'
       ? `Nobel Rimal’s internet autobiography. ${chapter?.title || data.journey.title}.`
       : about.summary;

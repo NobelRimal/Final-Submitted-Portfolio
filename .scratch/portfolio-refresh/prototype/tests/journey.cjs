@@ -9,6 +9,7 @@ const chapters = ['origins', 'multiplayer', 'university', 'research', 'nepstalgi
 
 async function checkRoute(page, hash) {
   await page.waitForFunction(expected => location.hash === expected, hash);
+  assert.equal(await page.title(), '<(o_o<) Nobel Rimal');
 }
 
 async function checkChapter(page, id) {
@@ -104,7 +105,6 @@ async function phone(browser, width, errors) {
   const reader = page.locator('[data-window="journey"]');
   await page.goto(base + '#journey/nepstalgia');
   await checkChapter(page, 'nepstalgia');
-  assert.match(await page.title(), /A flashback to the future/);
   assert.equal(await page.locator('.window').count(), 1);
   assert.ok(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches));
   const menu = reader.getByRole('combobox');

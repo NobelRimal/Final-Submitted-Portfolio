@@ -11,6 +11,8 @@ The Windows 98 portfolio has a local design preview and a static Netlify build. 
 
 ## Final Submitted Portfolio
 
+The 16 December checkpoint is on the submission repository branch [codex/portfolio-progress-2026-12-16](https://github.com/NobelRimal/Final-Submitted-Portfolio/tree/codex/portfolio-progress-2026-12-16). GitHub main had newer history, so the checkpoint uses a separate branch. The root HTML sets the fixed tab title `<(o_o<) Nobel Rimal`. The local static export keeps the same title. Deployment is pending.
+
 Five transparent PNG and lossless WebP pairs are ready in `dist/portfolio/assets/icons/`. The site still uses its existing icons. See the 16 December icon entry in SESSION_LOG.md for checks and copies.
 
 The local site uses `dist/assets/hourglass.svg` as its startup loader. The initial `#desktop` markup in `dist/index.html` shows it until `renderDesktop()` draws the shortcuts. Reduced motion uses the still frame. The local export includes the loader. The live release below predates it.

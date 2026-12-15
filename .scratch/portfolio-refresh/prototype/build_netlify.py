@@ -23,7 +23,6 @@ def main():
     html = index.read_text(encoding='utf-8')
     replacements = {
         '  <meta name="robots" content="noindex">\n': '',
-        '<title>Nobel Rimal — Portfolio Design Preview</title>': '<title>Nobel Rimal — Portfolio</title>',
         '  <!-- Local throwaway prototype. ?variant=A, B, or C selects the composition. -->\n': '',
         '  <aside id="prototype-controls" aria-label="Design preview controls"></aside>\n': '',
     }
