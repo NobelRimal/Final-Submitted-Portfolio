@@ -325,3 +325,9 @@ Rebuilt the offline snapshot and static export. Chromium opened both local index
 ### 15 December 2026 · Prepare the three-project release
 
 Nobel requested publication after the four screenshot replacements. Rebuilt the offline and Netlify exports and checked both main branches in GitHub. The source checkout had read-only Git metadata and the integration denied writes. Prepared a clean release checkout under the ignored .netlify/portfolio-release directory using submission main as the parent. Production main is its ancestor. Keep the Netlify publish path at .netlify/portfolio-dist.
+
+### 15 December 2026 · Smaller MemePack HQ images
+
+Nobel pushed ce3e86b to both main branches. The public site showed the revised three-project Contents. Replaced the four new PNG screenshots with Nobel’s matching WebPs in the source and release checkouts. Matched the originals by file hash and confirmed unchanged pixel dimensions. The four files total 306,516 bytes, down from 7,249,010. The viewer and zoom use the same assets.
+
+Rebuilt both Netlify exports. JavaScript syntax and Git whitespace passed. On the release export Chromium passed Portfolio at 1440, 1024, 390 and 320 CSS pixels, including zoom, plus Navigation at 1440, 390 and 320. Production verification remains pending until the WebP update is published.
