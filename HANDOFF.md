@@ -1,6 +1,12 @@
 # Portfolio Agent Handoff
 
-Last updated: 16 December 2026, Asia/Kathmandu.
+Last updated: 20 December 2026, Asia/Kathmandu.
+
+## Code quality experiment · 20 December 2026
+
+Branch `codex/code-quality` starts at `5d6bfd8` in Final-Submitted-Portfolio. It uses the committed 17-piece archive. Later local and live updates are separate. Writing.exe now prepares both layouts once and tracks icons by article ID. The timeline supports zero or one dated article.
+
+Next review target is printing. The shared reader removes Writing.exe controls and duplicate timeline entries by CSS selector. Let the writing renderer supply one printable list and test the printed output before changing that path.
 
 ## Portfolio first open · 16 December 2026
 

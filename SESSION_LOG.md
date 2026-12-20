@@ -455,3 +455,9 @@ Rebuilt the static export. Chromium portfolio checks passed at 1440, 1024, 390 a
 Opening Portfolio from About Me skipped view selection because the click had no explicit address. Refreshing #portfolio selected Contents. Added a browser check that failed with four visible articles. Reused selectView on mount and updated the reader script URL.
 
 At 1216 × 939 the first open fell from 12,065 to 628 px of content, matching refresh. Confirmed on the preview and rebuilt static export. Chromium Portfolio passed at 1440, 1024, 390 and 320 px. Navigation passed at 1440, 390 and 320 px. Node syntax and Git whitespace checks passed. Local only. No physical phone test.
+
+### 20 December 2026 · Start code quality experiment
+
+Applied Cursor’s [Thermo-Nuclear Code Quality Review](https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md) to the committed Writing.exe change on a separate branch. Removed array position lookups and duplicate view state. Moved layout calculations out of the animation loop. Added tests for archives with no dates and one date. Left print handling for a separate change.
+
+Rebuilt the offline snapshot. Chromium passed Portfolio at 1440, 1024, 390 and 320 px and navigation at 1440, 390 and 320 px. Node syntax and Git whitespace checks passed. No deployment or physical phone test.

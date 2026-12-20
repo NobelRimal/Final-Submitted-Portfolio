@@ -259,6 +259,32 @@ async function checkPortfolio(browser, width) {
   await beat('zine-1', 'cover');
   await page.goto(base + '#work/nepstalgia');
   await find('[data-window="nepstalgia"]').waitFor();
+  if (width === 1440) {
+    // Small archives must still have a valid timeline when dates are missing.
+    const layouts = await page.evaluate(() => {
+      const source = window.WRITING_PIECES;
+      try {
+        return [0, 1].map(count => {
+          window.WRITING_PIECES = source.slice(0, 2).map((piece, i) => ({
+            ...piece, publication_date: i < count ? '2026-01-01' : null, related_article_ids: [],
+          }));
+          const surface = document.createElement('div');
+          window.createWritingMap(String).mount(surface, 'map');
+          const view = surface.querySelector('select');
+          view.value = 'chronological';
+          view.dispatchEvent(new Event('change'));
+          return {
+            axis: !!surface.querySelector('.time-axis'),
+            left: surface.querySelector('.piece-dot').style.left,
+          };
+        });
+      } finally {
+        window.WRITING_PIECES = source;
+      }
+    });
+    assert.equal(layouts[0].axis, false);
+    assert.deepEqual(layouts[1], { axis: true, left: '50%' });
+  }
   assert.deepEqual(errors, []);
   console.log('Portfolio passed at ' + width + 'px.');
 }

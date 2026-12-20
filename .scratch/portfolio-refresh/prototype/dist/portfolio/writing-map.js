@@ -7,12 +7,24 @@ window.createWritingMap = function (escapeHTML) {
     return `<img class="field-icon" alt="" draggable="false" src="portfolio/assets/icons/legend-${slug}.webp">`;
   }
 
-  const first = pieces.find(piece => piece.id === '001');
+  const byId = new Map(pieces.map(piece => [piece.id, piece]));
+  const first = byId.get('001');
   const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 
   const dated = pieces.filter(piece => piece.publication_date)
     .sort((a, b) => a.publication_date.localeCompare(b.publication_date));
   const undated = pieces.filter(piece => !piece.publication_date);
+  const relational = pieces.map(({ id, similarity_coordinates: { x, y } }) => ({
+    id, left: x * 100 + '%', top: y * 100 + '%',
+  }));
+  const chronological = [
+    ...dated.map(({ id }, i) => ({
+      id, left: dated.length === 1 ? '50%' : i * 100 / (dated.length - 1) + '%', top: '36%',
+    })),
+    ...undated.map(({ id }, i) => ({
+      id, left: `calc(50% + ${(i - (undated.length - 1) / 2) * 40}px)`, top: '92%',
+    })),
+  ];
   const viewControl = `<label class="writing-view">View
     <select aria-label="Writing view">
       <option value="relational">Relational</option>
@@ -46,10 +58,10 @@ window.createWritingMap = function (escapeHTML) {
   }
 
   function dots(preview = false) {
-    return pieces.map(piece => {
-      const { x, y } = piece.similarity_coordinates;
+    return relational.map(({ id, left, top }) => {
+      const piece = byId.get(id);
       const icon = fieldIcon(piece.field);
-      const position = `style="left:${x * 100}%;top:${y * 100}%"`;
+      const position = `style="left:${left};top:${top}"`;
       if (preview) return `<i ${position}>${icon}</i>`;
       const attrs = `class="piece-dot" data-piece="${piece.id}" aria-label="${escapeHTML(piece.title)} · ${escapeHTML(fieldLabel(piece.field))}" ${position}`;
       return piece.article_url
@@ -59,23 +71,20 @@ window.createWritingMap = function (escapeHTML) {
   }
 
   // Measure before moving so a second change can interrupt a running animation.
-  function rearrange(plot, nodes, chronological) {
+  function rearrange(plot, dotsById, timeline) {
+    const nodes = [...dotsById.values()];
     const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const before = animate && nodes.map(node => node.getBoundingClientRect());
-    const order = chronological ? [...dated, ...undated] : pieces;
-    plot.classList.toggle('timeline', chronological);
-    order.forEach((piece, i) => {
-      const node = nodes[pieces.indexOf(piece)];
+    const layout = timeline ? chronological : relational;
+    plot.classList.toggle('timeline', timeline);
+    for (const { id, left, top } of layout) {
+      const node = dotsById.get(id);
       node.getAnimations().forEach(animation => animation.cancel());
-      const { x, y } = piece.similarity_coordinates;
-      const offset = i - dated.length;
-      node.style.left = !chronological ? x * 100 + '%'
-        : offset < 0 ? i * 100 / (dated.length - 1) + '%'
-        : `calc(50% + ${(offset - (undated.length - 1) / 2) * 40}px)`;
-      node.style.top = !chronological ? y * 100 + '%' : offset < 0 ? '36%' : '92%';
+      node.style.left = left;
+      node.style.top = top;
       // Keep Tab navigation in the same order as the icons.
       plot.append(node);
-    });
+    }
     if (!animate) return;
     const after = nodes.map(node => node.getBoundingClientRect());
     nodes.forEach((node, i) => {
@@ -101,11 +110,11 @@ window.createWritingMap = function (escapeHTML) {
       </div>
       <div class="map-paper"><div class="plot">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <div class="time-axis" aria-hidden="true">
+        ${dated.length ? `<div class="time-axis" aria-hidden="true">
           <span>${dated[0].publication_date.slice(0, 4)}</span>
           <span>Earliest → Latest</span>
           <span>${dated.at(-1).publication_date.slice(0, 4)}</span>
-        </div>
+        </div>` : ''}
         ${undated.length ? '<span class="undated-label">Undated</span>' : ''}
         ${dots()}
       </div></div>
@@ -114,36 +123,35 @@ window.createWritingMap = function (escapeHTML) {
     const root = surface.firstElementChild;
     const readout = root.querySelector('.piece-readout');
     const edges = root.querySelector('svg');
-    const nodes = [...root.querySelectorAll('.piece-dot')];
+    const dotsById = new Map([...root.querySelectorAll('.piece-dot')].map(node => [node.dataset.piece, node]));
     const view = root.querySelector('select');
-    let chronological = false;
     let selected;
     view.addEventListener('change', () => {
-      chronological = view.value === 'chronological';
-      rearrange(root.querySelector('.plot'), nodes, chronological);
+      rearrange(root.querySelector('.plot'), dotsById, view.value === 'chronological');
       select(selected);
     });
     function select(piece) {
+      if (selected) dotsById.get(selected.id).classList.remove('selected');
       selected = piece;
-      for (const node of nodes) node.classList.toggle('selected', node.dataset.piece === piece?.id);
+      if (piece) dotsById.get(piece.id).classList.add('selected');
       readout.innerHTML = piece ? description(piece) : 'Point to an icon or use Tab to read about a piece. Select a field to highlight it.';
       readout.scrollTop = 0;
-      edges.innerHTML = piece && !chronological ? piece.related_article_ids.map(id => {
+      edges.innerHTML = piece && view.value === 'relational' ? piece.related_article_ids.map(id => {
         const from = piece.similarity_coordinates;
-        const to = pieces.find(item => item.id === id).similarity_coordinates;
+        const to = byId.get(id).similarity_coordinates;
         return `<line x1="${100 * from.x}" y1="${100 * from.y}" x2="${100 * to.x}" y2="${100 * to.y}"/>`;
       }).join('') : '';
     }
-    nodes.forEach((node, i) => {
+    dotsById.forEach((node, id) => {
       for (const action of ['pointerenter', 'focus', 'click']) {
-        node.addEventListener(action, () => select(pieces[i]));
+        node.addEventListener(action, () => select(byId.get(id)));
       }
     });
     const buttons = root.querySelectorAll('[data-field]');
     buttons.forEach((button, i) => button.addEventListener('click', () => {
       const active = button.getAttribute('aria-pressed') !== 'true';
       buttons.forEach(other => other.setAttribute('aria-pressed', String(active && other === button)));
-      nodes.forEach((node, n) => node.classList.toggle('muted', active && pieces[n].field !== fields[i]));
+      dotsById.forEach((node, id) => node.classList.toggle('muted', active && byId.get(id).field !== fields[i]));
       select(null);
     }));
     select(mode === 'opening' ? first : null);
